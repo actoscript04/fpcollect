@@ -1,0 +1,1114 @@
+{% doc %}
+  @prompt
+    Create a premium, modern, and minimal Blog Posts section for a Shopify theme using the native Shopify Blog Picker and Article objects (do not use hardcoded content). The section should match the current theme automatically by using theme fonts, colors, spacing, and container width.
+    
+    Design Requirements
+    Clean luxury design with 10–15px border radius on cards.
+    Responsive desktop, tablet, and mobile layout.
+    Use theme color scheme automatically.
+    Soft hover animations.
+    Smooth transitions (300ms).
+    Minimal shadows (optional toggle).
+    Perfect spacing and typography.
+    Pixel-perfect alignment.
+    Shopify Features
+    Blog Picker (select any Shopify blog).
+    Number of posts (2–12).
+    Show latest articles automatically.
+    Option to filter by selected blog.
+    Support dynamic article updates.
+    Empty state if no articles exist.
+    Optional "View All Articles" button linking to the selected blog.
+    Blog Card Layout
+    
+    Each card should include:
+    
+    Featured image
+    Category/Blog name badge
+    Article title
+    Short excerpt (configurable length)
+    Publish date
+    Reading time (estimated from content)
+    Author (toggle)
+    Read More button
+    Optional arrow icon
+    Entire card clickable
+    Image Settings
+    Image ratio selector:
+    Landscape
+    Square
+    Portrait
+    Original
+    Image hover zoom.
+    Rounded image corners.
+    Lazy loading.
+    Proper object-fit support.
+    Layout Settings
+    Grid:
+    2 Columns
+    3 Columns
+    4 Columns
+    Mobile:
+    1 Column
+    Swipe Slider
+    Optional carousel mode.
+    Equal-height cards.
+    Configurable card gap.
+    Section container width selector:
+    Theme Container
+    Wide
+    Full Width
+    Section Settings
+    
+    Provide complete Shopify schema settings for:
+    
+    Content
+    Section Heading
+    Subheading
+    Heading Alignment
+    Blog Picker
+    Number of Posts
+    Card Options
+    Show Image
+    Show Blog Name
+    Show Author
+    Show Date
+    Show Reading Time
+    Show Excerpt
+    Excerpt Length
+    Show Read More Button
+    Button Label
+    Card Border Radius (default 12px)
+    Card Border Toggle
+    Shadow Toggle
+    Hover Animation Toggle
+    Typography
+    Heading Size
+    Subheading Size
+    Card Title Size
+    Meta Text Size
+    Excerpt Size
+    Button Size
+    Colors
+    Background
+    Card Background
+    Card Border
+    Heading
+    Text
+    Meta Text
+    Button Background
+    Button Text
+    Badge Background
+    Badge Text
+    Spacing
+    Padding Top
+    Padding Bottom
+    Card Gap
+    Border Radius
+    Section Margin
+    Button
+    Filled
+    Outline
+    Text Only
+    Rounded Corners
+    Icon Toggle
+    Animations
+    Fade Up on Scroll
+    Hover Lift
+    Image Zoom
+    Arrow Slide
+    Optional stagger animation
+    Performance
+    Lazy-load images.
+    Responsive image sizes.
+    Optimized Liquid.
+    Minimal JavaScript.
+    No external libraries.
+    Semantic HTML5.
+    Accessible (ARIA labels, keyboard navigation).
+    SEO-friendly article markup.
+    Schema
+    
+    Generate a complete Shopify {% schema %} with properly organized settings, presets, defaults, labels, ranges, toggles, color pickers, select options, and blog picker. Use Shopify best practices and ensure Theme Editor support.
+    
+    Coding Requirements
+    Use Liquid, HTML, CSS, and minimal vanilla JavaScript only.
+    Follow Shopify Online Store 2.0 standards.
+    Keep the code modular, clean, well-commented, and easy to customize.
+    Make the section reusable and fully responsive across all screen sizes.
+    Ensure the final result looks premium, minimal, elegant, and consistent with modern Shopify themes.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% liquid
+  assign selected_blog = block.settings.blog
+  assign posts_to_show = block.settings.posts_count
+  assign container_width = block.settings.container_width
+  assign columns_desktop = block.settings.columns_desktop
+  assign columns_mobile = block.settings.columns_mobile
+  assign image_ratio = block.settings.image_ratio
+  
+  if selected_blog != blank
+    assign articles = selected_blog.articles | limit: posts_to_show
+  else
+    assign articles = blank
+  endif
+%}
+
+{% style %}
+  .ai-blog-section-{{ ai_gen_id }} {
+    display: block;
+    padding-top: {{ block.settings.padding_top }}px;
+    padding-bottom: {{ block.settings.padding_bottom }}px;
+    background-color: {{ block.settings.section_bg_color }};
+  }
+
+  .ai-blog-container-{{ ai_gen_id }} {
+    margin: 0 auto;
+    padding: 0 20px;
+    {% if container_width == 'theme' %}
+      max-width: {{ settings.page_width }}px;
+    {% elsif container_width == 'wide' %}
+      max-width: calc({{ settings.page_width }}px * 1.2);
+    {% else %}
+      max-width: 100%;
+    {% endif %}
+  }
+
+  .ai-blog-header-{{ ai_gen_id }} {
+    text-align: {{ block.settings.heading_alignment }};
+    margin-bottom: {{ block.settings.section_spacing }}px;
+  }
+
+  .ai-blog-heading-{{ ai_gen_id }} {
+    font-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+    font-weight: {{ settings.type_header_font.weight }};
+    font-size: calc({{ block.settings.heading_size }}px * {{ settings.heading_scale | divided_by: 100.0 }});
+    color: {{ block.settings.heading_color }};
+    margin: 0 0 12px;
+    line-height: 1.2;
+  }
+
+  .ai-blog-subheading-{{ ai_gen_id }} {
+    font-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    font-size: calc({{ block.settings.subheading_size }}px * {{ settings.body_scale | divided_by: 100.0 }});
+    color: {{ block.settings.text_color }};
+    margin: 0;
+    opacity: 0.8;
+  }
+
+  .ai-blog-grid-{{ ai_gen_id }} {
+    display: grid;
+    gap: {{ block.settings.card_gap }}px;
+    grid-template-columns: repeat({{ columns_desktop }}, 1fr);
+  }
+
+  .ai-blog-card-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    background-color: {{ block.settings.card_bg_color }};
+    border-radius: {{ block.settings.card_border_radius }}px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+    height: 100%;
+    {% if block.settings.show_card_border %}
+      border: 1px solid {{ block.settings.card_border_color }};
+    {% endif %}
+    {% if block.settings.show_shadow %}
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    {% endif %}
+  }
+
+  {% if block.settings.enable_hover_animation %}
+    .ai-blog-card-{{ ai_gen_id }}:hover {
+      transform: translateY(-4px);
+      {% if block.settings.show_shadow %}
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+      {% endif %}
+    }
+  {% endif %}
+
+  .ai-blog-card-image-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background-color: #f4f4f4;
+    {% if image_ratio == 'landscape' %}
+      padding-bottom: 66.67%;
+    {% elsif image_ratio == 'square' %}
+      padding-bottom: 100%;
+    {% elsif image_ratio == 'portrait' %}
+      padding-bottom: 133.33%;
+    {% else %}
+      padding-bottom: 66.67%;
+    {% endif %}
+  }
+
+  .ai-blog-card-image-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  {% if block.settings.enable_image_zoom %}
+    .ai-blog-card-{{ ai_gen_id }}:hover .ai-blog-card-image-{{ ai_gen_id }} {
+      transform: scale(1.05);
+    }
+  {% endif %}
+
+  .ai-blog-card-image-placeholder-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f4f4f4;
+  }
+
+  .ai-blog-card-image-placeholder-{{ ai_gen_id }} svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.3;
+  }
+
+  .ai-blog-card-content-{{ ai_gen_id }} {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .ai-blog-card-badge-{{ ai_gen_id }} {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: {{ block.settings.badge_bg_color }};
+    color: {{ block.settings.badge_text_color }};
+    font-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    align-self: flex-start;
+  }
+
+  .ai-blog-card-title-{{ ai_gen_id }} {
+    font-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+    font-weight: {{ settings.type_header_font.weight }};
+    font-size: calc({{ block.settings.card_title_size }}px * {{ settings.heading_scale | divided_by: 100.0 }});
+    color: {{ block.settings.text_color }};
+    margin: 0 0 12px;
+    line-height: 1.3;
+  }
+
+  .ai-blog-card-meta-{{ ai_gen_id }} {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    font-size: calc({{ block.settings.meta_text_size }}px * {{ settings.body_scale | divided_by: 100.0 }});
+    color: {{ block.settings.meta_text_color }};
+    margin-bottom: 12px;
+  }
+
+  .ai-blog-card-meta-item-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .ai-blog-card-excerpt-{{ ai_gen_id }} {
+    font-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    font-size: calc({{ block.settings.excerpt_size }}px * {{ settings.body_scale | divided_by: 100.0 }});
+    color: {{ block.settings.text_color }};
+    line-height: 1.6;
+    margin: 0 0 16px;
+    opacity: 0.85;
+  }
+
+  .ai-blog-card-button-{{ ai_gen_id }} {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    font-size: calc({{ block.settings.button_size }}px * {{ settings.body_scale | divided_by: 100.0 }});
+    font-weight: 500;
+    margin-top: auto;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    {% if block.settings.button_style == 'filled' %}
+      background-color: {{ block.settings.button_bg_color }};
+      color: {{ block.settings.button_text_color }};
+      padding: 12px 24px;
+      border-radius: {{ block.settings.button_border_radius }}px;
+    {% elsif block.settings.button_style == 'outline' %}
+      background-color: transparent;
+      color: {{ block.settings.button_bg_color }};
+      padding: 12px 24px;
+      border: 1px solid {{ block.settings.button_bg_color }};
+      border-radius: {{ block.settings.button_border_radius }}px;
+    {% else %}
+      color: {{ block.settings.button_bg_color }};
+      padding: 0;
+    {% endif %}
+  }
+
+  {% if block.settings.button_style == 'filled' %}
+    .ai-blog-card-button-{{ ai_gen_id }}:hover {
+      opacity: 0.85;
+    }
+  {% elsif block.settings.button_style == 'outline' %}
+    .ai-blog-card-button-{{ ai_gen_id }}:hover {
+      background-color: {{ block.settings.button_bg_color }};
+      color: {{ block.settings.button_text_color }};
+    }
+  {% else %}
+    .ai-blog-card-button-{{ ai_gen_id }}:hover {
+      opacity: 0.7;
+    }
+  {% endif %}
+
+  .ai-blog-card-button-icon-{{ ai_gen_id }} {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.3s ease;
+  }
+
+  {% if block.settings.enable_arrow_slide %}
+    .ai-blog-card-{{ ai_gen_id }}:hover .ai-blog-card-button-icon-{{ ai_gen_id }} {
+      transform: translateX(4px);
+    }
+  {% endif %}
+
+  .ai-blog-view-all-{{ ai_gen_id }} {
+    text-align: center;
+    margin-top: {{ block.settings.section_spacing }}px;
+  }
+
+  .ai-blog-view-all-button-{{ ai_gen_id }} {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    font-size: calc({{ block.settings.button_size }}px * {{ settings.body_scale | divided_by: 100.0 }});
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    background-color: {{ block.settings.button_bg_color }};
+    color: {{ block.settings.button_text_color }};
+    padding: 14px 32px;
+    border-radius: {{ block.settings.button_border_radius }}px;
+  }
+
+  .ai-blog-view-all-button-{{ ai_gen_id }}:hover {
+    opacity: 0.85;
+  }
+
+  .ai-blog-empty-state-{{ ai_gen_id }} {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: {{ block.settings.card_bg_color }};
+    border-radius: {{ block.settings.card_border_radius }}px;
+    {% if block.settings.show_card_border %}
+      border: 1px solid {{ block.settings.card_border_color }};
+    {% endif %}
+  }
+
+  .ai-blog-empty-state-title-{{ ai_gen_id }} {
+    font-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+    font-size: 20px;
+    color: {{ block.settings.text_color }};
+    margin: 0 0 8px;
+  }
+
+  .ai-blog-empty-state-text-{{ ai_gen_id }} {
+    font-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    font-size: 14px;
+    color: {{ block.settings.meta_text_color }};
+    margin: 0;
+  }
+
+  @media screen and (max-width: 989px) {
+    .ai-blog-grid-{{ ai_gen_id }} {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-blog-section-{{ ai_gen_id }} {
+      padding-top: calc({{ block.settings.padding_top }}px * 0.7);
+      padding-bottom: calc({{ block.settings.padding_bottom }}px * 0.7);
+    }
+
+    .ai-blog-grid-{{ ai_gen_id }} {
+      {% if columns_mobile == '1' %}
+        grid-template-columns: 1fr;
+      {% else %}
+        grid-template-columns: repeat(2, 1fr);
+      {% endif %}
+      gap: calc({{ block.settings.card_gap }}px * 0.7);
+    }
+
+    .ai-blog-heading-{{ ai_gen_id }} {
+      font-size: calc({{ block.settings.heading_size }}px * 0.8 * {{ settings.heading_scale | divided_by: 100.0 }});
+    }
+
+    .ai-blog-card-content-{{ ai_gen_id }} {
+      padding: 16px;
+    }
+  }
+
+  {% if block.settings.enable_fade_animation %}
+    @media (prefers-reduced-motion: no-preference) {
+      .ai-blog-card-{{ ai_gen_id }} {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: ai-blog-fade-up-{{ ai_gen_id }} 0.6s ease forwards;
+      }
+
+      {% for i in (1..12) %}
+        .ai-blog-card-{{ ai_gen_id }}:nth-child({{ i }}) {
+          animation-delay: {{ i | times: 0.1 }}s;
+        }
+      {% endfor %}
+
+      @keyframes ai-blog-fade-up-{{ ai_gen_id }} {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    }
+  {% endif %}
+{% endstyle %}
+
+<blog-posts-{{ ai_gen_id }} class="ai-blog-section-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-blog-container-{{ ai_gen_id }}">
+    {% if block.settings.heading != blank or block.settings.subheading != blank %}
+      <div class="ai-blog-header-{{ ai_gen_id }}">
+        {% if block.settings.heading != blank %}
+          <h2 class="ai-blog-heading-{{ ai_gen_id }}">{{ block.settings.heading }}</h2>
+        {% endif %}
+        {% if block.settings.subheading != blank %}
+          <p class="ai-blog-subheading-{{ ai_gen_id }}">{{ block.settings.subheading }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if articles != blank and articles.size > 0 %}
+      <div class="ai-blog-grid-{{ ai_gen_id }}">
+        {% for article in articles %}
+          <a href="{{ article.url }}" class="ai-blog-card-{{ ai_gen_id }}">
+            {% if block.settings.show_image %}
+              <div class="ai-blog-card-image-wrapper-{{ ai_gen_id }}">
+                {% if article.image %}
+                  <img
+                    src="{{ article.image | image_url: width: 800 }}"
+                    alt="{{ article.image.alt | escape }}"
+                    loading="lazy"
+                    width="800"
+                    height="{% if image_ratio == 'landscape' %}533{% elsif image_ratio == 'square' %}800{% elsif image_ratio == 'portrait' %}1067{% else %}533{% endif %}"
+                    class="ai-blog-card-image-{{ ai_gen_id }}"
+                  >
+                {% else %}
+                  <div class="ai-blog-card-image-placeholder-{{ ai_gen_id }}">
+                    {{ 'image' | placeholder_svg_tag }}
+                  </div>
+                {% endif %}
+              </div>
+            {% endif %}
+
+            <div class="ai-blog-card-content-{{ ai_gen_id }}">
+              {% comment %} {% if block.settings.show_blog_name %}
+                <span class="ai-blog-card-badge-{{ ai_gen_id }}">{{ article.blog.title }}</span>
+              {% endif %} {% endcomment %}
+
+              <h3 class="ai-blog-card-title-{{ ai_gen_id }}">{{ article.title }}</h3>
+
+              {% if block.settings.show_author or block.settings.show_date or block.settings.show_reading_time %}
+                <div class="ai-blog-card-meta-{{ ai_gen_id }}">
+                  {% if block.settings.show_author and article.author != blank %}
+                    <span class="ai-blog-card-meta-item-{{ ai_gen_id }}">{{ article.author }}</span>
+                  {% endif %}
+                  {% if block.settings.show_date %}
+                    <span class="ai-blog-card-meta-item-{{ ai_gen_id }}">{{ article.published_at | date: '%B %d, %Y' }}</span>
+                  {% endif %}
+                  {% if block.settings.show_reading_time %}
+                    {% liquid
+                      assign word_count = article.content | strip_html | split: ' ' | size
+                      assign reading_time = word_count | divided_by: 200
+                      if reading_time < 1
+                        assign reading_time = 1
+                      endif
+                    %}
+                    <span class="ai-blog-card-meta-item-{{ ai_gen_id }}">{{ reading_time }} min read</span>
+                  {% endif %}
+                </div>
+              {% endif %}
+
+              {% if block.settings.show_excerpt and article.excerpt != blank %}
+                <p class="ai-blog-card-excerpt-{{ ai_gen_id }}">
+                  {{ article.excerpt | strip_html | truncate: block.settings.excerpt_length }}
+                </p>
+              {% endif %}
+
+              {% if block.settings.show_read_more %}
+                <span class="ai-blog-card-button-{{ ai_gen_id }}">
+                  {{ block.settings.button_label }}
+                  {% if block.settings.show_button_icon %}
+                    <svg class="ai-blog-card-button-icon-{{ ai_gen_id }}" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  {% endif %}
+                </span>
+              {% endif %}
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+
+      {% if block.settings.show_view_all and selected_blog != blank %}
+        <div class="ai-blog-view-all-{{ ai_gen_id }}">
+          <a href="{{ selected_blog.url }}" class="ai-blog-view-all-button-{{ ai_gen_id }}">
+            {{ block.settings.view_all_label }}
+          </a>
+        </div>
+      {% endif %}
+    {% else %}
+      <div class="ai-blog-empty-state-{{ ai_gen_id }}">
+        <h3 class="ai-blog-empty-state-title-{{ ai_gen_id }}">No articles found</h3>
+        <p class="ai-blog-empty-state-text-{{ ai_gen_id }}">Select a blog from the block settings to display articles</p>
+      </div>
+    {% endif %}
+  </div>
+</blog-posts-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class BlogPosts{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+        this.initLazyLoading();
+      }
+
+      initLazyLoading() {
+        if ('IntersectionObserver' in window) {
+          const images = this.querySelectorAll('.ai-blog-card-image-{{ ai_gen_id }}');
+          const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                const img = entry.target;
+                img.src = img.src;
+                observer.unobserve(img);
+              }
+            });
+          });
+
+          images.forEach(img => imageObserver.observe(img));
+        }
+      }
+    }
+
+    customElements.define('blog-posts-{{ ai_gen_id }}', BlogPosts{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "From the blog"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Discover our latest stories and insights"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog"
+    },
+    {
+      "type": "range",
+      "id": "posts_count",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "label": "Number of posts",
+      "default": 6
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "container_width",
+      "label": "Container width",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme container"
+        },
+        {
+          "value": "wide",
+          "label": "Wide"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "options": [
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns on mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "min": 8,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "label": "Card gap",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Card options"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show image",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "options": [
+        {
+          "value": "landscape",
+          "label": "Landscape"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        }
+      ],
+      "default": "landscape"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_blog_name",
+      "label": "Show blog name",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_reading_time",
+      "label": "Show reading time",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Show excerpt",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "excerpt_length",
+      "min": 50,
+      "max": 200,
+      "step": 10,
+      "label": "Excerpt length",
+      "default": 120
+    },
+    {
+      "type": "checkbox",
+      "id": "show_read_more",
+      "label": "Show read more button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Read more"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_button_icon",
+      "label": "Show button icon",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "View all button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show view all button",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View all label",
+      "default": "View all articles"
+    },
+    {
+      "type": "header",
+      "content": "Card style"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "show_card_border",
+      "label": "Show border",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shadow",
+      "label": "Show shadow",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Button style"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "options": [
+        {
+          "value": "filled",
+          "label": "Filled"
+        },
+        {
+          "value": "outline",
+          "label": "Outline"
+        },
+        {
+          "value": "text",
+          "label": "Text only"
+        }
+      ],
+      "default": "text"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Button border radius",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Animations"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_fade_animation",
+      "label": "Fade up on scroll",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_hover_animation",
+      "label": "Hover lift",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_image_zoom",
+      "label": "Image zoom on hover",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_arrow_slide",
+      "label": "Arrow slide on hover",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "subheading_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Subheading size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "card_title_size",
+      "min": 14,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Card title size",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "meta_text_size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Meta text size",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "excerpt_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Excerpt size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "button_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Button size",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "section_bg_color",
+      "label": "Section background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card border",
+      "default": "#e5e5e5"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#4c4c4c"
+    },
+    {
+      "type": "color",
+      "id": "meta_text_color",
+      "label": "Meta text",
+      "default": "#999999"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button background",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "badge_bg_color",
+      "label": "Badge background",
+      "default": "#f3f3f3"
+    },
+    {
+      "type": "color",
+      "id": "badge_text_color",
+      "label": "Badge text",
+      "default": "#121212"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_spacing",
+      "min": 20,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Section spacing",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blog posts"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,259 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "custom-main-product",
+      "blocks": {
+        "title_AXBazg": {
+          "type": "title",
+          "settings": {
+            "font_size": 28,
+            "color": "#1a1a1a",
+            "text_transform": "none",
+            "font_weight": "700",
+            "alignment": "left"
+          }
+        },
+        "reviews_akbN8z": {
+          "type": "reviews",
+          "settings": {
+            "review_text": "4.8 (read reviews)",
+            "font_size": 12,
+            "text_color": "#666666",
+            "star_color": "#ffb800",
+            "alignment": "flex-start"
+          }
+        },
+        "price_PKigfi": {
+          "type": "price",
+          "settings": {
+            "font_size": 22,
+            "color": "#333333",
+            "font_weight": "600",
+            "alignment": "left"
+          }
+        },
+        "subtitle_XTDB4b": {
+          "type": "subtitle",
+          "settings": {
+            "subtitle": "Golden Butterfly Tiny Studded Affair Earrings",
+            "font_size": 13,
+            "color": "#666666",
+            "alignment": "left"
+          }
+        },
+        "description_xDhVay": {
+          "type": "description",
+          "settings": {
+            "heading": "Description",
+            "title_font_size": 13,
+            "title_color": "#111111",
+            "body_font_size": 13,
+            "body_color": "#555555",
+            "line_height": "1.6"
+          }
+        },
+        "variant_picker_JYFyWf": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "buy_buttons_cYaRiR": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_gift_wrap": true,
+            "gift_wrap_text": "Is this a Gift? 🎁 Wrap it for just $5.00",
+            "bg_color": "#1f1f1f",
+            "text_color": "#ffffff",
+            "border_radius": 4,
+            "padding": 16,
+            "font_size": 14
+          }
+        },
+        "feature_icons_XMNRJa": {
+          "type": "feature_icons",
+          "settings": {
+            "icon_1_text": "Certified Diamonds",
+            "icon_2_text": "Secure Payment",
+            "icon_3_text": "Free Shipping",
+            "icon_4_text": "Quick Return",
+            "font_size": 11,
+            "text_color": "#333333",
+            "icon_bg_color": "#f9f9f9",
+            "icon_color": "#111111"
+          }
+        },
+        "offers_for_you_4Er6km": {
+          "type": "offers_for_you",
+          "disabled": true,
+          "settings": {
+            "offer_1_text": "FLAT 15% OFF on your first order about $199 on Silver Jewellery",
+            "offer_1_code": "Code",
+            "offer_2_text": "FLAT 15% OFF on Silver Jewellery about $299",
+            "offer_2_code": "dsds",
+            "offer_3_text": "dsdsd",
+            "offer_3_code": "sds",
+            "offer_4_text": "dasd",
+            "offer_4_code": "dsd",
+            "offer_5_text": "dsd",
+            "offer_5_code": "dss"
+          }
+        },
+        "accordion_i79Wrm": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Accordion Title",
+            "content": "<p>Accordion Content</p>",
+            "heading_font_size": 13,
+            "heading_color": "#111111",
+            "content_font_size": 13,
+            "content_color": "#555555"
+          }
+        },
+        "accordion_w46tYL": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Accordion Title",
+            "content": "<p>Accordion Content</p>",
+            "heading_font_size": 13,
+            "heading_color": "#111111",
+            "content_font_size": 13,
+            "content_color": "#555555"
+          }
+        },
+        "accordion_kk8fRG": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Accordion Title",
+            "content": "<p>Accordion Content</p>",
+            "heading_font_size": 13,
+            "heading_color": "#111111",
+            "content_font_size": 13,
+            "content_color": "#555555"
+          }
+        }
+      },
+      "block_order": [
+        "title_AXBazg",
+        "reviews_akbN8z",
+        "price_PKigfi",
+        "subtitle_XTDB4b",
+        "description_xDhVay",
+        "variant_picker_JYFyWf",
+        "buy_buttons_cYaRiR",
+        "feature_icons_XMNRJa",
+        "offers_for_you_4Er6km",
+        "accordion_i79Wrm",
+        "accordion_w46tYL",
+        "accordion_kk8fRG"
+      ],
+      "settings": {
+        "media_layout": "grid",
+        "mobile_slider_style": "style-2",
+        "media_aspect_ratio": "square",
+        "show_thumbnails": true,
+        "thumbnail_direction": "bottom",
+        "thumbnail_shape": "square",
+        "enable_autoplay": false,
+        "mobile_autoplay": true,
+        "autoplay_interval": 4,
+        "show_layout_switchers": false
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "disabled": true,
+      "settings": {
+        "heading": "",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Subscribe for updates, tips & exclusive offers",
+            "heading_size": "h2"
+          }
+        },
+        "email_form": {
+          "type": "email_form",
+          "settings": {}
+        },
+        "paragraph": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>By subscribing you agree to the <a href=\"#\">Terms of Use</a> & <a href=\"#\">Privacy Policy</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "email_form",
+        "paragraph"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "custom_product_grid_tcBe34": {
+      "type": "custom-product-grid",
+      "name": "Custom Product Grid",
+      "settings": {
+        "bg_color": "#ffffff",
+        "text_color": "#121212",
+        "gold_accent_color": "#c5a880",
+        "subtitle": "Signature Collection",
+        "title": "Timeless Brilliance",
+        "title_size": 36,
+        "description": "Elevate your style with meticulously crafted jewellery that blends contemporary design with classic elegance for every special moment.",
+        "collection": "best-seller",
+        "limit": 8,
+        "enable_slider": false,
+        "loop_enabled": true,
+        "autoplay_enabled": false,
+        "autoplay_interval": 5,
+        "pause_on_hover": true,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "card_border_radius": 24,
+        "card_hover_behavior": "slider",
+        "card_border_color": "rgba(0,0,0,0)",
+        "full_width": false,
+        "content_width": 1400,
+        "padding_top": 20,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related-products",
+    "newsletter",
+    "custom_product_grid_tcBe34"
+  ]
+}

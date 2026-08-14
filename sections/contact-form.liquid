@@ -1,0 +1,636 @@
+{{ 'section-contact-form.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --contact-container-max-width: {{ section.settings.container_width }}px;
+    --contact-container-radius: {{ section.settings.container_radius | divided_by: 10.0 }}rem;
+    --contact-container-border-opacity: {{ section.settings.container_border_opacity | divided_by: 100.0 }};
+    --contact-container-shadow-opacity: {{ section.settings.container_shadow_opacity | divided_by: 100.0 }};
+    --contact-media-min-height: {{ section.settings.media_height }}px;
+    --contact-content-padding: {{ section.settings.content_padding | divided_by: 10.0 }}rem;
+    --contact-card-radius: {{ section.settings.card_radius | divided_by: 10.0 }}rem;
+    --contact-map-height: {{ section.settings.map_height }}px;
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign contact_form_class = 'contact-page__form isolate'
+  assign phone_href = section.settings.phone | remove: ' ' | remove: '-' | remove: '(' | remove: ')'
+  if settings.animations_reveal_on_scroll
+    assign contact_form_class = 'contact-page__form isolate scroll-trigger animate--slide-in'
+  endif
+-%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="contact contact-page{% unless section.settings.full_width %} page-width{% endunless %} section-{{ section.id }}-padding">
+    <div class="contact-page__inner">
+      <div class="contact-page__container contact-page__container--{{ section.settings.media_position }} color-{{ section.settings.container_color_scheme }} gradient">
+      <div class="contact-page__media">
+        {%- if section.settings.media_type == 'video' and section.settings.video_url != blank -%}
+          <div class="contact-page__video">
+            {%- if section.settings.video_url.type == 'youtube' -%}
+              <iframe
+                src="https://www.youtube.com/embed/{{ section.settings.video_url.id }}?rel=0&modestbranding=1"
+                title="{{ section.settings.media_alt | escape }}"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            {%- elsif section.settings.video_url.type == 'vimeo' -%}
+              <iframe
+                src="https://player.vimeo.com/video/{{ section.settings.video_url.id }}"
+                title="{{ section.settings.media_alt | escape }}"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            {%- endif -%}
+          </div>
+        {%- elsif section.settings.image != blank -%}
+          {{
+            section.settings.image
+            | image_url: width: 1400
+            | image_tag:
+              loading: 'lazy',
+              widths: '375, 550, 750, 950, 1100, 1400',
+              sizes: '(min-width: 990px) 50vw, 100vw',
+              alt: section.settings.media_alt
+          }}
+        {%- else -%}
+          <div class="contact-page__visual-panel">
+            <span class="contact-page__visual-kicker">{{ section.settings.eyebrow | escape }}</span>
+            <h3>{{ section.settings.panel_heading | escape }}</h3>
+            {%- if section.settings.panel_text != blank -%}
+              <p>{{ section.settings.panel_text | escape }}</p>
+            {%- endif -%}
+            <div class="contact-page__visual-list">
+              {%- if section.settings.phone != blank -%}
+                <span>{{ 'icon-whatsapp.svg' | inline_asset_content }} {{ section.settings.phone | escape }}</span>
+              {%- endif -%}
+              {%- if section.settings.email != blank -%}
+                <span>{{ 'icon-chat-bubble.svg' | inline_asset_content }} {{ section.settings.email | escape }}</span>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="contact-page__content">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="contact-page__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 class="contact-page__heading inline-richtext {{ section.settings.heading_size }}">
+            {{ section.settings.heading }}
+          </h2>
+        {%- else -%}
+          <h2 class="visually-hidden">{{ 'templates.contact.form.title' | t }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.text != blank -%}
+          <div class="contact-page__text rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+
+        <div class="contact-page__quick-actions">
+          {%- if section.settings.phone != blank -%}
+            <a href="tel:{{ phone_href }}" class="contact-page__quick-action">
+              <span>{{ 'icon-whatsapp.svg' | inline_asset_content }}</span>
+              {{ section.settings.phone_label | escape }}
+            </a>
+          {%- endif -%}
+          {%- if section.settings.email != blank -%}
+            <a href="mailto:{{ section.settings.email }}" class="contact-page__quick-action">
+              <span>{{ 'icon-chat-bubble.svg' | inline_asset_content }}</span>
+              {{ section.settings.email_label | escape }}
+            </a>
+          {%- endif -%}
+        </div>
+
+        <div class="contact-page__form-card">
+          {%- if section.settings.response_time != blank -%}
+            <div class="contact-page__response">
+              <span>{{ section.settings.response_time_label | escape }}</span>
+              <strong>{{ section.settings.response_time | escape }}</strong>
+            </div>
+          {%- endif -%}
+
+        {%- form 'contact', id: 'ContactForm', class: contact_form_class -%}
+          {%- if form.posted_successfully? -%}
+            <h2 class="form-status form-status-list form__message" tabindex="-1" autofocus>
+              {{- 'icon-success.svg' | inline_asset_content -}}
+              {{ 'templates.contact.form.post_success' | t }}
+            </h2>
+          {%- elsif form.errors -%}
+            <div class="form__message">
+              <h2 class="form-status caption-large text-body" role="alert" tabindex="-1" autofocus>
+                {{- 'icon-error.svg' | inline_asset_content -}}
+                {{ 'templates.contact.form.error_heading' | t }}
+              </h2>
+            </div>
+            <ul class="form-status-list caption-large" role="list">
+              <li>
+                <a href="#ContactForm-email" class="link">
+                  {{ form.errors.translated_fields.email | capitalize }}
+                  {{ form.errors.messages.email }}
+                </a>
+              </li>
+            </ul>
+          {%- endif -%}
+
+          <div class="contact__fields">
+            <div class="field">
+              <input
+                class="field__input"
+                autocomplete="name"
+                type="text"
+                id="ContactForm-name"
+                name="contact[{{ 'templates.contact.form.name' | t }}]"
+                value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+                placeholder="{{ 'templates.contact.form.name' | t }}"
+              >
+              <label class="field__label" for="ContactForm-name">{{ 'templates.contact.form.name' | t }}</label>
+            </div>
+            <div class="field field--with-error">
+              <input
+                autocomplete="email"
+                type="email"
+                id="ContactForm-email"
+                class="field__input"
+                name="contact[email]"
+                spellcheck="false"
+                autocapitalize="off"
+                value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+                aria-required="true"
+                {% if form.errors contains 'email' %}
+                  aria-invalid="true"
+                  aria-describedby="ContactForm-email-error"
+                {% endif %}
+                placeholder="{{ 'templates.contact.form.email' | t }}"
+              >
+              <label class="field__label" for="ContactForm-email">
+                {{- 'templates.contact.form.email' | t }}
+                <span aria-hidden="true">*</span></label
+              >
+              {%- if form.errors contains 'email' -%}
+                <small class="contact__field-error" id="ContactForm-email-error">
+                  <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
+                  <span class="form__message">
+                    <span class="svg-wrapper">
+                      {{- 'icon-error.svg' | inline_asset_content -}}
+                    </span>
+                    {{- form.errors.translated_fields.email | capitalize }}
+                    {{ form.errors.messages.email -}}
+                  </span>
+                </small>
+              {%- endif -%}
+            </div>
+          </div>
+          <div class="field">
+            <input
+              type="tel"
+              id="ContactForm-phone"
+              class="field__input"
+              autocomplete="tel"
+              name="contact[{{ 'templates.contact.form.phone' | t }}]"
+              pattern="[0-9\-]*"
+              value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
+              placeholder="{{ 'templates.contact.form.phone' | t }}"
+            >
+            <label class="field__label" for="ContactForm-phone">{{ 'templates.contact.form.phone' | t }}</label>
+          </div>
+          <div class="field">
+            <textarea
+              rows="6"
+              id="ContactForm-body"
+              class="text-area field__input"
+              name="contact[{{ 'templates.contact.form.comment' | t }}]"
+              placeholder="{{ 'templates.contact.form.comment' | t }}"
+            >
+              {{- form.body -}}
+            </textarea>
+            <label class="form__label field__label" for="ContactForm-body">
+              {{- 'templates.contact.form.comment' | t -}}
+            </label>
+          </div>
+          <div class="contact__button">
+            <button type="submit" class="button">
+              {{ 'templates.contact.form.send' | t }}
+            </button>
+          </div>
+        {%- endform -%}
+        </div>
+      </div>
+      </div>
+
+    <div class="contact-page__details contact-page__details--{{ section.settings.detail_columns }}">
+      {%- if section.settings.phone != blank -%}
+        <div class="contact-page__detail">
+          <span class="contact-page__detail-icon">{{ 'icon-whatsapp.svg' | inline_asset_content }}</span>
+          <div>
+            <p class="contact-page__detail-label">{{ section.settings.phone_label | escape }}</p>
+            <p class="contact-page__detail-value">{{ section.settings.phone | escape }}</p>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.email != blank -%}
+        <div class="contact-page__detail">
+          <span class="contact-page__detail-icon">{{ 'icon-chat-bubble.svg' | inline_asset_content }}</span>
+          <div>
+            <p class="contact-page__detail-label">{{ section.settings.email_label | escape }}</p>
+            <p class="contact-page__detail-value">{{ section.settings.email | escape }}</p>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.address != blank -%}
+        <div class="contact-page__detail">
+          <span class="contact-page__detail-icon">{{ 'icon-map-pin.svg' | inline_asset_content }}</span>
+          <div>
+            <p class="contact-page__detail-label">{{ section.settings.address_label | escape }}</p>
+            <div class="contact-page__detail-value rte">{{ section.settings.address }}</div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.timing != blank -%}
+        <div class="contact-page__detail">
+          <span class="contact-page__detail-icon">{{ 'icon-stopwatch.svg' | inline_asset_content }}</span>
+          <div>
+            <p class="contact-page__detail-label">{{ section.settings.timing_label | escape }}</p>
+            <div class="contact-page__detail-value rte">{{ section.settings.timing }}</div>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.map_embed != blank -%}
+      <div class="contact-page__map">
+        {{ section.settings.map_embed }}
+      </div>
+    {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.contact-form.name",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "default": "Contact us",
+      "label": "Small heading"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Have a question? We are here to help.",
+      "label": "t:sections.contact-form.settings.title.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h0",
+          "label": "t:sections.all.heading_size.options__3.label"
+        },
+        {
+          "value": "hxl",
+          "label": "t:sections.all.heading_size.options__4.label"
+        },
+        {
+          "value": "hxxl",
+          "label": "t:sections.all.heading_size.options__5.label"
+        }
+      ],
+      "default": "h1",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "default": "<p>Send us a message and our team will get back to you as soon as possible.</p>",
+      "label": "Description"
+    },
+    {
+      "type": "header",
+      "content": "Media"
+    },
+    {
+      "type": "select",
+      "id": "media_type",
+      "options": [
+        {
+          "value": "image",
+          "label": "Image"
+        },
+        {
+          "value": "video",
+          "label": "Video"
+        }
+      ],
+      "default": "image",
+      "label": "Media type"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "accept": ["youtube", "vimeo"],
+      "label": "Video link"
+    },
+    {
+      "type": "text",
+      "id": "media_alt",
+      "default": "Contact FP Collection",
+      "label": "Media alt text"
+    },
+    {
+      "type": "text",
+      "id": "panel_heading",
+      "default": "Let us help you choose better.",
+      "label": "Fallback panel heading"
+    },
+    {
+      "type": "text",
+      "id": "panel_text",
+      "default": "Ask about orders, styling, store visits, or product availability.",
+      "label": "Fallback panel text"
+    },
+    {
+      "type": "text",
+      "id": "response_time_label",
+      "default": "Response time",
+      "label": "Response time label"
+    },
+    {
+      "type": "text",
+      "id": "response_time",
+      "default": "Usually within 24 hours",
+      "label": "Response time"
+    },
+    {
+      "type": "header",
+      "content": "Contact details"
+    },
+    {
+      "type": "text",
+      "id": "phone_label",
+      "default": "Phone",
+      "label": "Phone label"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "default": "+91 98765 43210",
+      "label": "Phone number"
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "default": "Email",
+      "label": "Email label"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "default": "hello@example.com",
+      "label": "Email address"
+    },
+    {
+      "type": "text",
+      "id": "address_label",
+      "default": "Address",
+      "label": "Address label"
+    },
+    {
+      "type": "richtext",
+      "id": "address",
+      "default": "<p>Your store address, city, state, PIN</p>",
+      "label": "Address"
+    },
+    {
+      "type": "text",
+      "id": "timing_label",
+      "default": "Timing",
+      "label": "Timing label"
+    },
+    {
+      "type": "richtext",
+      "id": "timing",
+      "default": "<p>Monday to Saturday<br>10:00 AM - 7:00 PM</p>",
+      "label": "Timing"
+    },
+    {
+      "type": "header",
+      "content": "Map"
+    },
+    {
+      "type": "liquid",
+      "id": "map_embed",
+      "label": "Map embed code",
+      "info": "Paste a Google Maps iframe embed code."
+    },
+    {
+      "type": "header",
+      "content": "Container"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "container_color_scheme",
+      "label": "Container color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "default": false,
+      "label": "Full width section"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "min": 900,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "label": "Container max width",
+      "default": 1240
+    },
+    {
+      "type": "range",
+      "id": "container_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Container corner radius",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "container_border_opacity",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "%",
+      "label": "Container border opacity",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "container_shadow_opacity",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "%",
+      "label": "Container shadow opacity",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "content_padding",
+      "min": 24,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Form area padding",
+      "default": 56
+    },
+    {
+      "type": "select",
+      "id": "media_position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Media left"
+        },
+        {
+          "value": "right",
+          "label": "Media right"
+        }
+      ],
+      "default": "left",
+      "label": "Desktop media position"
+    },
+    {
+      "type": "range",
+      "id": "media_height",
+      "min": 320,
+      "max": 720,
+      "step": 20,
+      "unit": "px",
+      "label": "Media minimum height",
+      "default": 520
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Detail card corner radius",
+      "default": 10
+    },
+    {
+      "type": "select",
+      "id": "detail_columns",
+      "options": [
+        {
+          "value": "two",
+          "label": "2 columns"
+        },
+        {
+          "value": "four",
+          "label": "4 columns"
+        }
+      ],
+      "default": "four",
+      "label": "Desktop detail columns"
+    },
+    {
+      "type": "range",
+      "id": "map_height",
+      "min": 240,
+      "max": 620,
+      "step": 20,
+      "unit": "px",
+      "label": "Map height",
+      "default": 420
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.contact-form.presets.name"
+    }
+  ]
+}
+{% endschema %}

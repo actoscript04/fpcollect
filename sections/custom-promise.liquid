@@ -1,0 +1,381 @@
+{%- style -%}
+  .promise-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+    padding: calc({{ section.settings.padding_top }}px * 0.6) 20px calc({{ section.settings.padding_bottom }}px * 0.6) 20px;
+    box-sizing: border-box;
+    width: 100%;
+    color: {{ section.settings.text_color | default: '#ffffff' }} !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .promise-{{ section.id }} {
+      padding: {{ section.settings.padding_top }}px 20px {{ section.settings.padding_bottom }}px 20px;
+    }
+  }
+  .promise-main-title{
+    font-family: var(--font-heading-family), sans-serif !important;
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    color: {{ section.settings.text_color | default: '#ffffff' }} !important;
+    margin: 0 auto 16px auto !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+  }
+
+  /* Section Title */
+  .promise-{{ section.id }} .section-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+    padding: 0 20px;
+  }
+
+  .promise-{{ section.id }} .product-grid-subtitle {
+    font-family: var(--font-body-family) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    text-transform: none;
+    letter-spacing: 0.15em !important;
+    color: {{ section.settings.text_color | default: '#ffffff' }} !important;
+    opacity: 0.6;
+    display: block !important;
+    margin-bottom: 0 !important;
+    text-align: center !important;
+  }
+
+  .promise-{{ section.id }} .product-grid-subtitle-divider {
+    width: 320px !important;
+    max-width: 90% !important;
+    height: 1px !important;
+    background-color: {{ section.settings.text_color | default: '#ffffff' }} !important;
+    margin: 12px auto 18px auto !important;
+    display: block !important;
+  }
+
+  .promise-{{ section.id }} .product-grid-title {
+    font-family: var(--font-heading-family), sans-serif !important;
+    font-size: calc({{ section.settings.title_size }}px * 0.8) !important;
+    font-weight: 700 !important;
+    color: {{ section.settings.text_color | default: '#ffffff' }} !important;
+    margin: 0 auto 16px auto !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .promise-{{ section.id }} .product-grid-title {
+      font-size: {{ section.settings.title_size }}px !important;
+    }
+  }
+
+  .promise-{{ section.id }} .product-grid-description {
+    font-family: var(--font-body-family), sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 300 !important;
+    line-height: 1.6 !important;
+    color: {{ section.settings.text_color | default: '#ffffff' }} !important;
+    opacity: 0.75;
+    margin: 0 auto !important;
+    max-width: 680px !important;
+    text-align: center !important;
+  }
+
+  /* Grid container */
+  .promise-{{ section.id }} .promise-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.columns_mobile }}, 1fr);
+    gap: 30px;
+    justify-content: center;
+  }
+
+  @media screen and (min-width: 750px) {
+    .promise-{{ section.id }} .promise-grid {
+      grid-template-columns: repeat({{ section.blocks.size | default: 4 }}, 1fr);
+      gap: 40px;
+    }
+  }
+
+  /* Item Styles */
+  .promise-{{ section.id }} .promise-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+
+  .promise-{{ section.id }} .promise-icon-wrapper {
+    color: {{ section.settings.icon_color }};
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+  }
+
+  .promise-{{ section.id }} .promise-item:hover .promise-icon-wrapper {
+    transform: scale(1.1);
+  }
+
+  .promise-{{ section.id }} .promise-icon-wrapper svg {
+    width: {{ section.settings.icon_size }}px;
+    height: {{ section.settings.icon_size }}px;
+    fill: currentColor;
+  }
+
+  .promise-{{ section.id }} .promise-icon-wrapper img {
+    width: {{ section.settings.icon_size }}px;
+    height: {{ section.settings.icon_size }}px;
+    object-fit: contain;
+  }
+
+  .promise-{{ section.id }} .promise-item-title {
+    font-family: var(--font-body-family);
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: {{ section.settings.text_color | default: '#ffffff' }};
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .promise-{{ section.id }} .promise-item-desc {
+    font-family: var(--font-body-family);
+    font-size: 12px;
+    font-weight: 300;
+    color: {{ section.settings.text_color | default: '#ffffff' }};
+    opacity: 0.7;
+    margin: 8px 0 0 0;
+    line-height: 1.5;
+  }
+{%- endstyle -%}
+
+<div class="promise-{{ section.id }} scroll-trigger animate--slide-in">
+  <!-- Header -->
+  <div class="section-header">
+    {%- if section.settings.subtitle != blank -%}
+      <div class="product-grid-subtitle">{{ section.settings.subtitle }}</div>
+      <div class="product-grid-subtitle-divider"></div>
+    {%- endif -%}
+    {%- if section.settings.title != blank -%}
+      <h2 class="product-grid-title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    {%- if section.settings.description != blank -%}
+      <p class="product-grid-description">{{ section.settings.description }}</p>
+    {%- endif -%}
+  </div>
+
+  <!-- Promise Grid -->
+  <div class="promise-grid">
+    {%- for block in section.blocks -%}
+      {%- if block.settings.title != blank -%}
+        <div class="promise-item" {{ block.shopify_attributes }}>
+          <!-- Icon -->
+          <div class="promise-icon-wrapper">
+            {%- if block.settings.icon_image != blank -%}
+              <!-- Image Icon -->
+              <img
+                src="{{ block.settings.icon_image | image_url: width: 100 }}"
+                alt="{{ block.settings.title | escape }}"
+                loading="lazy"
+                width="{{ section.settings.icon_size }}"
+                height="{{ section.settings.icon_size }}"
+              >
+            {%- elsif block.settings.custom_svg != blank -%}
+              <!-- Raw Custom SVG Input -->
+              {{ block.settings.custom_svg }}
+            {%- else -%}
+              <!-- Preset Icon SVGs -->
+              {%- case block.settings.preset_icon -%}
+                {%- when 'diamond' -%}
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 2L2 12l10 10 10-10L12 2zm0 3.82L18.18 12 12 18.18 5.82 12 12 5.82z"/>
+                  </svg>
+                {%- when 'payment' -%}
+                  <svg viewBox="0 0 24 24">
+                    <path d="M21 18c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V6c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v12zm-2 0V10H5v8h14zm0-10V6H5v2h14z"/>
+                  </svg>
+                {%- when 'shipping' -%}
+                  <svg viewBox="0 0 24 24">
+                    <path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm12 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-7.5h-2.5V9h2.5v2z"/>
+                  </svg>
+                {%- when 'return' -%}
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12.5 8c-2.65 0-5.05 1-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/>
+                  </svg>
+                {%- else -%}
+                  <!-- Fallback Sparkle Icon -->
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"/>
+                  </svg>
+              {%- endcase -%}
+            {%- endif -%}
+          </div>
+
+          <!-- Text content -->
+          <h3 class="promise-item-title">{{ block.settings.title }}</h3>
+          {%- if block.settings.description != blank -%}
+            <p class="promise-item-desc">{{ block.settings.description }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Custom Promise Bar",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon Color",
+      "default": "#c5a880"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Icon Size",
+      "default": 32
+    },
+
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Section Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "The FP Collection Promise"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 20,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Section Title Size",
+      "default": 28
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Mobile Columns",
+      "options": [
+        { "value": "1", "label": "1 Column" },
+        { "value": "2", "label": "2 Columns" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promise_badge",
+      "name": "Promise Badge",
+      "settings": [
+        {
+          "type": "select",
+          "id": "preset_icon",
+          "label": "Icon Preset",
+          "options": [
+            { "value": "diamond", "label": "Diamond" },
+            { "value": "payment", "label": "Secure Payment (Card)" },
+            { "value": "shipping", "label": "Free Shipping (Truck)" },
+            { "value": "return", "label": "Returns (Arrow)" },
+            { "value": "sparkle", "label": "Sparkle Star" }
+          ],
+          "default": "sparkle"
+        },
+        {
+          "type": "html",
+          "id": "custom_svg",
+          "label": "Custom SVG Code Override",
+          "info": "Paste custom SVG XML structure here to override preset icon."
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Or Upload Image Icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Badge Title",
+          "default": "Promise Item"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Badge Subtext (Optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Promise Bar",
+      "blocks": [
+        { "type": "promise_badge", "settings": { "title": "Certified Diamonds", "preset_icon": "diamond" } },
+        { "type": "promise_badge", "settings": { "title": "Secure Payment", "preset_icon": "payment" } },
+        { "type": "promise_badge", "settings": { "title": "Free Shipping", "preset_icon": "shipping" } },
+        { "type": "promise_badge", "settings": { "title": "Quick Return", "preset_icon": "return" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

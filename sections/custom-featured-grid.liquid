@@ -1,0 +1,445 @@
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'quick-add.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign collection = section.settings.collection
+  assign products_to_show = section.settings.products_to_show
+  
+  assign raw_grid_images = collection.metafields.custom.grid_images.value
+  assign promo_image_1 = blank
+  assign promo_image_2 = blank
+  if raw_grid_images != blank
+    if raw_grid_images.size > 0
+      for img in raw_grid_images
+        if forloop.index == 1
+          assign promo_image_1 = img
+        elsif forloop.index == 2
+          assign promo_image_2 = img
+        endif
+      endfor
+    else
+      assign promo_image_1 = raw_grid_images
+    endif
+  endif
+  
+  assign promo_1 = section.settings.promo_image_1 | default: promo_image_1
+  assign promo_2 = section.settings.promo_image_2 | default: promo_image_2
+  
+  assign has_promos = false
+  if promo_1 != blank or promo_2 != blank
+    assign has_promos = true
+  endif
+-%}
+
+{%- if has_promos -%}
+  <style>
+    @media screen and (min-width: 750px) {
+      .featured-custom-grid-{{ section.id }} {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: var(--grid-desktop-horizontal-spacing) !important;
+        row-gap: var(--grid-desktop-vertical-spacing) !important;
+        flex-wrap: unset !important;
+        grid-auto-flow: dense !important;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .featured-custom-grid-{{ section.id }} .grid__item {
+        width: auto !important;
+        max-width: none !important;
+        margin: 0 !important;
+      }
+      .injected-grid-item {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
+        height: 100%;
+      }
+      .injected-grid-item:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+      .injected-image-wrapper {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      .injected-image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      .injected-grid-item:hover .injected-image-wrapper img {
+        transform: scale(1.05);
+      }
+      /* Image 1: Row 2 & 3, Columns 3 & 4 (Vertical image on right) */
+      .featured-custom-grid-{{ section.id }} .injected-item-1 {
+        grid-column: 3 / span 2 !important;
+        grid-row: 2 / span 2 !important;
+      }
+      /* Image 2: Row 5, Columns 1 & 2 (Square/large image on left, only 1 row) */
+      .featured-custom-grid-{{ section.id }} .injected-item-2 {
+        grid-column: 1 / span 2 !important;
+        grid-row: 5 / span 1 !important;
+      }
+    }
+    @media screen and (max-width: 749px) {
+      .injected-grid-item {
+        display: none !important;
+      }
+    }
+  </style>
+{%- endif -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <div class="title-wrapper-with-link title-wrapper--self-padded-tablet-down title-wrapper--no-top-margin">
+        <h2 class="title inline-richtext {{ section.settings.heading_size }}">{{ section.settings.title }}</h2>
+      </div>
+    {%- endif -%}
+
+    <ul
+      id="product-grid-{{ section.id }}"
+      class="grid product-grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--4-col-desktop {% if has_promos %}featured-custom-grid-{{ section.id }}{% endif %}"
+      role="list"
+    >
+      {%- assign products_list = collection.products -%}
+      {%- if products_list != blank and products_list.size > 0 -%}
+        {% assign skip_card_product_styles = false %}
+        {%- for product in products_list limit: products_to_show -%}
+          {% assign lazy_load = false %}
+          {%- if forloop.index > 2 -%}
+            {%- assign lazy_load = true -%}
+          {%- endif -%}
+          <li class="grid__item">
+            {% render 'custom-card-product',
+              card_product: product,
+              media_aspect_ratio: section.settings.image_ratio,
+              lazy_load: lazy_load,
+              section_id: section.id
+            %}
+          </li>
+          {%- assign skip_card_product_styles = true -%}
+        {%- endfor -%}
+      {%- else -%}
+        {% comment %} Placeholder products {% endcomment %}
+        {%- for i in (1..8) -%}
+          <li class="grid__item">
+            <div class="card-wrapper product-card-wrapper underline-links-hover">
+              <div class="card card--standard card--media" style="--ratio-percent: 100%;">
+                <div class="card__inner color-scheme-2 gradient ratio">
+                  <div class="card__media">
+                    {{ 'product-apparel-' | append: i | placeholder_svg_tag: 'placeholder-svg' }}
+                  </div>
+                </div>
+                <div class="card__content">
+                  <div class="card__information">
+                    <h3 class="card__heading">Product {{ i }}</h3>
+                    <div class="price">From $999.00 USD</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+
+      {%- if has_promos -%}
+        {%- if promo_1 != blank -%}
+          <li class="grid__item injected-grid-item injected-item-1">
+            <div class="injected-image-wrapper">
+              <img src="{{ promo_1 | image_url: width: 1000 }}" alt="Promo 1" loading="lazy">
+            </div>
+          </li>
+        {%- endif -%}
+        {%- if promo_2 != blank -%}
+          <li class="grid__item injected-grid-item injected-item-2">
+            <div class="injected-image-wrapper">
+              <img src="{{ promo_2 | image_url: width: 1000 }}" alt="Promo 2" loading="lazy">
+            </div>
+          </li>
+        {%- endif -%}
+      {%- endif -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Custom Featured Grid",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "default": "Featured Collection",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "h2"
+        },
+        {
+          "value": "h1",
+          "label": "h1"
+        },
+        {
+          "value": "h0",
+          "label": "h0"
+        }
+      ],
+      "default": "h1",
+      "label": "Heading size"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 24,
+      "step": 1,
+      "default": 12,
+      "label": "Maximum products to show"
+    },
+    {
+      "type": "header",
+      "content": "Custom Promo Images (Optional Overrides)"
+    },
+    {
+      "type": "paragraph",
+      "content": "By default, this section pulls images from the selected collection's 'Grid Images' metafield. Use these settings to override them for the Homepage."
+    },
+    {
+      "type": "image_picker",
+      "id": "promo_image_1",
+      "label": "Promo Image 1 (Vertical Right, Rows 2-3)"
+    },
+    {
+      "type": "image_picker",
+      "id": "promo_image_2",
+      "label": "Promo Image 2 (Square Left, Rows 5-6)"
+    },
+    {
+      "type": "header",
+      "content": "Product Card Settings"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "Adapt to image"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        }
+      ],
+      "default": "adapt",
+      "label": "Image ratio"
+    },
+    {
+      "type": "header",
+      "content": "Product Card Customizer"
+    },
+    {
+      "type": "range",
+      "id": "card_corner_radius",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Card Corner Radius",
+      "default": 20
+    },
+    {
+      "type": "select",
+      "id": "card_text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "card_title_font_size",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Font Size",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "card_title_font_weight",
+      "label": "Title Font Weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-Bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra Bold" }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "color",
+      "id": "card_title_color",
+      "label": "Title Color",
+      "default": "#111827"
+    },
+    {
+      "type": "range",
+      "id": "card_price_font_size",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Price Font Size",
+      "default": 13
+    },
+    {
+      "type": "color",
+      "id": "card_price_color",
+      "label": "Price Color",
+      "default": "#4b5563"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_hover_slideshow",
+      "label": "Enable Image Slideshow on Hover",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_quick_link",
+      "label": "Enable Quick View/Link Icon (Top Right)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_quick_add",
+      "label": "Enable Quick Add Button on Hover",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "quick_add_text",
+      "label": "Quick Add Button Text",
+      "default": "ADD TO CART"
+    },
+    {
+      "type": "color",
+      "id": "quick_add_bg_color",
+      "label": "Quick Add Button Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "quick_add_text_color",
+      "label": "Quick Add Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "default": "2",
+      "label": "Columns on mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 column"
+        },
+        {
+          "value": "2",
+          "label": "2 columns"
+        }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Featured Grid"
+    }
+  ]
+}
+{% endschema %}

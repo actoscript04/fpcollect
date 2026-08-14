@@ -1,0 +1,423 @@
+{%- style -%}
+  #about-curved-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+    color: {{ section.settings.text_color }};
+    overflow: hidden;
+    position: relative;
+    /* {%- if section.settings.layout == 'normal' -%}
+      border-radius: {{ section.settings.curve_radius_desktop }}px 0 0 0;
+    {%- else -%}
+      border-radius: {{ section.settings.curve_radius_desktop }}px 0 0 0;
+    {%- endif -%} */
+  }
+
+  .about-curved__container {
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    min-height: {{ section.settings.min_height_desktop }}px;
+  }
+
+  /* ── Left: Content Column ── */
+  .about-curved__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    padding-left: max(20px, calc((100vw - var(--page-width)) / 2 + {{ section.settings.padding_left }}px));
+    padding-right: 60px;
+    box-sizing: border-box;
+  }
+
+  .about-curved__eyebrow {
+    font-family: var(--font-body-family), sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    color: {{ section.settings.eyebrow_color | default: '#888888' }};
+    margin: 0 0 10px 0;
+  }
+
+  .about-curved__divider {
+    width: 100%;
+    max-width: 380px;
+    height: 1px;
+    background-color: {{ section.settings.divider_color | default: '#cccccc' }};
+    margin: 0 0 18px 0;
+    display: block;
+  }
+
+  .about-curved__heading {
+    font-family: var(--font-heading-family), sans-serif;
+    font-size: {{ section.settings.heading_size_desktop }}px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: {{ section.settings.heading_color | default: '#121212' }};
+    margin: 0 0 24px 0;
+    letter-spacing: -0.01em;
+    max-width: 480px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .about-curved__heading {
+      font-size: {{ section.settings.heading_size_mobile }}px;
+    }
+  }
+
+  .about-curved__description {
+    font-family: var(--font-body-family), sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: {{ section.settings.description_color | default: '#555555' }};
+    margin: 0;
+    max-width: 440px;
+  }
+
+  .about-curved__description p {
+    margin: 0 0 16px 0;
+  }
+
+  .about-curved__description p:last-child {
+    margin: 0;
+  }
+
+  /* ── Right: Image Column ── */
+  .about-curved__image-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .about-curved__image-container {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    /* Circular arch on top-left only */
+    border-radius: {{ section.settings.curve_radius_desktop }}px 0 0 0;
+  }
+
+  .about-curved__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .about-curved__image-container:hover .about-curved__img {
+    transform: scale(1.04);
+  }
+
+  /* ── Reverse layout ── */
+  .about-curved__container--reverse {
+    direction: rtl;
+  }
+
+  .about-curved__container--reverse .about-curved__content {
+    direction: ltr;
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    padding-left: 60px;
+    padding-right: max(20px, calc((100vw - var(--page-width)) / 2 + {{ section.settings.padding_left }}px));
+  }
+
+  .about-curved__container--reverse .about-curved__image-wrapper {
+    direction: ltr;
+  }
+
+  .about-curved__container--reverse .about-curved__image-container {
+    border-radius: 0;
+    border-radius: {{ section.settings.curve_radius_desktop }}px 0 0 0;
+  }
+
+  /* ── Mobile ── */
+  @media screen and (max-width: 749px) {
+    #about-curved-{{ section.id }} {
+      border-radius: 0;
+    }
+
+    .about-curved__container {
+      grid-template-columns: 1fr;
+      min-height: unset;
+    }
+
+    .about-curved__content {
+      order: 2;
+      padding: 36px 20px 48px 20px;
+    }
+
+    .about-curved__image-wrapper {
+      order: 1;
+      height: {{ section.settings.mobile_image_height }}px;
+      position: relative;
+    }
+
+    .about-curved__image-container {
+      position: absolute;
+      inset: 0;
+      /* Circular arch on bottom only for mobile */
+      /* border-radius: 0 0 {{ section.settings.curve_radius_mobile }}px {{ section.settings.curve_radius_mobile }}px; */
+    }
+
+    .about-curved__container--reverse .about-curved__image-container {
+      /* border-radius: 0 0 {{ section.settings.curve_radius_mobile }}px {{ section.settings.curve_radius_mobile }}px; */
+    }
+
+    .about-curved__description {
+      max-width: 100%;
+    }
+
+    .about-curved__heading {
+      max-width: 100%;
+    }
+
+    .about-curved__divider {
+      max-width: 100%;
+    }
+  }
+{%- endstyle -%}
+
+<section id="about-curved-{{ section.id }}" aria-label="{{ section.settings.heading | escape }}">
+  <div class="about-curved__container {% if section.settings.layout == 'reverse' %}about-curved__container--reverse{% endif %}">
+    
+    <!-- Content Column -->
+    <div class="about-curved__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="about-curved__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+
+      <span class="about-curved__divider"></span>
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="about-curved__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.description != blank -%}
+        <div class="about-curved__description rte">
+          {{ section.settings.description }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Curved Image Column -->
+    <div class="about-curved__image-wrapper">
+      <div class="about-curved__image-container">
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 1200 | image_tag:
+            class: 'about-curved__img',
+            loading: 'lazy',
+            alt: section.settings.heading
+          }}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'about-curved__img placeholder-svg' }}
+        {%- endif -%}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Curved Image",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout Alignment",
+      "options": [
+        { "value": "normal", "label": "Text Left, Image Right" },
+        { "value": "reverse", "label": "Image Left, Text Right" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "min_height_desktop",
+      "min": 400,
+      "max": 900,
+      "step": 20,
+      "unit": "px",
+      "label": "Desktop Section Min Height",
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "mobile_image_height",
+      "min": 280,
+      "max": 600,
+      "step": 20,
+      "unit": "px",
+      "label": "Mobile Image Height",
+      "default": 380
+    },
+    {
+      "type": "range",
+      "id": "curve_radius_mobile",
+      "min": 40,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Mobile Bottom Curve Depth",
+      "default": 100,
+      "info": "Controls the depth of the arch curve at the bottom of the image on mobile."
+    },
+    {
+      "type": "range",
+      "id": "curve_radius_desktop",
+      "min": 100,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "label": "Desktop Curve Radius",
+      "default": 300,
+      "info": "Controls the depth of the asymmetric curved corners on desktop."
+    },
+    {
+      "type": "header",
+      "content": "Image Picker"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Subtitle",
+      "default": "Crafted with Purpose"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Where Every Detail Reflects Timeless Beauty"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Our jewelry is thoughtfully crafted to celebrate elegance, individuality, and life's most meaningful moments. Combining exceptional craftsmanship with refined design, each piece is created to be treasured today and admired for generations to come.</p><p>Discover exquisite jewelry designed to capture the essence of sophistication. From timeless classics to modern masterpieces, every creation reflects our passion for beauty, quality, and enduring elegance.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Typography Styles"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "min": 24,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading Size Desktop",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 20,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading Size Mobile",
+      "default": 28
+    },
+    {
+      "type": "header",
+      "content": "Color Settings"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f2f0ed"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Main Text Color",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider Line Color",
+      "default": "#cccccc"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Text Color",
+      "default": "#555555"
+    },
+    {
+      "type": "header",
+      "content": "Content Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "Content Padding Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 40,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "label": "Content Padding Bottom",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Content Padding Left (from edge)",
+      "default": 20
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Curved Image"
+    }
+  ]
+}
+{% endschema %}

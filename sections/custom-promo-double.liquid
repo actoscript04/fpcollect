@@ -1,0 +1,762 @@
+{%- style -%}
+  .promo-double-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+    padding: calc({{ section.settings.padding_top }}px * 0.6) 0 calc({{ section.settings.padding_bottom }}px * 0.6) 0;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  @media screen and (min-width: 750px) {
+    .promo-double-{{ section.id }} {
+      padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px 0;
+    }
+  }
+
+  .promo-double-{{ section.id }} .promo-double-grid-wrapper {
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+    {%- if section.settings.full_width -%}
+      max-width: 100%;
+      padding-left: 0;
+      padding-right: 0;
+    /* {%- else -%}
+      max-width: {{ section.settings.container_width | default: 1200 }}px;
+      padding-left: 20px;
+      padding-right: 20px; */
+    {%- endif -%}
+  }
+
+  /* @media screen and (min-width: 750px) {
+    .promo-double-{{ section.id }} .promo-double-grid-wrapper {
+      {%- unless section.settings.full_width -%}
+        padding-left: 40px;
+        padding-right: 40px;
+      {%- endunless -%}
+    }
+  } */
+
+  .promo-double-{{ section.id }} .promo-double-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    width: 100%;
+  }
+
+  @media screen and (max-width: 749px) {
+    .promo-double-{{ section.id }} .swiper-container-{{ section.id }} {
+      overflow: hidden;
+      width: 100%;
+    }
+    .promo-double-{{ section.id }} .promo-double-grid.swiper-wrapper {
+      display: flex;
+      flex-direction: row;
+      gap: 0;
+    }
+    .promo-double-{{ section.id }} .swiper-slide {
+      width: 100%;
+      flex-shrink: 0;
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .promo-double-{{ section.id }} .promo-double-grid {
+      grid-template-columns: repeat({{ section.blocks.size | default: 2 }}, 1fr);
+      gap: 30px;
+    }
+    .promo-double-{{ section.id }} .promo-double-grid.swiper-wrapper {
+      transform: none !important;
+      display: grid !important;
+    }
+  }
+
+  /* Card Styles */
+  .promo-double-{{ section.id }} .promo-double-card {
+    position: relative;
+    border-radius: {{ section.settings.card_border_radius }}px;
+    border: {{ section.settings.border_width }}px solid {{ section.settings.border_color }};
+    overflow: hidden;
+    text-decoration: none;
+    box-sizing: border-box;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    transition: border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    
+    {%- if section.settings.aspect_ratio != 'custom' -%}
+      aspect-ratio: {{ section.settings.aspect_ratio }};
+      height: auto;
+    {%- else -%}
+      height: {{ section.settings.card_height_mobile }}px;
+    {%- endif -%}
+  }
+
+  @media screen and (min-width: 750px) {
+    .promo-double-{{ section.id }} .promo-double-card {
+      {%- if section.settings.aspect_ratio == 'custom' -%}
+        height: {{ section.settings.card_height_desktop }}px;
+      {%- endif -%}
+    }
+  }
+
+  .promo-double-{{ section.id }} .promo-double-card:hover {
+    border-color: {{ section.settings.gold_accent_color }};
+  }
+
+  /* Background media with zoom transition */
+  .promo-double-{{ section.id }} .card-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .promo-double-{{ section.id }} .card-bg img,
+  .promo-double-{{ section.id }} .card-bg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .promo-double-{{ section.id }} .card-bg iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    aspect-ratio: 16 / 9;
+    width: auto;
+    height: auto;
+    min-width: 100%;
+    min-height: 100%;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .promo-double-{{ section.id }} .promo-double-card:hover .card-bg img,
+  .promo-double-{{ section.id }} .promo-double-card:hover .card-bg video {
+    transform: scale(1.06);
+  }
+
+  .promo-double-{{ section.id }} .promo-double-card:hover .card-bg iframe {
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+
+  .promo-double-{{ section.id }} .card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    transition: opacity 0.4s ease;
+  }
+
+  /* Content positioning based on block settings */
+  .promo-double-{{ section.id }} .card-content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    padding: 30px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s ease;
+  }
+
+  @media screen and (min-width: 750px) {
+    .promo-double-{{ section.id }} .card-content {
+      padding: 40px;
+    }
+  }
+
+  .promo-double-{{ section.id }} .promo-double-card:hover .card-content {
+    transform: translateY(-4px);
+  }
+
+  .promo-double-{{ section.id }} .card-title {
+    font-family: var(--font-heading-family);
+    font-size: calc({{ section.settings.title_size }}px * 0.8);
+    font-weight: 500;
+    margin: 0;
+    letter-spacing: 0.05em;
+    line-height: 1.25;
+  }
+
+  @media screen and (min-width: 750px) {
+    .promo-double-{{ section.id }} .card-title {
+      font-size: {{ section.settings.title_size }}px;
+    }
+  }
+
+  /* Link styling overlay */
+  .promo-double-{{ section.id }} .card-cta-wrapper {
+    width: 100%;
+    padding-top: 15px;
+    margin-top: 15px;
+    display: flex;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+  }
+
+  .promo-double-{{ section.id }} .card-cta {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-body-family);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding-bottom: 5px;
+    transition: all 0.3s ease;
+  }
+
+  .promo-double-{{ section.id }} .card-cta svg {
+    margin-left: 8px;
+    width: 14px;
+    height: 10px;
+    fill: currentColor;
+    transition: transform 0.3s ease;
+  }
+
+  .promo-double-{{ section.id }} .promo-double-card:hover .card-cta svg {
+    transform: translateX(5px);
+  }
+
+  /* Mobile pagination styling */
+  .promo-double-{{ section.id }} .mobile-only-pagination {
+    display: block;
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  @media screen and (min-width: 750px) {
+    .promo-double-{{ section.id }} .mobile-only-pagination {
+      display: none !important;
+    }
+  }
+
+  .promo-double-{{ section.id }} .swiper-pagination-bullet {
+    background: {{ section.settings.border_color }};
+    opacity: 0.5;
+    width: 8px;
+    height: 8px;
+    margin: 0 4px;
+    display: inline-block;
+    transition: all 0.3s ease;
+  }
+
+  .promo-double-{{ section.id }} .swiper-pagination-bullet-active {
+    background: {{ section.settings.gold_accent_color }};
+    opacity: 1;
+    width: 20px;
+    border-radius: 4px;
+  }
+{%- endstyle -%}
+
+<div class="promo-double-{{ section.id }} scroll-trigger animate--slide-in">
+  <div class="promo-double-grid-wrapper {% if section.settings.enable_mobile_slider and section.blocks.size > 1 %}swiper swiper-container-{{ section.id }}{% endif %}">
+    <div class="promo-double-grid {% if section.settings.enable_mobile_slider and section.blocks.size > 1 %}swiper-wrapper{% endif %}">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign card_img = block.settings.image
+          assign align_v = block.settings.valign
+          assign align_h = block.settings.halign
+          assign overlay_opacity = block.settings.overlay_opacity | divided_by: 100.0
+          assign overlay_color = block.settings.overlay_color
+          assign hover_overlay_color = block.settings.hover_overlay_color
+          assign text_color = block.settings.text_color
+          assign accent_color = block.settings.accent_color | default: section.settings.gold_accent_color
+        -%}
+
+        {%- style -%}
+          .card-{{ block.id }} .card-overlay {
+            background: {{ overlay_color }};
+            opacity: {{ overlay_opacity }};
+          }
+          .card-{{ block.id }}:hover .card-overlay {
+            background: {{ hover_overlay_color }};
+            opacity: {{ block.settings.hover_overlay_opacity | divided_by: 100.0 }};
+          }
+          .card-{{ block.id }} .card-content {
+            justify-content: {{ align_v }};
+            align-items: {{ align_h }};
+            text-align: {% if align_h == 'flex-start' %}left{% elsif align_h == 'flex-end' %}right{% else %}center{% endif %};
+          }
+          .card-{{ block.id }} .card-title {
+            color: {{ text_color }};
+          }
+          .card-{{ block.id }} .card-cta-wrapper {
+            justify-content: {% if align_h == 'flex-start' %}flex-start{% elsif align_h == 'flex-end' %}flex-end{% else %}center{% endif %};
+              width: 50%;
+            border-top: 1px solid {{ text_color | color_modify: 'alpha', 0.25 }};
+          }
+          .card-{{ block.id }} .card-cta {
+            color: {{ text_color }};
+          }
+          .card-{{ block.id }}:hover .card-cta-wrapper {
+            border-top-color: {{ accent_color | color_modify: 'alpha', 0.45 }};
+          }
+          .card-{{ block.id }}:hover .card-cta {
+            color: {{ accent_color }};
+          }
+        {%- endstyle -%}
+
+        <a href="{{ block.settings.button_link | default: '#' }}" class="promo-double-card card-{{ block.id }} {% if section.settings.enable_mobile_slider and section.blocks.size > 1 %}swiper-slide{% endif %}" {{ block.shopify_attributes }}>
+          <!-- Background media -->
+          <div class="card-bg">
+            {%- if block.settings.video != blank -%}
+              {{
+                block.settings.video
+                | video_tag:
+                  autoplay: true,
+                  loop: true,
+                  muted: true,
+                  playsinline: true,
+                  controls: false,
+                  preload: 'metadata',
+                  poster: card_img | image_url: width: 800
+              }}
+            {%- elsif block.settings.video_url != blank -%}
+              {%- if block.settings.video_url.type == 'youtube' -%}
+                <iframe
+                  src="https://www.youtube.com/embed/{{ block.settings.video_url.id }}?autoplay=1&mute=1&loop=1&playlist={{ block.settings.video_url.id }}&controls=0&playsinline=1&enablejsapi=1"
+                  allow="autoplay; encrypted-media"
+                  allowfullscreen
+                ></iframe>
+              {%- elsif block.settings.video_url.type == 'vimeo' -%}
+                <iframe
+                  src="https://player.vimeo.com/video/{{ block.settings.video_url.id }}?autoplay=1&muted=1&loop=1&background=1&playsinline=1"
+                  allow="autoplay; encrypted-media"
+                  allowfullscreen
+                ></iframe>
+              {%- endif -%}
+            {%- elsif block.settings.direct_video_url != blank -%}
+              <video
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="metadata"
+                {% if card_img != blank %}
+                  poster="{{ card_img | image_url: width: 800 }}"
+                {% endif %}
+              >
+                <source src="{{ block.settings.direct_video_url }}" type="video/mp4">
+              </video>
+            {%- elsif card_img != blank -%}
+              <img
+                src="{{ card_img | image_url: width: 800 }}"
+                alt="{{ block.settings.title | escape }}"
+                loading="lazy"
+                width="100%"
+                height="100%"
+              >
+            {%- else -%}
+              <div style="width:100%; height:100%; background: linear-gradient(135deg, #1b202c 0%, #0d0e12 100%);"></div>
+            {%- endif -%}
+          </div>
+
+          <!-- Overlay -->
+          <div class="card-overlay"></div>
+
+          <!-- Content -->
+          <div class="card-content">
+            {%- if block.settings.title != blank -%}
+              <h3 class="card-title">{{ block.settings.title }}</h3>
+            {%- endif -%}
+
+            {%- if block.settings.button_label != blank -%}
+              <div class="card-cta-wrapper">
+                <span class="card-cta">
+                  {{ block.settings.button_label }}
+                  <svg viewBox="0 0 16 12">
+                    <path d="M10.15 1L14.7 5.55C14.95 5.8 14.95 6.2 14.7 6.45L10.15 11M14 6H1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </div>
+            {%- endif -%}
+          </div>
+        </a>
+      {%- else -%}
+        <!-- Default state when no blocks added -->
+        <div style="text-align: center; padding: 40px; grid-column: 1 / -1; color: #888;">
+          Add promotional blocks in the theme customizer.
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.enable_mobile_slider and section.blocks.size > 1 -%}
+      <div class="swiper-pagination promo-double-pagination-{{ section.id }} mobile-only-pagination"></div>
+    {%- endif -%}
+  </div>
+</div>
+
+{%- if section.settings.enable_mobile_slider and section.blocks.size > 1 -%}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+
+  <script>
+    (function() {
+      let swiperInstance = null;
+      const runSwiper = function() {
+        const container = document.querySelector('.swiper-container-{{ section.id }}');
+        if (!container) return;
+        
+        const init = function() {
+          if (window.innerWidth < 750) {
+            if (!swiperInstance) {
+              swiperInstance = new Swiper('.swiper-container-{{ section.id }}', {
+                loop: {{ section.settings.autoplay_loop | default: true | json }},
+                autoplay: {% if section.settings.autoplay_enabled %} {
+                  delay: {{ section.settings.autoplay_speed | times: 1000 | default: 3000 }},
+                  disableOnInteraction: false
+                } {% else %} false {% endif %},
+                pagination: {
+                  el: '.promo-double-pagination-{{ section.id }}',
+                  clickable: true
+                },
+                slidesPerView: 1,
+                spaceBetween: 20
+              });
+            }
+          } else {
+            if (swiperInstance) {
+              swiperInstance.destroy(true, true);
+              swiperInstance = null;
+            }
+          }
+        };
+        
+        init();
+        window.addEventListener('resize', init);
+      };
+      
+      const checkSwiper = function() {
+        if (window.Swiper) {
+          runSwiper();
+        } else {
+          let retries = 0;
+          const timer = setInterval(function() {
+            if (window.Swiper) {
+              clearInterval(timer);
+              runSwiper();
+            }
+            retries++;
+            if (retries > 100) clearInterval(timer);
+          }, 50);
+        }
+      };
+      
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', checkSwiper);
+      } else {
+        checkSwiper();
+      }
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Custom Double Banners",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "gold_accent_color",
+      "label": "Gold Accent Color",
+      "default": "#c5a880"
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Card Aspect Ratio",
+      "options": [
+        { "value": "1/1", "label": "Square (1:1)" },
+        { "value": "4/5", "label": "Portrait (4:5)" },
+        { "value": "16/9", "label": "Landscape (16:9)" },
+        { "value": "custom", "label": "Custom (Use Height Sliders below)" }
+      ],
+      "default": "1/1"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 20,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Card Title Font Size",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "card_height_desktop",
+      "min": 250,
+      "max": 700,
+      "step": 50,
+      "unit": "px",
+      "label": "Desktop Card Height",
+      "default": 450
+    },
+    {
+      "type": "range",
+      "id": "card_height_mobile",
+      "min": 200,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "label": "Mobile Card Height",
+      "default": 350
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Card Border Radius",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "label": "Card Border Width",
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Card Border Color",
+      "default": "#eaeaea"
+    },
+    {
+      "type": "header",
+      "content": "Section Width & Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full Width Layout",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Container Max Width",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Mobile Slider Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_mobile_slider",
+      "label": "Enable Slider on Mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay_enabled",
+      "label": "Enable Autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Autoplay Speed (seconds)",
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay_loop",
+      "label": "Infinite Loop",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promo_card",
+      "name": "Promotional Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Background Image"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Shopify-hosted Video",
+          "info": "Autoplay, muted, loop, no controls."
+        },
+        {
+          "type": "video_url",
+          "id": "video_url",
+          "accept": [
+            "youtube",
+            "vimeo"
+          ],
+          "label": "Video URL (YouTube or Vimeo)",
+          "info": "Autoplay, muted, loop, no controls."
+        },
+        {
+          "type": "text",
+          "id": "direct_video_url",
+          "label": "Direct MP4 URL (Optional)",
+          "info": "Optional link to direct MP4 video file."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card Heading",
+          "default": "Eternal Sparkle"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label",
+          "default": "SHOP NOW"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "accent_color",
+          "label": "Hover Accent Color Override",
+          "info": "Leave blank to use global gold accent color."
+        },
+        {
+          "type": "color",
+          "id": "overlay_color",
+          "label": "Overlay Color",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "min": 0,
+          "max": 90,
+          "step": 5,
+          "label": "Overlay Opacity",
+          "default": 20
+        },
+        {
+          "type": "color",
+          "id": "hover_overlay_color",
+          "label": "Hover Overlay Color",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "hover_overlay_opacity",
+          "min": 0,
+          "max": 90,
+          "step": 5,
+          "label": "Hover Overlay Opacity",
+          "default": 35
+        },
+        {
+          "type": "select",
+          "id": "valign",
+          "label": "Vertical Text Position",
+          "options": [
+            { "value": "flex-start", "label": "Top" },
+            { "value": "center", "label": "Middle" },
+            { "value": "flex-end", "label": "Bottom" }
+          ],
+          "default": "flex-end"
+        },
+        {
+          "type": "select",
+          "id": "halign",
+          "label": "Horizontal Text Position",
+          "options": [
+            { "value": "flex-start", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "flex-end", "label": "Right" }
+          ],
+          "default": "center"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Double Banners",
+      "blocks": [
+        {
+          "type": "promo_card",
+          "settings": {
+            "title": "Eternal Sparkle",
+            "button_label": "SHOP NOW"
+          }
+        },
+        {
+          "type": "promo_card",
+          "settings": {
+            "title": "Timeless Sparkle",
+            "button_label": "SHOP NOW"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,630 @@
+{%- unless collection.metafields.custom.is_banned.value -%}
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+
+
+
+{%- assign raw_grid_images = collection.metafields.custom.grid_images.value -%}
+{%- assign promo_style_rules = "" -%}
+{%- assign promo_html = "" -%}
+{%- assign has_grid_images = false -%}
+
+{%- if raw_grid_images != blank -%}
+  {%- assign current_row = 2 -%}
+  {%- assign side = 'right' -%}
+  {%- assign products_required = 4 -%}
+  
+  {%- if raw_grid_images.size > 0 -%}
+    {%- for img in raw_grid_images -%}
+      {%- assign span = 1 -%}
+      {%- if img.aspect_ratio < 0.9 -%}
+        {%- assign span = 2 -%}
+      {%- endif -%}
+      
+      {%- if side == 'right' -%}
+        {%- assign grid_column = '3 / span 2' -%}
+        {%- assign next_side = 'left' -%}
+      {%- else -%}
+        {%- assign grid_column = '1 / span 2' -%}
+        {%- assign next_side = 'right' -%}
+      {%- endif -%}
+      {%- assign grid_row = current_row | append: ' / span ' | append: span -%}
+      
+      {%- if collection.products.size >= products_required -%}
+        {%- assign has_grid_images = true -%}
+        {%- capture rule -%}
+          .injected-item-{{ forloop.index }} {
+            grid-column: {{ grid_column }} !important;
+            grid-row: {{ grid_row }} !important;
+          }
+        {%- endcapture -%}
+        {%- assign promo_style_rules = promo_style_rules | append: rule -%}
+        
+        {%- capture html -%}
+          <li class="grid__item injected-grid-item injected-item-{{ forloop.index }}">
+            <div class="injected-image-wrapper">
+              <img src="{{ img | image_url: width: 1000 }}" alt="Promo {{ forloop.index }}" loading="lazy">
+            </div>
+          </li>
+        {%- endcapture -%}
+        {%- assign promo_html = promo_html | append: html -%}
+      {%- endif -%}
+      
+      {%- assign products_added = span | times: 2 | plus: 4 -%}
+      {%- assign products_required = products_required | plus: products_added -%}
+      {%- assign row_added = span | plus: 1 -%}
+      {%- assign current_row = current_row | plus: row_added -%}
+      {%- assign side = next_side -%}
+    {%- endfor -%}
+  {%- else -%}
+    {%- assign span = 1 -%}
+    {%- if raw_grid_images.aspect_ratio < 0.9 -%}
+      {%- assign span = 2 -%}
+    {%- endif -%}
+    {%- if side == 'right' -%}
+      {%- assign grid_column = '3 / span 2' -%}
+    {%- else -%}
+      {%- assign grid_column = '1 / span 2' -%}
+    {%- endif -%}
+    {%- assign grid_row = current_row | append: ' / span ' | append: span -%}
+    
+    {%- if collection.products.size >= products_required -%}
+      {%- assign has_grid_images = true -%}
+      {%- capture rule -%}
+        .injected-item-1 {
+          grid-column: {{ grid_column }} !important;
+          grid-row: {{ grid_row }} !important;
+        }
+      {%- endcapture -%}
+      {%- assign promo_style_rules = promo_style_rules | append: rule -%}
+      
+      {%- capture html -%}
+        <li class="grid__item injected-grid-item injected-item-1">
+          <div class="injected-image-wrapper">
+            <img src="{{ raw_grid_images | image_url: width: 1000 }}" alt="Promo 1" loading="lazy">
+          </div>
+        </li>
+      {%- endcapture -%}
+      {%- assign promo_html = promo_html | append: html -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- if has_grid_images -%}
+  <style>
+    @media screen and (min-width: 750px) {
+      #product-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: var(--grid-desktop-horizontal-spacing) !important;
+        row-gap: var(--grid-desktop-vertical-spacing) !important;
+        flex-wrap: unset !important;
+        grid-auto-flow: dense !important;
+      }
+      #product-grid .grid__item {
+        width: auto !important;
+        max-width: none !important;
+        margin: 0 !important;
+      }
+      .injected-grid-item {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
+        height: 100%;
+      }
+      .injected-grid-item:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+      .injected-image-wrapper {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      .injected-image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      .injected-grid-item:hover .injected-image-wrapper img {
+        transform: scale(1.05);
+      }
+      
+      {{ promo_style_rules }}
+    }
+    @media screen and (max-width: 749px) {
+      .injected-grid-item {
+        display: none !important;
+      }
+    }
+  </style>
+{%- endif -%}
+
+{{ 'quick-add.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  #ProductGridContainer-{{ section.id }} .page-width,
+  #ProductGridContainer-{{ section.id }} .page-width-custom {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    display: block;
+    {%- if section.settings.container_width == 'narrow' -%}
+      max-width: 1200px !important;
+    {%- elsif section.settings.container_width == 'medium' -%}
+      max-width: 1400px !important;
+    {%- elsif section.settings.container_width == 'wide' -%}
+      max-width: 1600px !important;
+    {%- elsif section.settings.container_width == 'full' -%}
+      max-width: 100% !important;
+    {%- else -%}
+      max-width: var(--page-width) !important;
+    {%- endif -%}
+  }
+
+  /* Force display grid and spacing matching the homepage */
+  #ProductGridContainer-{{ section.id }} #product-grid {
+    display: grid !important;
+    grid-template-columns: repeat({{ section.settings.columns_mobile }}, 1fr) !important;
+    gap: 20px !important;
+    row-gap: 20px !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    list-style: none !important;
+  }
+
+  #ProductGridContainer-{{ section.id }} #product-grid .grid__item {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    #ProductGridContainer-{{ section.id }} #product-grid {
+      {%- if has_grid_images -%}
+        grid-template-columns: repeat(4, 1fr) !important;
+      {%- else -%}
+        grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr) !important;
+      {%- endif -%}
+      gap: 30px !important;
+      row-gap: 30px !important;
+    }
+  }
+{%- endstyle -%}
+
+<!-- DEBUG: grid_images = {{ collection.metafields.custom.grid_images | json }} -->
+<!-- DEBUG: grid_images_value = {{ collection.metafields.custom.grid_images.value | json }} -->
+<!-- DEBUG: has_grid_images = {{ has_grid_images }} -->
+<!-- DEBUG: promo_image_1 = {{ promo_image_1 | json }} -->
+<!-- DEBUG: promo_image_2 = {{ promo_image_2 | json }} -->
+
+<div id="ProductGridContainer-{{ section.id }}" class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+  {%- paginate collection.products by section.settings.products_per_page -%}
+    {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
+    {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
+      <facet-filters-form class="facets facets-vertical-sort page-width small-hide">
+        <form class="facets-vertical-form" id="FacetSortForm">
+          <div class="facet-filters sorting caption">
+            <div class="facet-filters__field">
+              <h2 class="facet-filters__label caption-large text-body">
+                <label for="SortBy">{{ 'products.facets.sort_by_label' | t }}</label>
+              </h2>
+              <div class="select">
+                {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+                <select
+                  name="sort_by"
+                  class="facet-filters__sort select__select caption-large"
+                  id="SortBy"
+                  aria-describedby="a11y-refresh-page-message"
+                >
+                  {%- for option in collection.sort_options -%}
+                    <option
+                      value="{{ option.value | escape }}"
+                      {% if option.value == sort_by %}
+                        selected="selected"
+                      {% endif %}
+                    >
+                      {{ option.name | escape }}
+                    </option>
+                  {%- endfor -%}
+                </select>
+                <span class="svg-wrapper">
+                  {{- 'icon-caret.svg' | inline_asset_content -}}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-count-vertical light" role="status">
+            <h2 class="product-count__text text-body">
+              <span id="ProductCountDesktop">
+                {%- if collection.results_count -%}
+                  {{
+                    'templates.search.results_with_count'
+                    | t: terms: collection.terms, count: collection.results_count
+                  }}
+                {%- elsif collection.products_count == collection.all_products_count -%}
+                  {{ 'products.facets.product_count_simple' | t: count: collection.products_count }}
+                {%- else -%}
+                  {{
+                    'products.facets.product_count'
+                    | t: product_count: collection.products_count, count: collection.all_products_count
+                  }}
+                {%- endif -%}
+              </span>
+            </h2>
+            {%- render 'loading-spinner' -%}
+          </div>
+        </form>
+      </facet-filters-form>
+    {%- endif -%}
+
+    <div class="{% if section.settings.filter_type == 'vertical' %} facets-vertical {% if section.settings.container_width == 'standard' %}page-width{% else %}page-width-custom{% endif %}{% endif %}">
+      {{ 'component-facets.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+      {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+        <aside
+          aria-labelledby="verticalTitle"
+          class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} {% if section.settings.container_width == 'standard' %}page-width{% else %}page-width-custom{% endif %}{% endif %}"
+          id="main-collection-filters"
+          data-id="{{ section.id }}"
+        >
+          {% render 'facets',
+            results: collection,
+            enable_filtering: section.settings.enable_filtering,
+            enable_sorting: section.settings.enable_sorting,
+            filter_type: section.settings.filter_type,
+            paginate: paginate
+          %}
+        </aside>
+      {%- endif -%}
+
+      <div
+        class="product-grid-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+        id="ProductGridContainer"
+        {% if settings.animations_reveal_on_scroll %}
+          data-cascade
+        {% endif %}
+      >
+        {%- if collection.products.size == 0 -%}
+          <div class="collection collection--empty {% if section.settings.container_width == 'standard' %}page-width{% else %}page-width-custom{% endif %}" id="product-grid" data-id="{{ section.id }}">
+            <div class="loading-overlay gradient"></div>
+            <div class="title-wrapper center">
+              <h2 class="title title--primary">
+                {{ 'sections.collection_template.empty' | t -}}
+                <br>
+                {{
+                  'sections.collection_template.use_fewer_filters_html'
+                  | t: link: collection.url, class: 'underlined-link link'
+                }}
+              </h2>
+            </div>
+          </div>
+        {%- else -%}
+          <div
+            class="collection{% if section.settings.filter_type != 'vertical' %} {% if section.settings.container_width == 'standard' %}page-width{% else %}page-width-custom{% endif %}{% endif %}"
+          >
+            <div class="loading-overlay gradient"></div>
+            <ul
+              id="product-grid"
+              data-id="{{ section.id }}"
+              class="
+                grid product-grid grid--{{ section.settings.columns_mobile }}-col-tablet-down
+                grid--{{ section.settings.columns_desktop }}-col-desktop
+              "
+            >
+              {% assign skip_card_product_styles = false %}
+              {%- for product in collection.products -%}
+                {% assign lazy_load = false %}
+                {%- if forloop.index > 2 -%}
+                  {%- assign lazy_load = true -%}
+                {%- endif -%}
+                <li
+                  class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                  {% if settings.animations_reveal_on_scroll %}
+                    data-cascade
+                    style="--animation-order: {{ forloop.index }};"
+                  {% endif %}
+                >
+                  {% render 'custom-card-product',
+                    card_product: product,
+                    media_aspect_ratio: section.settings.image_ratio,
+                    lazy_load: lazy_load,
+                    section_id: section.id
+                  %}
+                </li>
+                {%- assign skip_card_product_styles = true -%}
+              {%- endfor -%}
+
+              {%- if paginate.current_page == 1 and has_grid_images -%}
+                {{ promo_html }}
+              {%- endif -%}
+            </ul>
+
+            {%- if paginate.pages > 1 -%}
+              {% render 'pagination', paginate: paginate, anchor: '' %}
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endpaginate -%}
+</div>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Custom Prod Grid",
+  "class": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 36,
+      "step": 4,
+      "default": 16,
+      "label": "Products per page"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 4,
+      "label": "Number of columns on desktop"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "default": "2",
+      "label": "Columns on mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 column"
+        },
+        {
+          "value": "2",
+          "label": "2 columns"
+        }
+      ]
+    },    
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "container_width",
+      "label": "Container Width",
+      "options": [
+        { "value": "standard", "label": "Theme Page Width" },
+        { "value": "narrow", "label": "Narrow (1200px)" },
+        { "value": "medium", "label": "Medium (1400px)" },
+        { "value": "wide", "label": "Wide (1600px)" },
+        { "value": "full", "label": "Full Width" }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "Adapt to image"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        }
+      ],
+      "default": "adapt",
+      "label": "Image ratio"
+    },
+    {
+      "type": "header",
+      "content": "Product Card Customizer"
+    },
+    {
+      "type": "range",
+      "id": "card_corner_radius",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Card Corner Radius",
+      "default": 20
+    },
+    {
+      "type": "select",
+      "id": "card_text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "card_title_font_size",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Font Size",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "card_title_font_weight",
+      "label": "Title Font Weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-Bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra Bold" }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "color",
+      "id": "card_title_color",
+      "label": "Title Color",
+      "default": "#111827"
+    },
+    {
+      "type": "range",
+      "id": "card_price_font_size",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Price Font Size",
+      "default": 13
+    },
+    {
+      "type": "color",
+      "id": "card_price_color",
+      "label": "Price Color",
+      "default": "#4b5563"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_hover_slideshow",
+      "label": "Enable Image Slideshow on Hover",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_quick_link",
+      "label": "Enable Quick View/Link Icon (Top Right)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_quick_add",
+      "label": "Enable Quick Add Button on Hover",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "quick_add_text",
+      "label": "Quick Add Button Text",
+      "default": "ADD TO CART"
+    },
+    {
+      "type": "color",
+      "id": "quick_add_bg_color",
+      "label": "Quick Add Button Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "quick_add_text_color",
+      "label": "Quick Add Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Filters and Sorting"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "default": true,
+      "label": "Enable Filtering"
+    },
+    {
+      "type": "select",
+      "id": "filter_type",
+      "options": [
+        {
+          "value": "horizontal",
+          "label": "Horizontal"
+        },
+        {
+          "value": "vertical",
+          "label": "Vertical"
+        },
+        {
+          "value": "drawer",
+          "label": "Drawer"
+        }
+      ],
+      "default": "horizontal",
+      "label": "Filter type"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "default": true,
+      "label": "Enable Sorting"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Prod Grid"
+    }
+  ]
+}
+{% endschema %}

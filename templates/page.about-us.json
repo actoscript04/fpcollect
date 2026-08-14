@@ -1,0 +1,218 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "about_hero": {
+      "type": "custom-about-hero",
+      "settings": {
+        "title": "About Us",
+        "image": "shopify://shop_images/1900x350.png",
+        "text_alignment": "flex-end",
+        "text_color": "#FFFFFF",
+        "bg_color": "#FFFFFF",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0,
+        "height_desktop": 350,
+        "height_mobile": 200,
+        "title_size_desktop": 48,
+        "title_size_mobile": 32,
+        "show_breadcrumbs": true
+      }
+    },
+    "about_intro": {
+      "type": "custom-about-intro",
+      "settings": {
+        "logo_column_width": 40,
+        "logo_max_width": 250,
+        "logo_image": "shopify://shop_images/image_1_copy_1.png",
+        "eyebrow": "About Us",
+        "heading": "Crafting Elegance, Creating Memories",
+        "description": "<p>At our jewelry store, each piece is crafted with passion, precision, and a commitment to exceptional craftsmanship. Our collection merges design with modern elegance to create jewelry that celebrates life's most meaningful moments. From delicate everyday essentials to statement pieces, our collection is designed to inspire confidence, beauty, and lasting memories.</p>",
+        "heading_size_desktop": 36,
+        "heading_size_mobile": 28,
+        "bg_color": "#ffffff",
+        "text_color": "#121212",
+        "eyebrow_color": "#888888",
+        "heading_color": "#121212",
+        "description_color": "#4c4c4c",
+        "accent_color": "#121212",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "about_legacy": {
+      "type": "aboutsecond",
+      "settings": {
+        "eyebrow": "The House of Elegance",
+        "heading": "<p>A Legacy of Elegance, Designed for Generations</p>",
+        "heading_tag": "h3",
+        "button_label": "SHOP NOW",
+        "button_url": "",
+        "image_top_left": "shopify://shop_images/1x1TOP.png",
+        "image_bottom_left": "shopify://shop_images/Bottom.png",
+        "image_main": "shopify://shop_images/2345.png",
+        "image_radius": 24,
+        "background_color": "#f8f8f8",
+        "text_primary_color": "#121212",
+        "text_secondary_color": "#888888",
+        "link_color": "#121212",
+        "accent_color": "#555555",
+        "container_max_width": 1280,
+        "section_padding_top": 48,
+        "section_padding_bottom": 48
+      }
+    },
+    "about_overlap": {
+      "type": "custom-about-overlap",
+      "settings": {
+        "layout": "normal",
+        "border_radius": 12,
+        "overlap_border_width": 4,
+        "image_base": "shopify://shop_images/WhatsApp_Image_2026-06-03_at_4.06.40_PM_2.jpg",
+        "image_overlap": "shopify://shop_images/MODEL1.png",
+        "eyebrow": "Find Your Statement",
+        "heading": "Jewelry Which Fit Everyone Budget and Taste!",
+        "description": "<p>Jewelry has been a highly competitive industry for decades, but our commitment to craftsmanship and transparency sets us apart. We source the finest gemstones and metals directly to bring you luxury designs at accessible prices.</p><p>Whether you are searching for a brilliant diamond engagement ring, a classic gold chain, or a minimal everyday pendant, we design jewelry that aligns with your taste and fits your budget perfectly.</p>",
+        "btn_label": "SHOP NOW",
+        "btn_link": "",
+        "heading_size_desktop": 36,
+        "heading_size_mobile": 28,
+        "bg_color": "#ffffff",
+        "text_color": "#121212",
+        "eyebrow_color": "#888888",
+        "heading_color": "#121212",
+        "description_color": "#4c4c4c",
+        "btn_color": "#121212",
+        "btn_hover_color": "#c5a880",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "about_curved": {
+      "type": "custom-about-curved",
+      "settings": {
+        "layout": "normal",
+        "min_height_desktop": 500,
+        "mobile_image_height": 340,
+        "curve_radius_mobile": 40,
+        "curve_radius_desktop": 300,
+        "image": "shopify://shop_images/0000_01.png",
+        "eyebrow": "Crafted with Purpose",
+        "heading": "Where Every Detail Reflects Timeless Beauty",
+        "description": "<p>Our jewelry is thoughtfully designed to blend modern elegance with timeless appeal. Each piece is crafted with the highest attention to detail, using only the finest materials to ensure they are cherished for generations to come.</p><p>We believe jewelry is more than just an accessory, it's a reflection of personal style and storytelling. From classic designs to modern statements, every piece in our collection is crafted with passion and dedication to quality.</p>",
+        "heading_size_desktop": 40,
+        "heading_size_mobile": 28,
+        "bg_color": "#f2f0ed",
+        "text_color": "#121212",
+        "eyebrow_color": "#666666",
+        "divider_color": "#cccccc",
+        "heading_color": "#121212",
+        "description_color": "#555555",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "padding_left": 20
+      }
+    },
+    "about_promise": {
+      "type": "custom-promise",
+      "blocks": {
+        "promise_1": {
+          "type": "promise_badge",
+          "settings": {
+            "preset_icon": "diamond",
+            "custom_svg": "",
+            "title": "Certified Diamonds",
+            "description": ""
+          }
+        },
+        "promise_2": {
+          "type": "promise_badge",
+          "settings": {
+            "preset_icon": "payment",
+            "custom_svg": "",
+            "title": "Secure Payment",
+            "description": ""
+          }
+        },
+        "promise_3": {
+          "type": "promise_badge",
+          "settings": {
+            "preset_icon": "shipping",
+            "custom_svg": "",
+            "title": "Free Shipping",
+            "description": ""
+          }
+        },
+        "promise_4": {
+          "type": "promise_badge",
+          "settings": {
+            "preset_icon": "return",
+            "custom_svg": "",
+            "title": "Quick Delivery",
+            "description": ""
+          }
+        }
+      },
+      "block_order": [
+        "promise_1",
+        "promise_2",
+        "promise_3",
+        "promise_4"
+      ],
+      "disabled": true,
+      "settings": {
+        "bg_color": "#1a1a1a",
+        "text_color": "#ffffff",
+        "icon_color": "#ffffff",
+        "icon_size": 32,
+        "subtitle": "",
+        "title": "The FP Collection Promise",
+        "title_size": 28,
+        "description": "",
+        "columns_mobile": "2",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "about_newsletter": {
+      "type": "custom-about-newsletter",
+      "disabled": true,
+      "settings": {
+        "heading": "Subscribe for updates, tips & exclusive offers",
+        "placeholder_text": "Enter your email address",
+        "btn_label": "SUBSCRIBE",
+        "subtext": "<p>By subscribing you agree to our <a href=\"/pages/terms\">Terms & Conditions</a> and <a href=\"/pages/privacy\">Privacy Policy</a>.</p>",
+        "heading_size_desktop": 24,
+        "heading_size_mobile": 20,
+        "bg_color": "#ffffff",
+        "heading_color": "#121212",
+        "text_color": "#121212",
+        "border_color": "#121212",
+        "input_bg_color": "#ffffff",
+        "btn_bg_color": "#121212",
+        "btn_text_color": "#ffffff",
+        "btn_hover_bg_color": "#c5a880",
+        "btn_hover_text_color": "#ffffff",
+        "subtext_color": "#888888",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    }
+  },
+  "order": [
+    "about_hero",
+    "about_intro",
+    "about_legacy",
+    "about_overlap",
+    "about_curved",
+    "about_promise",
+    "about_newsletter"
+  ]
+}

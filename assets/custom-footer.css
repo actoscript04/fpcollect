@@ -1,0 +1,543 @@
+/* Custom Luxury Footer Stylesheet */
+
+.custom-footer-section {
+  padding: 0 !important;
+  width: 100%;
+}
+
+.custom-footer-container {
+  padding: 0 2rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.custom-footer-container--narrow {
+  max-width: 1000px;
+}
+
+.custom-footer-container--page-width {
+  max-width: 1200px;
+}
+
+.custom-footer-container--wide {
+  max-width: 1400px;
+}
+
+.custom-footer-container--full {
+  max-width: 95%;
+}
+
+/* 1. Newsletter Signup Banner (Light Section) */
+.custom-footer-newsletter-banner {
+  padding: 8rem 0;
+  text-align: center;
+  border-bottom: 1px solid rgba(18, 18, 18, 0.08);
+}
+
+.footer-newsletter-content {
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.footer-newsletter-heading {
+  font-family: var(--font-heading-family);
+  font-size: 2.8rem;
+  font-weight: 500;
+  margin-top: 0;
+  margin-bottom: 3.5rem;
+  letter-spacing: 0.05rem;
+  line-height: 1.2;
+}
+
+/* Pill Input Container */
+.custom-footer-newsletter-banner .newsletter-form__field-wrapper {
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.custom-footer-newsletter-banner .field {
+  display: flex;
+  position: relative;
+  align-items: center;
+  width: 100%;
+  border-radius: 3rem;
+  padding: 0.4rem;
+  margin-bottom: 1.5rem;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.custom-footer-newsletter-input {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  height: 4.8rem !important;
+  width: 100% !important;
+  padding: 0 15rem 0 2.5rem !important;
+  font-size: 1.4rem !important;
+  font-family: var(--font-body-family);
+  outline: none !important;
+}
+
+.footer-newsletter-submit-button {
+  position: absolute;
+  right: 0.4rem;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  border: none;
+  border-radius: 2.5rem;
+  padding: 0 3.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.15rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  font-family: var(--font-body-family);
+}
+
+.footer-newsletter-submit-button:hover {
+  opacity: 0.9;
+}
+
+.footer-newsletter-disclaimer {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  margin-top: 1.5rem;
+}
+
+.footer-newsletter-disclaimer a {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+/* 2. Main Footer (Dark Section) */
+.custom-footer-dark-content {
+  padding: 8rem 0 4rem;
+}
+
+.footer-main-grid {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1fr 1.5fr;
+  gap: 6rem;
+  margin-bottom: 5rem;
+  text-align: left;
+}
+
+.footer-main-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-brand-info {
+  margin-bottom: 2rem;
+}
+
+.footer-brand-logo {
+  margin-bottom: 2.5rem;
+  display: block;
+}
+
+.footer-brand-logo img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+.footer-brand-logo-text {
+  font-family: var(--font-heading-family);
+  font-size: 2.4rem;
+  font-weight: 500;
+  letter-spacing: 0.1rem;
+  margin-bottom: 2rem;
+  display: block;
+}
+
+.footer-brand-desc p,
+.footer-brand-desc {
+  font-size: 1.4rem;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.footer-col-heading {
+  font-family: var(--font-heading-family);
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.05rem;
+}
+
+.footer-menu-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-menu-links li {
+  margin-bottom: 1rem;
+}
+
+.footer-link {
+  text-decoration: none;
+  font-size: 1.4rem;
+  transition: color 0.2s;
+  font-family: var(--font-body-family);
+}
+
+.footer-text-content {
+  font-size: 1.4rem;
+  line-height: 1.6;
+}
+
+.footer-text-content p {
+  margin: 0 0 1rem 0;
+}
+
+.footer-text-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* Divider Lines */
+.footer-divider-line {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 5rem 0;
+}
+
+/* 3. Instagram Feed Section */
+.footer-instagram-section {
+  margin-bottom: 3rem;
+}
+
+.footer-instagram-heading {
+  font-family: var(--font-heading-family);
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 2.5rem;
+  letter-spacing: 0.05rem;
+}
+
+.footer-instagram-heading-link {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.footer-instagram-heading-link:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+  text-underline-offset: 0.4rem;
+}
+
+.footer-instagram-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.5rem;
+}
+
+.footer-instagram-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.8rem;
+  aspect-ratio: 1 / 1;
+}
+
+.footer-instagram-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.footer-instagram-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.footer-instagram-item:hover .footer-instagram-img {
+  transform: scale(1.08);
+}
+
+/* 4. Bottom Navigation & Socials */
+.footer-bottom-nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-bottom-left {
+  display: flex;
+  align-items: center;
+}
+
+/* Circular White Background Social Icons with Dark Logos */
+.custom-footer-social-icons {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.custom-footer-social-icons .list-social__item {
+  display: block;
+}
+
+.custom-footer-social-icons .list-social__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #121212 !important;
+  /* Always dark logo for high contrast */
+  transition: transform 0.2s, background-color 0.2s;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.custom-footer-social-icons .list-social__link:hover {
+  transform: translateY(-3px);
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.custom-footer-social-icons .list-social__link .svg-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-footer-social-icons .list-social__link svg {
+  width: 2rem;
+  height: 2rem;
+  fill: currentColor;
+}
+
+.footer-bottom-right {
+  display: flex;
+  align-items: center;
+}
+
+.footer-policy-links {
+  display: flex;
+  gap: 3.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-policy-links a {
+  font-size: 1.4rem;
+  text-decoration: none;
+  transition: color 0.2s;
+  font-family: var(--font-body-family);
+}
+
+.footer-divider-line--bottom {
+  margin: 2rem 0 2rem;
+}
+
+/* 5. Copyright Center Row */
+.footer-copyright-row {
+  text-align: center;
+}
+
+.footer-copyright-text {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.footer-copyright-text a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+
+/* Shimmer Loading Animations */
+@keyframes instagramShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.instagram-loading-shimmer {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 25%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.05) 75%);
+  background-size: 200% 100%;
+  animation: instagramShimmer 1.5s infinite;
+}
+
+.instagram-loading-shimmer img {
+  opacity: 0;
+}
+
+/* --- RESPONSIVENESS (MEDIA QUERIES) --- */
+
+@media screen and (max-width: 989px) {
+  .footer-main-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .footer-instagram-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .custom-footer-newsletter-banner {
+    padding: 5rem 0;
+  }
+
+  .footer-newsletter-heading {
+    font-size: 2.2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .custom-footer-newsletter-banner .field {
+    flex-direction: column;
+    background: transparent;
+    border-radius: 0;
+    gap: 1.2rem;
+    padding: 0;
+  }
+
+  .custom-footer-newsletter-input {
+    border-radius: 3rem !important;
+    padding: 0 2.5rem !important;
+    height: 5rem !important;
+    text-align: center;
+    background-color: rgba(18, 18, 18, 0.08) !important;
+  }
+
+  /* Adjust background-color in case text color is dark or light */
+  .custom-footer-newsletter-banner .custom-footer-newsletter-input {
+    background-color: currentColor;
+    /* fallback */
+    background-color: rgba(var(--color-foreground), 0.08) !important;
+  }
+
+  .footer-newsletter-submit-button {
+    position: static;
+    width: 100%;
+    height: 5rem;
+    border-radius: 3rem;
+  }
+
+  .custom-footer-dark-content {
+    padding: 5rem 0 3rem;
+  }
+
+  .footer-main-grid {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .footer-brand-logo,
+  .footer-brand-logo-text {
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-col-heading {
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-instagram-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .footer-bottom-nav-row {
+    flex-direction: column;
+    gap: 2.5rem;
+    text-align: center;
+  }
+
+  .footer-policy-links {
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .footer-divider-line {
+    margin: 3.5rem 0;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .footer-instagram-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile Accordion Styles */
+@media screen and (max-width: 749px) {
+  .footer-accordion-trigger {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    margin: 0 !important;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .footer-accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .footer-accordion-content .footer-menu-links {
+    padding: 1.5rem 0;
+  }
+
+  .footer-accordion-content .footer-menu-links li {
+    margin-bottom: 0.8rem;
+  }
+
+  .footer-accordion-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  .footer-accordion-icon svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    transition: transform 0.3s ease;
+  }
+
+  .footer-accordion-icon .line-vertical {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    transform-origin: center;
+  }
+
+  .footer-accordion-trigger.is-open .footer-accordion-icon .line-vertical {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .footer-accordion-icon {
+    display: none !important;
+  }
+
+  .footer-accordion-content {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}

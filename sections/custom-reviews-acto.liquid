@@ -1,0 +1,778 @@
+{%- if section.settings.enable_slider -%}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+{%- endif -%}
+
+{%- style -%}
+.reviews-section-{{ section.id }} {
+background-color: {{ section.settings.bg_color }};
+padding: calc({{ section.settings.padding_top }}px * 0.6) 0 calc({{ section.settings.padding_bottom }}px * 0.6) 0;
+}
+
+@media screen and (min-width: 750px) {
+.reviews-section-{{ section.id }} {
+padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px 0;
+}
+}
+
+/* ===== SECTION HEADER (matches provided product-grid heading style exactly) ===== */
+.reviews-section-{{ section.id }} .section-header {
+text-align: center;
+max-width: 800px;
+margin: 0 auto 50px auto;
+padding: 0 20px;
+}
+
+.reviews-section-{{ section.id }} .reviews-subtitle {
+font-family: var(--font-body-family) !important;
+font-size: 14px !important;
+font-weight: 500 !important;
+text-transform: none;
+letter-spacing: 0.15em !important;
+color: {{ section.settings.text_color | default: '#121212' }} !important;
+opacity: 0.6;
+display: block !important;
+margin-bottom: 0 !important;
+text-align: center !important;
+}
+
+.reviews-section-{{ section.id }} .reviews-subtitle-divider {
+width: 320px !important;
+max-width: 90% !important;
+height: 1px !important;
+background-color: {{ section.settings.text_color | default: '#121212' }} !important;
+margin: 12px auto 18px auto !important;
+display: block !important;
+}
+
+.reviews-section-{{ section.id }} .reviews-title {
+font-family: var(--font-heading-family), sans-serif !important;
+font-size: calc({{ section.settings.title_size }}px * 0.8) !important;
+font-weight: 700 !important;
+color: {{ section.settings.text_color | default: '#121212' }} !important;
+margin: 0 auto 16px auto !important;
+letter-spacing: 0.02em !important;
+line-height: 1.2 !important;
+text-align: center !important;
+}
+
+@media screen and (min-width: 750px) {
+.reviews-section-{{ section.id }} .reviews-title {
+font-size: {{ section.settings.title_size }}px !important;
+}
+}
+
+.reviews-section-{{ section.id }} .reviews-description {
+font-family: var(--font-body-family), sans-serif !important;
+font-size: 14px !important;
+font-weight: 300 !important;
+line-height: 1.6 !important;
+color: {{ section.settings.text_color | default: '#121212' }} !important;
+opacity: 0.75;
+margin: 0 auto !important;
+max-width: 680px !important;
+text-align: center !important;
+}
+
+/* ===== CONTAINER ===== */
+.reviews-section-{{ section.id }} .reviews-container {
+width: 100%;
+margin: 0 auto;
+padding: 0 20px;
+{%- if section.settings.full_width -%}
+max-width: 100%;
+{%- else -%}
+max-width: {{ section.settings.content_width | default: 1200 }}px;
+{%- endif -%}
+}
+
+/* ===== REVIEW CARD ===== */
+.reviews-section-{{ section.id }} .review-card {
+background-color: {{ section.settings.card_bg_color | default: '#ffffff' }};
+border-radius: {{ section.settings.card_border_radius }}px;
+border: 1px solid {{ section.settings.card_border_color | default: 'rgba(18,18,18,0.08)' }};
+overflow: hidden;
+display: flex;
+flex-direction: column;
+height: 100%;
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+
+.reviews-section-{{ section.id }} .review-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+}
+
+/* ===== CARD IMAGE ===== */
+.reviews-section-{{ section.id }} .review-card__image-wrap {
+width: 100%;
+aspect-ratio: 4 / 3;
+overflow: hidden;
+position: relative;
+background-color: #f5f5f5;
+}
+
+.reviews-section-{{ section.id }} .review-card__image-wrap img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+transition: transform 0.5s ease;
+}
+
+.reviews-section-{{ section.id }} .review-card:hover .review-card__image-wrap img {
+transform: scale(1.04);
+}
+
+/* ===== CARD BODY ===== */
+.reviews-section-{{ section.id }} .review-card__body {
+padding: 20px 20px 16px 20px;
+flex: 1;
+display: flex;
+flex-direction: column;
+gap: 0;
+}
+
+.reviews-section-{{ section.id }} .review-card__text {
+font-family: var(--font-body-family), sans-serif;
+font-size: 13px;
+font-weight: 300;
+line-height: 1.65;
+color: {{ section.settings.text_color | default: '#121212' }};
+opacity: 0.78;
+margin: 0 0 18px 0;
+flex: 1;
+}
+
+/* ===== REVIEWER ROW ===== */
+.reviews-section-{{ section.id }} .review-card__reviewer {
+display: flex;
+align-items: center;
+gap: 12px;
+margin-bottom: 12px;
+}
+
+.reviews-section-{{ section.id }} .review-card__avatar {
+width: 40px;
+height: 40px;
+border-radius: 50%;
+overflow: hidden;
+flex-shrink: 0;
+background-color: #e8e8e8;
+}
+
+.reviews-section-{{ section.id }} .review-card__avatar img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+
+.reviews-section-{{ section.id }} .review-card__name {
+font-family: var(--font-body-family), sans-serif;
+font-size: 12px;
+font-weight: 700;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+color: {{ section.settings.text_color | default: '#121212' }};
+margin: 0;
+}
+
+/* ===== STARS ===== */
+.reviews-section-{{ section.id }} .review-card__stars {
+display: flex;
+gap: 3px;
+align-items: center;
+}
+
+.reviews-section-{{ section.id }} .review-card__stars svg {
+width: 14px;
+height: 14px;
+fill: {{ section.settings.gold_accent_color | default: '#c5a880' }};
+flex-shrink: 0;
+}
+
+/* ===== GRID (non-slider) ===== */
+.reviews-section-{{ section.id }} .reviews-grid {
+display: grid;
+grid-template-columns: repeat({{ section.settings.columns_mobile }}, 1fr);
+gap: 20px;
+}
+
+@media screen and (min-width: 750px) {
+.reviews-section-{{ section.id }} .reviews-grid {
+grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);
+gap: 24px;
+}
+}
+
+/* ===== SWIPER ===== */
+.reviews-section-{{ section.id }} .swiper {
+width: 100%;
+height: auto;
+}
+
+.reviews-section-{{ section.id }} .swiper-wrapper {
+display: flex;
+align-items: stretch;
+}
+
+.reviews-section-{{ section.id }} .swiper-slide {
+height: auto;
+}
+
+.reviews-section-{{ section.id }} .swiper-slide .review-card {
+height: 100%;
+}
+
+/* ===== CAROUSEL NAV (mirrors product grid nav exactly) ===== */
+.reviews-section-{{ section.id }} .carousel-nav {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 30px;
+max-width: 500px;
+margin: 40px auto 0 auto;
+user-select: none;
+}
+
+.reviews-section-{{ section.id }} .carousel-arrow {
+background: none;
+border: none;
+cursor: pointer;
+color: {{ section.settings.text_color }};
+opacity: 0.6;
+padding: 8px;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: opacity 0.3s ease, transform 0.2s ease;
+}
+
+.reviews-section-{{ section.id }} .carousel-arrow:hover {
+opacity: 1;
+}
+
+.reviews-section-{{ section.id }} .carousel-arrow:active {
+transform: scale(0.9);
+}
+
+.reviews-section-{{ section.id }} .carousel-arrow svg {
+width: 16px;
+height: 16px;
+display: block;
+}
+
+.reviews-section-{{ section.id }} .swiper-pagination-progressbar.carousel-progress-bar-wrapper {
+position: relative;
+flex-grow: 1;
+height: 1px !important;
+background-color: rgba(18, 18, 18, 0.12);
+top: auto !important;
+bottom: auto !important;
+left: auto !important;
+width: auto !important;
+}
+
+.reviews-section-{{ section.id }} .swiper-pagination-progressbar .swiper-pagination-progressbar-fill {
+background-color: {{ section.settings.gold_accent_color | default: '#c5a880' }} !important;
+height: 2px !important;
+top: -0.5px !important;
+position: absolute;
+}
+
+/* ===== SLIDE-IN ANIMATION ===== */
+@keyframes reviews-slide-in-{{ section.id }} {
+from {
+opacity: 0;
+transform: translateY(28px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+.reviews-section-{{ section.id }}.animate--slide-in {
+animation: reviews-slide-in-{{ section.id }} 0.7s cubic-bezier(0.22, 0.8, 0.4, 1) both;
+}
+{%- endstyle -%}
+
+<div class="reviews-section-{{ section.id }} scroll-trigger animate--slide-in">
+
+    <!-- Section Header -->
+    <div class="section-header">
+        {%- if section.settings.subtitle != blank -%}
+        <span class="reviews-subtitle">{{ section.settings.subtitle }}</span>
+        <span class="reviews-subtitle-divider"></span>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+        <h2 class="reviews-title">{{ section.settings.title }}</h2>
+        {%- endif -%}
+        {%- if section.settings.description != blank -%}
+        <p class="reviews-description">{{ section.settings.description }}</p>
+        {%- endif -%}
+    </div>
+
+    <div class="reviews-container">
+        {%- if section.settings.enable_slider -%}
+        <div class="swiper reviews-swiper-{{ section.id }}">
+            <div class="swiper-wrapper">
+                {%- else -%}
+                <div class="reviews-grid">
+                    {%- endif -%}
+
+                    {%- for block in section.blocks -%}
+                    {%- assign rating = block.settings.rating | default: 5 -%}
+                    <div class="{% if section.settings.enable_slider %}swiper-slide{% endif %}" {{
+                        block.shopify_attributes }}>
+                        <div class="review-card">
+
+                            {%- if block.settings.review_image != blank -%}
+                            <div class="review-card__image-wrap">
+                                <img src="{{ block.settings.review_image | image_url: width: 600 }}"
+                                    alt="{{ block.settings.reviewer_name | escape }}" width="600" height="450"
+                                    loading="lazy">
+                            </div>
+                            {%- endif -%}
+
+                            <div class="review-card__body">
+                                {%- if block.settings.review_text != blank -%}
+                                <p class="review-card__text">{{ block.settings.review_text }}</p>
+                                {%- endif -%}
+
+                                <div class="review-card__reviewer">
+                                    {%- if block.settings.avatar_image != blank -%}
+                                    <div class="review-card__avatar">
+                                        <img src="{{ block.settings.avatar_image | image_url: width: 80 }}"
+                                            alt="{{ block.settings.reviewer_name | escape }}" width="40" height="40"
+                                            loading="lazy">
+                                    </div>
+                                    {%- endif -%}
+                                    <span class="review-card__name">{{ block.settings.reviewer_name | default: 'Happy
+                                        Customer' }}</span>
+                                </div>
+
+                                <div class="review-card__stars" aria-label="{{ rating }} out of 5 stars">
+                                    {%- for i in (1..5) -%}
+                                    {%- if i <= rating -%} <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                                        aria-hidden="true">
+                                        <polygon
+                                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                                        </svg>
+                                        {%- else -%}
+                                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+                                            style="fill: rgba(18,18,18,0.15);">
+                                            <polygon
+                                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                                        </svg>
+                                        {%- endif -%}
+                                        {%- endfor -%}
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    {%- else -%}
+                    <!-- Placeholder cards when no blocks are added -->
+                    {%- assign placeholder_names = 'Sophia Laurent,Emma Collins,Isabella Moore,Olivia Bennett' | split:
+                    ',' -%}
+                    {%- assign placeholder_texts = 'Every design tells a story of elegance, passion, and craftsmanship.
+                    We believe jewellery is more than an accessory. It is a reflection of memories, milestones, and
+                    personal style.,Every design tells a story of elegance, passion, and craftsmanship. We believe
+                    jewellery is more than an accessory. It is a reflection of memories, milestones, and personal
+                    style.,Every design tells a story of elegance, passion, and craftsmanship. We believe jewellery is
+                    more than an accessory. It is a reflection of memories, milestones, and personal style.,Every design
+                    tells a story of elegance, passion, and craftsmanship. We believe jewellery is more than an
+                    accessory. It is a reflection of memories, milestones, and personal style.' | split: ',' -%}
+                    {%- for i in (1..4) -%}
+                    {%- assign name_index = forloop.index0 -%}
+                    <div class="{% if section.settings.enable_slider %}swiper-slide{% endif %}">
+                        <div class="review-card">
+                            <div class="review-card__image-wrap">
+                                {{ 'product-' | append: i | placeholder_svg_tag: 'placeholder-svg' }}
+                            </div>
+                            <div class="review-card__body">
+                                <p class="review-card__text">{{ placeholder_texts[name_index] }}</p>
+                                <div class="review-card__reviewer">
+                                    <div class="review-card__avatar"
+                                        style="background:#e8e4de;display:flex;align-items:center;justify-content:center;">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#999"
+                                            stroke-width="1.5">
+                                            <circle cx="12" cy="8" r="4" />
+                                            <path d="M4 20c0-4 3.58-7 8-7s8 3 8 7" />
+                                        </svg>
+                                    </div>
+                                    <span class="review-card__name">{{ placeholder_names[name_index] }}</span>
+                                </div>
+                                <div class="review-card__stars">
+                                    {%- for s in (1..5) -%}
+                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <polygon
+                                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                                    </svg>
+                                    {%- endfor -%}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {%- endfor -%}
+                    {%- endfor -%}
+
+                    {%- if section.settings.enable_slider -%}
+                </div>
+            </div>
+            <!-- Carousel Navigation -->
+            <div class="carousel-nav">
+                <button class="carousel-arrow prev" id="ReviewsPrev-{{ section.id }}" aria-label="Previous review">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <div class="swiper-pagination carousel-progress-bar-wrapper" id="ReviewsProgress-{{ section.id }}">
+                </div>
+                <button class="carousel-arrow next" id="ReviewsNext-{{ section.id }}" aria-label="Next review">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+            {%- else -%}
+        </div>
+        {%- endif -%}
+    </div>
+
+</div>
+
+{%- if section.settings.enable_slider -%}
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+{%- assign reviews_autoplay_enabled = section.settings.autoplay_enabled -%}
+{%- assign reviews_autoplay_interval = section.settings.autoplay_interval | times: 1000 -%}
+{%- assign reviews_pause_on_hover = section.settings.pause_on_hover -%}
+{%- assign reviews_loop = section.settings.loop_enabled -%}
+{%- assign reviews_cols_desktop = section.settings.columns_desktop -%}
+{%- assign reviews_cols_mobile = section.settings.columns_mobile -%}
+{%- assign reviews_section_id = section.id -%}
+<script>
+    (function () {
+        var sectionId = '{{ reviews_section_id }}';
+        var autoplayEnabled = {{ reviews_autoplay_enabled | json
+    }};
+    var autoplayInterval = {{ reviews_autoplay_interval | json }};
+    var pauseOnHover = {{ reviews_pause_on_hover | json }};
+    var loopEnabled = {{ reviews_loop | json }};
+    var colsDesktop = {{ reviews_cols_desktop | json }};
+    var colsMobile = '{{ reviews_cols_mobile }}';
+
+    function runSwiper() {
+        var container = document.querySelector('.reviews-swiper-' + sectionId);
+        if (!container) return;
+
+        var autoplayConfig = autoplayEnabled ? {
+            delay: autoplayInterval,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: pauseOnHover
+        } : false;
+
+        var slidesPerViewMobile = colsMobile === '2' ? 2.1 : 1.15;
+
+        new Swiper('.reviews-swiper-' + sectionId, {
+            loop: loopEnabled,
+            autoplay: autoplayConfig,
+            slidesPerView: 1.15,
+            spaceBetween: 16,
+            grabCursor: true,
+            speed: 600,
+            navigation: {
+                nextEl: '#ReviewsNext-' + sectionId,
+                prevEl: '#ReviewsPrev-' + sectionId
+            },
+            pagination: {
+                el: '#ReviewsProgress-' + sectionId,
+                type: 'progressbar'
+            },
+            breakpoints: {
+                550: {
+                    slidesPerView: slidesPerViewMobile,
+                    spaceBetween: 20
+                },
+                990: {
+                    slidesPerView: colsDesktop,
+                    spaceBetween: 24
+                }
+            }
+        });
+    }
+
+    if (window.Swiper) {
+        runSwiper();
+    } else {
+        var retries = 0;
+        var timer = setInterval(function () {
+            if (window.Swiper) { clearInterval(timer); runSwiper(); }
+            if (++retries > 50) clearInterval(timer);
+        }, 50);
+    }
+
+    document.addEventListener('shopify:section:load', function (e) {
+        if (e.detail.sectionId === sectionId) { runSwiper(); }
+    });
+}) ();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+"name": "Reviews Slider",
+"settings": [
+{
+"type": "color",
+"id": "bg_color",
+"label": "Background Color",
+"default": "#f9f8f6"
+},
+{
+"type": "color",
+"id": "text_color",
+"label": "Text Color",
+"default": "#121212"
+},
+{
+"type": "color",
+"id": "gold_accent_color",
+"label": "Gold Accent Color",
+"default": "#c5a880"
+},
+{
+"type": "color",
+"id": "card_bg_color",
+"label": "Card Background Color",
+"default": "#ffffff"
+},
+{
+"type": "color",
+"id": "card_border_color",
+"label": "Card Border Color",
+"default": "rgba(18,18,18,0.08)"
+},
+{
+"type": "range",
+"id": "card_border_radius",
+"min": 0,
+"max": 40,
+"step": 2,
+"unit": "px",
+"label": "Card Border Radius",
+"default": 16
+},
+{
+"type": "header",
+"content": "Section Heading"
+},
+{
+"type": "text",
+"id": "subtitle",
+"label": "Subtitle",
+"default": "What Our Customers Say"
+},
+{
+"type": "text",
+"id": "title",
+"label": "Main Title",
+"default": "Crafting Timeless Elegance"
+},
+{
+"type": "range",
+"id": "title_size",
+"min": 24,
+"max": 60,
+"step": 2,
+"unit": "px",
+"label": "Title Size",
+"default": 36
+},
+{
+"type": "textarea",
+"id": "description",
+"label": "Description",
+"default": "Inspired by timeless sophistication, we create jewellery that captures emotion, celebrates individuality, and becomes a treasured part of your story for years to come."
+},
+{
+"type": "header",
+"content": "Layout"
+},
+{
+"type": "checkbox",
+"id": "enable_slider",
+"label": "Enable Slider Layout",
+"default": true
+},
+{
+"type": "range",
+"id": "columns_desktop",
+"min": 2,
+"max": 5,
+"step": 1,
+"label": "Desktop Columns",
+"default": 4
+},
+{
+"type": "select",
+"id": "columns_mobile",
+"label": "Mobile Columns",
+"options": [
+{ "value": "1", "label": "1 Column" },
+{ "value": "2", "label": "2 Columns" }
+],
+"default": "1"
+},
+{
+"type": "checkbox",
+"id": "full_width",
+"label": "Full Width",
+"default": false
+},
+{
+"type": "range",
+"id": "content_width",
+"min": 800,
+"max": 1600,
+"step": 50,
+"unit": "px",
+"label": "Content Max Width",
+"default": 1200
+},
+{
+"type": "header",
+"content": "Slider Options"
+},
+{
+"type": "checkbox",
+"id": "loop_enabled",
+"label": "Enable Infinite Loop",
+"default": true
+},
+{
+"type": "checkbox",
+"id": "autoplay_enabled",
+"label": "Enable Autoplay",
+"default": false
+},
+{
+"type": "range",
+"id": "autoplay_interval",
+"min": 3,
+"max": 10,
+"step": 1,
+"unit": "s",
+"label": "Autoplay Interval",
+"default": 5
+},
+{
+"type": "checkbox",
+"id": "pause_on_hover",
+"label": "Pause on Hover",
+"default": true
+},
+{
+"type": "header",
+"content": "Spacing"
+},
+{
+"type": "range",
+"id": "padding_top",
+"min": 20,
+"max": 120,
+"step": 5,
+"unit": "px",
+"label": "Padding Top",
+"default": 80
+},
+{
+"type": "range",
+"id": "padding_bottom",
+"min": 20,
+"max": 120,
+"step": 5,
+"unit": "px",
+"label": "Padding Bottom",
+"default": 80
+}
+],
+"blocks": [
+{
+"type": "review",
+"name": "Review Card",
+"settings": [
+{
+"type": "image_picker",
+"id": "review_image",
+"label": "Review / Product Image"
+},
+{
+"type": "textarea",
+"id": "review_text",
+"label": "Review Text",
+"default": "Every design tells a story of elegance, passion, and craftsmanship. We believe jewellery is more than an accessory — it's a reflection of memories, milestones, and personal style."
+},
+{
+"type": "image_picker",
+"id": "avatar_image",
+"label": "Reviewer Avatar"
+},
+{
+"type": "text",
+"id": "reviewer_name",
+"label": "Reviewer Name",
+"default": "Sophia Laurent"
+},
+{
+"type": "range",
+"id": "rating",
+"min": 1,
+"max": 5,
+"step": 1,
+"label": "Star Rating",
+"default": 5
+}
+]
+}
+],
+"presets": [
+{
+"name": "Reviews Slider",
+"blocks": [
+{
+"type": "review",
+"settings": {
+"reviewer_name": "Sophia Laurent",
+"rating": 5
+}
+},
+{
+"type": "review",
+"settings": {
+"reviewer_name": "Emma Collins",
+"rating": 5
+}
+},
+{
+"type": "review",
+"settings": {
+"reviewer_name": "Isabella Moore",
+"rating": 5
+}
+},
+{
+"type": "review",
+"settings": {
+"reviewer_name": "Olivia Bennett",
+"rating": 5
+}
+}
+]
+}
+]
+}
+{% endschema %}

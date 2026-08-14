@@ -1,0 +1,940 @@
+{% comment %}
+Custom Luxury Footer Section - Self-contained
+{% endcomment %}
+{{ 'custom-footer.css' | asset_url | stylesheet_tag }}
+{{ 'component-newsletter.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+.custom-footer-section {
+margin-top: {{ section.settings.margin_top | times: 0.75 | round: 0 }}px;
+}
+
+.custom-section-padding {
+padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+}
+
+@media screen and (min-width: 750px) {
+.custom-footer-section {
+margin-top: {{ section.settings.margin_top }}px;
+}
+
+.custom-section-padding {
+padding-top: {{ section.settings.padding_top }}px;
+padding-bottom: {{ section.settings.padding_bottom }}px;
+}
+}
+
+/* Dynamic Custom Colors */
+.custom-footer-newsletter-banner {
+background-color: {{ section.settings.newsletter_bg_color }};
+color: {{ section.settings.newsletter_text_color }};
+}
+.custom-footer-newsletter-banner .footer-newsletter-heading {
+color: {{ section.settings.newsletter_text_color }};
+}
+.custom-footer-newsletter-banner .footer-newsletter-disclaimer {
+color: {{ section.settings.newsletter_text_color | color_modify: 'alpha', 0.6 }};
+}
+.custom-footer-newsletter-banner .footer-newsletter-disclaimer a {
+color: {{ section.settings.newsletter_text_color }};
+}
+.custom-footer-newsletter-banner .field {
+background-color: {{ section.settings.newsletter_text_color | color_modify: 'alpha', 0.08 }};
+}
+.custom-footer-newsletter-input {
+color: {{ section.settings.newsletter_text_color }} !important;
+}
+.custom-footer-newsletter-input::placeholder {
+color: {{ section.settings.newsletter_text_color | color_modify: 'alpha', 0.5 }} !important;
+}
+.custom-footer-newsletter-submit-button {
+background-color: {{ section.settings.newsletter_text_color }};
+color: {{ section.settings.newsletter_bg_color }};
+}
+
+.custom-footer-dark-content {
+background-color: {{ section.settings.footer_bg_color }};
+color: {{ section.settings.footer_text_color }};
+}
+.custom-footer-dark-content .footer-brand-logo-text,
+.custom-footer-dark-content .footer-col-heading,
+.custom-footer-dark-content .footer-instagram-heading,
+.custom-footer-dark-content .footer-instagram-heading-link {
+color: {{ section.settings.footer_text_color }};
+}
+.custom-footer-dark-content .footer-brand-desc,
+.custom-footer-dark-content .footer-link,
+.custom-footer-dark-content .footer-text-content,
+.custom-footer-dark-content .footer-policy-links a {
+color: {{ section.settings.footer_text_color | color_modify: 'alpha', 0.7 }};
+}
+.custom-footer-dark-content .footer-link:hover,
+.custom-footer-dark-content .footer-policy-links a:hover {
+color: {{ section.settings.footer_text_color }} !important;
+}
+.custom-footer-dark-content .footer-divider-line {
+border-top-color: {{ section.settings.footer_text_color | color_modify: 'alpha', 0.1 }};
+}
+.custom-footer-dark-content .footer-copyright-text {
+color: {{ section.settings.footer_text_color | color_modify: 'alpha', 0.4 }};
+}
+{%- endstyle -%}
+
+<footer class="custom-footer-section custom-section-padding">
+
+  <!-- newsletter-banner.html (drop inside your Shopify section) -->
+  {%- if section.settings.newsletter_enable -%}
+  <div class="custom-footer-newsletter-banner">
+    <div class="newsletter-inner">
+
+      {%- if section.settings.newsletter_heading != blank -%}
+      <h2 class="newsletter-heading">{{ section.settings.newsletter_heading }}</h2>
+      {%- endif -%}
+
+      {%- form 'customer', id: 'ContactCustomFooter', class: 'newsletter-form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+
+      <div class="newsletter-field-wrapper">
+        <div class="newsletter-field">
+          <input id="NewsletterForm--{{ section.id }}" type="email" name="contact[email]" class="newsletter-input"
+            value="{{ form.email }}" placeholder="Enter Your Email Address" aria-required="true" autocorrect="off"
+            autocapitalize="off" autocomplete="email" required {% if form.errors %} autofocus aria-invalid="true"
+            aria-describedby="ContactFooter-error" {% elsif form.posted_successfully? %}
+            aria-describedby="ContactFooter-success" {% endif %}>
+          <button type="submit" class="newsletter-submit" name="commit" id="Subscribe"
+            aria-label="{{ 'newsletter.button_label' | t }}">
+            SUBSCRIBE
+          </button>
+        </div>
+
+        {%- if form.errors -%}
+        <small class="newsletter-error" id="ContactFooter-error">
+          {{- form.errors.translated_fields.email | capitalize }}
+          {{ form.errors.messages.email -}}
+        </small>
+        {%- endif -%}
+      </div>
+
+      {%- if form.posted_successfully? -%}
+      <p class="newsletter-success" id="ContactFooter-success" tabindex="-1" autofocus>
+        {{ 'newsletter.success' | t }}
+      </p>
+      {%- endif -%}
+      {%- endform -%}
+
+      {%- if section.settings.newsletter_disclaimer != blank -%}
+      <div class="newsletter-disclaimer">
+        {{ section.settings.newsletter_disclaimer }}
+      </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+  {%- endif -%}
+
+  <div class="custom-footer-dark-content">
+    <div class="custom-footer-container custom-footer-container--{{ section.settings.container_width }}">
+
+      {%- if section.blocks.size > 0 -%}
+      <div class="footer-main-grid">
+        {%- for block in section.blocks -%}
+        <div class="footer-main-col footer-col-{{ block.type }}" {{ block.shopify_attributes }}>
+          {%- if block.type == 'custom_brand_info' -%}
+          <div class="footer-brand-info">
+            {%- if block.settings.logo != blank -%}
+            {%- assign brand_image_height = block.settings.logo_width
+            | divided_by: block.settings.logo.aspect_ratio
+            -%}
+            <div class="footer-brand-logo" style="max-width: {{ block.settings.logo_width }}px;">
+              {{
+              block.settings.logo
+              | image_url: width: 600
+              | image_tag:
+              loading: 'lazy',
+              height: brand_image_height,
+              width: block.settings.logo_width,
+              alt: shop.name
+              }}
+            </div>
+            {%- else -%}
+            <span class="footer-brand-logo-text">{{ shop.name }}</span>
+            {%- endif -%}
+            {%- if block.settings.description != blank -%}
+            <div class="footer-brand-desc">{{ block.settings.description }}</div>
+            {%- endif -%}
+          </div>
+          <div class="footer-bottom-left">
+            {%- if section.settings.show_social -%}
+            <ul class="list-unstyled custom-footer-social-icons" role="list">
+              {%- if section.settings.social_whatsapp_link != blank -%}
+              <li class="list-social__item">
+                <a href="{{ section.settings.social_whatsapp_link }}" target="_blank" rel="noopener"
+                  class="link list-social__link" aria-label="WhatsApp">
+                  <span class="svg-wrapper">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                      <path
+                        d="M12.012 2c-5.506 0-9.988 4.482-9.988 9.988 0 1.761.46 3.473 1.336 4.989l-1.42 5.19 5.308-1.393a9.92 9.92 0 004.764 1.202h.004c5.505 0 10.01-4.483 10.01-9.988S17.518 2 12.012 2zm6.012 14.183c-.26.732-1.503 1.33-2.073 1.411-.518.073-1.192.13-3.411-.79-2.73-1.13-4.475-3.91-4.61-4.1-.137-.189-1.107-1.472-1.107-2.81 0-1.338.698-1.996.948-2.261.25-.265.543-.332.724-.332.181 0 .362.003.518.01.163.007.382-.062.597.457.22.533.75 1.83.815 1.962.065.13.109.283.022.457-.087.174-.13.283-.26.435-.13.152-.272.34-.388.457-.13.13-.266.27-.114.53.152.26.674 1.11 1.44 1.793.99.88 1.82 1.15 2.08 1.28.26.13.41.108.56-.065.152-.174.652-.76.825-1.02.174-.26.347-.217.586-.13.24.087 1.52.717 1.78.847.26.13.434.195.499.304.065.109.065.63-.195 1.362z" />
+                    </svg>
+                  </span>
+                </a>
+              </li>
+              {%- endif -%}
+              {%- if section.settings.social_instagram_link != blank -%}
+              <li class="list-social__item">
+                <a href="{{ section.settings.social_instagram_link }}" target="_blank" rel="noopener"
+                  class="link list-social__link" aria-label="Instagram">
+                  <span class="svg-wrapper">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                      <path
+                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+                    </svg>
+                  </span>
+                </a>
+              </li>
+              {%- endif -%}
+              {%- if section.settings.social_youtube_link != blank -%}
+              <li class="list-social__item">
+                <a href="{{ section.settings.social_youtube_link }}" target="_blank" rel="noopener"
+                  class="link list-social__link" aria-label="YouTube">
+                  <span class="svg-wrapper">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                      <path
+                        d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.516 0-9.387.507A3.003 3.003 0 0 0 .502 6.163C0 8.07 0 12.083 0 12.083s0 4.01.502 5.922a3.003 3.003 0 0 0 2.11 2.11C4.484 20.621 12 20.621 12 20.621s7.517 0 9.388-.507a3.003 3.003 0 0 0 2.11-2.11c.502-1.912.502-5.922.502-5.922s0-4.013-.502-5.922zM9.545 15.568V8.594l6.234 3.488-6.234 3.486z" />
+                    </svg>
+                  </span>
+                </a>
+              </li>
+              {%- endif -%}
+              {%- if section.settings.social_twitter_link != blank -%}
+              <li class="list-social__item">
+                <a href="{{ section.settings.social_twitter_link }}" target="_blank" rel="noopener"
+                  class="link list-social__link" aria-label="Twitter">
+                  <span class="svg-wrapper">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                      <path
+                        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                    </svg>
+                  </span>
+                </a>
+              </li>
+              {%- endif -%}
+            </ul>
+            {%- endif -%}
+          </div>
+          {%- elsif block.type == 'link_list' -%}
+          {%- if block.settings.heading != blank -%}
+          <h3 class="footer-col-heading footer-accordion-trigger">
+            {{ block.settings.heading }}
+            <span class="footer-accordion-icon">
+              <svg viewBox="0 0 10 10" class="icon icon-plus">
+                <line x1="5" y1="1" x2="5" y2="9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  class="line-vertical" />
+                <line x1="1" y1="5" x2="9" y2="5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </span>
+          </h3>
+          {%- endif -%}
+          {%- if block.settings.menu != blank -%}
+          <div class="footer-accordion-content">
+            <ul class="footer-menu-links list-unstyled">
+              {%- for link in block.settings.menu.links -%}
+              <li>
+                <a href="{{ link.url }}" class="footer-link">
+                  {{ link.title }}
+                </a>
+              </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+          {%- endif -%}
+          {%- elsif block.type == 'text' -%}
+          {%- if block.settings.heading != blank -%}
+          <h3 class="footer-col-heading">{{ block.settings.heading }}</h3>
+          {%- endif -%}
+          <div class="footer-text-content rte">
+            {{ block.settings.subtext }}
+          </div>
+          {%- endif -%}
+        </div>
+        {%- endfor -%}
+      </div>
+      {%- endif -%}
+
+      <hr class="footer-divider-line">
+
+      {%- comment -%} Instagram Section {%- endcomment -%}
+      <div class="footer-instagram-section">
+        {%- if section.settings.instagram_heading != blank -%}
+        <h3 class="footer-instagram-heading">
+          {%- if section.settings.instagram_profile_url != blank -%}
+          <a href="{{ section.settings.instagram_profile_url }}" target="_blank" rel="noopener"
+            class="footer-instagram-heading-link">
+            {{ section.settings.instagram_heading }}
+          </a>
+          {%- else -%}
+          {{ section.settings.instagram_heading }}
+          {%- endif -%}
+        </h3>
+        {%- endif -%}
+
+        <div id="CustomFooterInstagramGrid" class="footer-instagram-grid"
+          data-feed-mode="{{ section.settings.instagram_feed_mode }}"
+          data-access-token="{{ section.settings.instagram_access_token | escape }}">
+          {%- for i in (1..6) -%}
+          {%- assign img_key = 'instagram_image_' | append: i -%}
+          {%- assign link_key = 'instagram_link_' | append: i -%}
+          {%- assign img = section.settings[img_key] -%}
+          {%- assign link = section.settings[link_key] -%}
+
+          <div class="footer-instagram-item footer-instagram-fallback-item">
+            {%- if link != blank -%}<a href="{{ link }}" class="footer-instagram-link">{%- endif -%}
+              {%- if img != blank -%}
+              {{ img | image_url: width: 300, height: 300, crop: 'center' | image_tag: loading: 'lazy', class:
+              'footer-instagram-img' }}
+              {%- else -%}
+              {%- assign fallback_img = 'instagram_' | append: i | append: '.png' -%}
+              <img src="{{ fallback_img | asset_url }}" loading="lazy" class="footer-instagram-img"
+                alt="Instagram post {{ i }}">
+              {%- endif -%}
+              {%- if link != blank -%}</a>{%- endif -%}
+          </div>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      {%- comment -%} Social Icons and Bottom Policies {%- endcomment -%}
+      <div class="footer-bottom-nav-row">
+        {% comment %} <div class="footer-bottom-left">
+          {%- if section.settings.show_social -%}
+          <ul class="list-unstyled custom-footer-social-icons" role="list">
+            {%- if section.settings.social_whatsapp_link != blank -%}
+            <li class="list-social__item">
+              <a href="{{ section.settings.social_whatsapp_link }}" target="_blank" rel="noopener"
+                class="link list-social__link" aria-label="WhatsApp">
+                <span class="svg-wrapper">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path
+                      d="M12.012 2c-5.506 0-9.988 4.482-9.988 9.988 0 1.761.46 3.473 1.336 4.989l-1.42 5.19 5.308-1.393a9.92 9.92 0 004.764 1.202h.004c5.505 0 10.01-4.483 10.01-9.988S17.518 2 12.012 2zm6.012 14.183c-.26.732-1.503 1.33-2.073 1.411-.518.073-1.192.13-3.411-.79-2.73-1.13-4.475-3.91-4.61-4.1-.137-.189-1.107-1.472-1.107-2.81 0-1.338.698-1.996.948-2.261.25-.265.543-.332.724-.332.181 0 .362.003.518.01.163.007.382-.062.597.457.22.533.75 1.83.815 1.962.065.13.109.283.022.457-.087.174-.13.283-.26.435-.13.152-.272.34-.388.457-.13.13-.266.27-.114.53.152.26.674 1.11 1.44 1.793.99.88 1.82 1.15 2.08 1.28.26.13.41.108.56-.065.152-.174.652-.76.825-1.02.174-.26.347-.217.586-.13.24.087 1.52.717 1.78.847.26.13.434.195.499.304.065.109.065.63-.195 1.362z" />
+                  </svg>
+                </span>
+              </a>
+            </li>
+            {%- endif -%}
+            {%- if section.settings.social_instagram_link != blank -%}
+            <li class="list-social__item">
+              <a href="{{ section.settings.social_instagram_link }}" target="_blank" rel="noopener"
+                class="link list-social__link" aria-label="Instagram">
+                <span class="svg-wrapper">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path
+                      d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+                  </svg>
+                </span>
+              </a>
+            </li>
+            {%- endif -%}
+            {%- if section.settings.social_youtube_link != blank -%}
+            <li class="list-social__item">
+              <a href="{{ section.settings.social_youtube_link }}" target="_blank" rel="noopener"
+                class="link list-social__link" aria-label="YouTube">
+                <span class="svg-wrapper">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path
+                      d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.516 0-9.387.507A3.003 3.003 0 0 0 .502 6.163C0 8.07 0 12.083 0 12.083s0 4.01.502 5.922a3.003 3.003 0 0 0 2.11 2.11C4.484 20.621 12 20.621 12 20.621s7.517 0 9.388-.507a3.003 3.003 0 0 0 2.11-2.11c.502-1.912.502-5.922.502-5.922s0-4.013-.502-5.922zM9.545 15.568V8.594l6.234 3.488-6.234 3.486z" />
+                  </svg>
+                </span>
+              </a>
+            </li>
+            {%- endif -%}
+            {%- if section.settings.social_twitter_link != blank -%}
+            <li class="list-social__item">
+              <a href="{{ section.settings.social_twitter_link }}" target="_blank" rel="noopener"
+                class="link list-social__link" aria-label="Twitter">
+                <span class="svg-wrapper">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path
+                      d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                </span>
+              </a>
+            </li>
+            {%- endif -%}
+          </ul>
+          {%- endif -%}
+        </div> {% endcomment %}
+        <div class="footer-bottom-right">
+          <ul class="footer-policy-links list-unstyled">
+            {%- if section.settings.show_policy -%}
+            {%- for policy in shop.policies -%}
+            {%- if policy != blank -%}
+            <li>
+              <a href="{{ policy.url }}">{{ policy.title }}</a>
+            </li>
+            {%- endif -%}
+            {%- endfor -%}
+            {%- else -%}
+            {%- if section.settings.policy_link_1 != blank -%}
+            <li><a href="{{ section.settings.policy_link_1 }}">{{ section.settings.policy_label_1 }}</a></li>
+            {%- endif -%}
+            {%- if section.settings.policy_link_2 != blank -%}
+            <li><a href="{{ section.settings.policy_link_2 }}">{{ section.settings.policy_label_2 }}</a></li>
+            {%- endif -%}
+            {%- if section.settings.policy_link_3 != blank -%}
+            <li><a href="{{ section.settings.policy_link_3 }}">{{ section.settings.policy_label_3 }}</a></li>
+            {%- endif -%}
+            {%- endif -%}
+          </ul>
+        </div>
+      </div>
+
+      <hr class="footer-divider-line footer-divider-line--bottom">
+
+      {%- comment -%} Copyright Info {%- endcomment -%}
+      <div class="footer-copyright-row">
+        <p class="footer-copyright-text">
+          &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All Rights Reserved. Made With <span
+            style="color: #ff2929;">♥</span> by <a href="https://actoscript.com/" target="_blank" rel="noopener"
+            style="text-decoration: underline;">Actoscript | A Right Click.</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const gridContainer = document.getElementById('CustomFooterInstagramGrid');
+    if (!gridContainer) return;
+
+    const mode = gridContainer.getAttribute('data-feed-mode');
+    const token = gridContainer.getAttribute('data-access-token');
+
+    if (mode === 'api' && token) {
+      // Set loading shimmers
+      const items = gridContainer.querySelectorAll('.footer-instagram-item');
+      items.forEach(item => {
+        item.classList.add('instagram-loading-shimmer');
+      });
+
+      const cacheKey = 'custom_instagram_feed_cache';
+      const cacheTimeKey = 'custom_instagram_feed_cache_time';
+      const cacheDuration = 3600000; // 1 hour in milliseconds
+
+      const cachedData = localStorage.getItem(cacheKey);
+      const cachedTime = localStorage.getItem(cacheTimeKey);
+      const now = Date.now();
+
+      if (cachedData && cachedTime && (now - cachedTime < cacheDuration)) {
+        try {
+          renderInstagramFeed(JSON.parse(cachedData));
+          return;
+        } catch (e) {
+          console.error("Error parsing cached Instagram feed: ", e);
+        }
+      }
+
+      // Fetch fresh live posts
+      const apiUrl = `https://graph.instagram.com/me/media?fields=id,caption,media_type,media_url,permalink,thumbnail_url,timestamp&limit=6&access_token=${token}`;
+
+      fetch(apiUrl)
+        .then(response => {
+          if (!response.ok) {
+            throw new Error(`Instagram API HTTP error: ${response.status}`);
+          }
+          return response.json();
+        })
+        .then(data => {
+          if (data && data.data && data.data.length > 0) {
+            localStorage.setItem(cacheKey, JSON.stringify(data.data));
+            localStorage.setItem(cacheTimeKey, now.toString());
+            renderInstagramFeed(data.data);
+          } else {
+            throw new Error("No media returned from Instagram Basic Display API.");
+          }
+        })
+        .catch(error => {
+          console.warn("Instagram API Live Feed failed, using fallback manual images: ", error);
+          restoreFallbackImages();
+        });
+    }
+
+    function renderInstagramFeed(posts) {
+      gridContainer.innerHTML = '';
+
+      posts.forEach(post => {
+        const item = document.createElement('div');
+        item.className = 'footer-instagram-item';
+
+        const link = document.createElement('a');
+        link.href = post.permalink || 'https://instagram.com/';
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.className = 'footer-instagram-link';
+
+        const img = document.createElement('img');
+        img.src = (post.media_type === 'VIDEO' && post.thumbnail_url) ? post.thumbnail_url : post.media_url;
+        img.loading = 'lazy';
+        img.className = 'footer-instagram-img';
+        img.alt = post.caption ? post.caption.substring(0, 100) : 'Instagram Post';
+
+        link.appendChild(img);
+        item.appendChild(link);
+        gridContainer.appendChild(item);
+      });
+    }
+
+    function restoreFallbackImages() {
+      const loadingItems = gridContainer.querySelectorAll('.instagram-loading-shimmer');
+      loadingItems.forEach(item => {
+        item.classList.remove('instagram-loading-shimmer');
+      });
+    }
+  });
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    function initFooterAccordion() {
+      const triggers = document.querySelectorAll('.footer-accordion-trigger');
+      triggers.forEach(trigger => {
+        trigger.removeEventListener('click', toggleAccordion);
+        if (window.innerWidth < 750) {
+          trigger.addEventListener('click', toggleAccordion);
+        } else {
+          const content = trigger.nextElementSibling;
+          if (content && content.classList.contains('footer-accordion-content')) {
+            content.style.maxHeight = '';
+            trigger.classList.remove('is-open');
+          }
+        }
+      });
+    }
+
+    function toggleAccordion(e) {
+      const trigger = e.currentTarget;
+      const content = trigger.nextElementSibling;
+      if (!content || !content.classList.contains('footer-accordion-content')) return;
+
+      const isOpen = trigger.classList.contains('is-open');
+
+      // Close other accordions
+      const allTriggers = document.querySelectorAll('.footer-accordion-trigger');
+      allTriggers.forEach(t => {
+        if (t !== trigger && t.classList.contains('is-open')) {
+          t.classList.remove('is-open');
+          const c = t.nextElementSibling;
+          if (c) c.style.maxHeight = '0px';
+        }
+      });
+
+      if (isOpen) {
+        trigger.classList.remove('is-open');
+        content.style.maxHeight = '0px';
+      } else {
+        trigger.classList.add('is-open');
+        content.style.maxHeight = content.scrollHeight + 'px';
+      }
+    }
+
+    // Run initially and bind to resize event
+    initFooterAccordion();
+    window.addEventListener('resize', initFooterAccordion);
+  });
+</script>
+
+{% schema %}
+{
+"name": "Custom Luxury Footer",
+"tag": "section",
+"class": "shopify-section-custom-footer",
+"blocks": [
+{
+"type": "custom_brand_info",
+"name": "Brand Info",
+"limit": 1,
+"settings": [
+{
+"type": "image_picker",
+"id": "logo",
+"label": "Logo Image"
+},
+{
+"type": "range",
+"id": "logo_width",
+"min": 50,
+"max": 300,
+"step": 5,
+"unit": "px",
+"label": "Logo Width",
+"default": 150
+},
+{
+"type": "richtext",
+"id": "description",
+"default": "<p>Where timeless craftsmanship meets modern luxury.</p>",
+"label": "Brand Description"
+}
+]
+},
+{
+"type": "link_list",
+"name": "Menu Column",
+"settings": [
+{
+"type": "inline_richtext",
+"id": "heading",
+"default": "Menu heading",
+"label": "Menu Heading"
+},
+{
+"type": "link_list",
+"id": "menu",
+"default": "footer",
+"label": "Select Menu"
+}
+]
+},
+{
+"type": "text",
+"name": "Text/Contact Column",
+"settings": [
+{
+"type": "inline_richtext",
+"id": "heading",
+"default": "Heading",
+"label": "Heading"
+},
+{
+"type": "richtext",
+"id": "subtext",
+"default": "<p>3770 Village View Drive, Immokalee, Florida<br>loremipsum@gmail.com<br>+1 111-222-3333</p>",
+"label": "Text Content"
+}
+]
+}
+],
+"settings": [
+{
+"type": "header",
+"content": "Layout Width"
+},
+{
+"type": "select",
+"id": "container_width",
+"label": "Footer Container Width",
+"options": [
+{
+"value": "narrow",
+"label": "Narrow (1000px)"
+},
+{
+"value": "page-width",
+"label": "Standard Page Width"
+},
+{
+"value": "wide",
+"label": "Wide (1400px)"
+},
+{
+"value": "full",
+"label": "Full Screen (95% width)"
+}
+],
+"default": "page-width"
+},
+{
+"type": "header",
+"content": "Custom Styling Colors"
+},
+{
+"type": "color",
+"id": "newsletter_bg_color",
+"label": "Newsletter Banner Background",
+"default": "#ffffff"
+},
+{
+"type": "color",
+"id": "newsletter_text_color",
+"label": "Newsletter Banner Text",
+"default": "#121212"
+},
+{
+"type": "color",
+"id": "footer_bg_color",
+"label": "Footer Background",
+"default": "#151515"
+},
+{
+"type": "color",
+"id": "footer_text_color",
+"label": "Footer Text",
+"default": "#ffffff"
+},
+{
+"type": "header",
+"content": "Newsletter Section"
+},
+{
+"type": "checkbox",
+"id": "newsletter_enable",
+"default": true,
+"label": "Enable Newsletter"
+},
+{
+"type": "inline_richtext",
+"id": "newsletter_heading",
+"default": "Subscribe for updates, tips & exclusive offers",
+"label": "Newsletter Heading"
+},
+{
+"type": "richtext",
+"id": "newsletter_disclaimer",
+"default": "<p>By subscribing you agree to the <a href=\"/policies/terms-of-service\">Terms of Use</a> & <a href=\"/policies/privacy-policy\">Privacy Policy</a>.</p>",
+"label": "Newsletter Disclaimer"
+},
+{
+"type": "header",
+"content": "Instagram Feed"
+},
+{
+"type": "inline_richtext",
+"id": "instagram_heading",
+"default": "Follow Us On Instagram",
+"label": "Instagram Heading"
+},
+{
+"type": "select",
+"id": "instagram_feed_mode",
+"label": "Instagram Feed Mode",
+"options": [
+{
+"value": "manual",
+"label": "Manual Image Upload"
+},
+{
+"value": "api",
+"label": "Live Instagram API"
+}
+],
+"default": "manual"
+},
+{
+"type": "text",
+"id": "instagram_access_token",
+"label": "Instagram Access Token",
+"info": "Official Basic Display Token. Enter to show live feed posts automatically."
+},
+{
+"type": "text",
+"id": "instagram_profile_url",
+"label": "Instagram Profile Link",
+"default": "https://instagram.com/"
+},
+{
+"type": "image_picker",
+"id": "instagram_image_1",
+"label": "Instagram Fallback Image 1"
+},
+{
+"type": "url",
+"id": "instagram_link_1",
+"label": "Instagram Link 1"
+},
+{
+"type": "image_picker",
+"id": "instagram_image_2",
+"label": "Instagram Fallback Image 2"
+},
+{
+"type": "url",
+"id": "instagram_link_2",
+"label": "Instagram Link 2"
+},
+{
+"type": "image_picker",
+"id": "instagram_image_3",
+"label": "Instagram Fallback Image 3"
+},
+{
+"type": "url",
+"id": "instagram_link_3",
+"label": "Instagram Link 3"
+},
+{
+"type": "image_picker",
+"id": "instagram_image_4",
+"label": "Instagram Fallback Image 4"
+},
+{
+"type": "url",
+"id": "instagram_link_4",
+"label": "Instagram Link 4"
+},
+{
+"type": "image_picker",
+"id": "instagram_image_5",
+"label": "Instagram Fallback Image 5"
+},
+{
+"type": "url",
+"id": "instagram_link_5",
+"label": "Instagram Link 5"
+},
+{
+"type": "image_picker",
+"id": "instagram_image_6",
+"label": "Instagram Fallback Image 6"
+},
+{
+"type": "url",
+"id": "instagram_link_6",
+"label": "Instagram Link 6"
+},
+{
+"type": "header",
+"content": "Social Media Links"
+},
+{
+"type": "checkbox",
+"id": "show_social",
+"default": true,
+"label": "Show Social Icons"
+},
+{
+"type": "text",
+"id": "social_whatsapp_link",
+"label": "WhatsApp Link",
+"default": "https://wa.me/11112223333"
+},
+{
+"type": "text",
+"id": "social_instagram_link",
+"label": "Instagram Link",
+"default": "https://instagram.com/shopify"
+},
+{
+"type": "text",
+"id": "social_youtube_link",
+"label": "YouTube Link",
+"default": "https://youtube.com/shopify"
+},
+{
+"type": "text",
+"id": "social_twitter_link",
+"label": "Twitter / X Link",
+"default": "https://twitter.com/shopify"
+},
+{
+"type": "header",
+"content": "Bottom Policies"
+},
+{
+"type": "checkbox",
+"id": "show_policy",
+"default": false,
+"label": "Use Shop Policies (System Link)"
+},
+{
+"type": "text",
+"id": "policy_label_1",
+"label": "Policy Label 1",
+"default": "Accessibility"
+},
+{
+"type": "url",
+"id": "policy_link_1",
+"label": "Policy Link 1"
+},
+{
+"type": "text",
+"id": "policy_label_2",
+"label": "Policy Label 2",
+"default": "Terms of Service"
+},
+{
+"type": "url",
+"id": "policy_link_2",
+"label": "Policy Link 2"
+},
+{
+"type": "text",
+"id": "policy_label_3",
+"label": "Policy Label 3",
+"default": "Privacy Policy"
+},
+{
+"type": "url",
+"id": "policy_link_3",
+"label": "Policy Link 3"
+},
+{
+"type": "header",
+"content": "t:sections.all.spacing"
+},
+{
+"type": "range",
+"id": "margin_top",
+"min": 0,
+"max": 100,
+"step": 4,
+"unit": "px",
+"label": "t:sections.footer.settings.margin_top.label",
+"default": 0
+},
+{
+"type": "header",
+"content": "t:sections.all.padding.section_padding_heading"
+},
+{
+"type": "range",
+"id": "padding_top",
+"min": 0,
+"max": 100,
+"step": 4,
+"unit": "px",
+"label": "t:sections.all.padding.padding_top",
+"default": 36
+},
+{
+"type": "range",
+"id": "padding_bottom",
+"min": 0,
+"max": 100,
+"step": 4,
+"unit": "px",
+"label": "t:sections.all.padding.padding_bottom",
+"default": 36
+}
+],
+"presets": [
+{
+"name": "Custom Luxury Footer",
+"blocks": [
+{
+"type": "custom_brand_info"
+},
+{
+"type": "link_list",
+"settings": {
+"heading": "Company"
+}
+},
+{
+"type": "link_list",
+"settings": {
+"heading": "Get Help"
+}
+},
+{
+"type": "text",
+"settings": {
+"heading": "Information"
+}
+}
+]
+}
+]
+}
+{% endschema %}

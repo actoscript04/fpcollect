@@ -1,0 +1,512 @@
+{%- style -%}
+.countdown-{{ section.id }} {
+position: relative;
+width: 100%;
+min-height: {{ section.settings.height_mobile }}px;
+display: flex;
+align-items: flex-end;
+overflow: hidden;
+background-color: #121212;
+padding: 40px 20px 0px 20px;
+box-sizing: border-box;
+}
+
+@media screen and (min-width: 750px) {
+.countdown-{{ section.id }} {
+min-height: {{ section.settings.height_desktop }}px;
+padding: 60px 40px 0px 40px;
+}
+}
+
+/* Background media wrapper */
+.countdown-{{ section.id }} .countdown-bg {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: 1;
+}
+
+.countdown-{{ section.id }} .countdown-bg img,
+.countdown-{{ section.id }} .countdown-bg video {
+width: 100%;
+height: 100%;
+object-fit: cover;
+object-position: center;
+}
+
+.countdown-{{ section.id }} .countdown-overlay {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: {{ section.settings.overlay_color }};
+opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+z-index: 2;
+}
+
+/* Glassmorphic Container */
+.countdown-{{ section.id }} .glass-container {
+position: relative;
+z-index: 3;
+width: 100%;
+max-width: 1400px;
+margin: 0 auto;
+background: {{ section.settings.card_bg_color | color_modify: 'alpha', 0.65 | default: 'rgba(255, 255, 255, 0.65)' }};
+backdrop-filter: blur({{ section.settings.card_blur }}px);
+-webkit-backdrop-filter: blur({{ section.settings.card_blur }}px);
+border: 1px solid {{ section.settings.card_border_color | color_modify: 'alpha', 0.25 | default: 'rgba(255, 255, 255,
+0.3)' }};
+border-radius: {{ section.settings.card_border_radius }}px {{ section.settings.card_border_radius }}px 0px 0px;
+padding: 30px 20px;
+box-sizing: border-box;
+display: grid;
+grid-template-columns: 1fr;
+gap: 30px;
+align-items: center;
+box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15);
+}
+
+@media screen and (min-width: 990px) {
+.countdown-{{ section.id }} .glass-container {
+grid-template-columns: 1.2fr 1.5fr 0.8fr;
+padding: 40px 50px;
+gap: 40px;
+}
+}
+
+/* Content area (left) */
+.countdown-{{ section.id }} .glass-text {
+color: #121212;
+}
+
+.countdown-{{ section.id }} .glass-heading {
+font-family: var(--font-heading-family);
+font-size: 22px;
+font-weight: 500;
+margin: 0 0 10px 0;
+letter-spacing: 0.05em;
+}
+
+@media screen and (min-width: 750px) {
+.countdown-{{ section.id }} .glass-heading {
+font-size: 28px;
+}
+}
+
+.countdown-{{ section.id }} .glass-desc {
+font-family: var(--font-body-family);
+font-size: 13px;
+font-weight: 300;
+line-height: 1.5;
+margin: 0;
+opacity: 0.9;
+}
+
+/* Timer area (center) */
+.countdown-{{ section.id }} .timer-wrapper {
+display: flex;
+justify-content: space-around;
+gap: 10px;
+}
+
+@media screen and (min-width: 750px) {
+.countdown-{{ section.id }} .timer-wrapper {
+justify-content: center;
+gap: 30px;
+}
+}
+
+.countdown-{{ section.id }} .timer-item {
+display: flex;
+flex-direction: column;
+align-items: center;
+min-width: 65px;
+}
+
+.countdown-{{ section.id }} .timer-num {
+font-family: var(--font-heading-family);
+font-size: 36px;
+font-weight: 400;
+color: #121212;
+line-height: 1.1;
+}
+
+@media screen and (min-width: 750px) {
+.countdown-{{ section.id }} .timer-num {
+font-size: 44px;
+}
+}
+
+.countdown-{{ section.id }} .timer-label {
+font-family: var(--font-body-family);
+font-size: 10px;
+font-weight: 500;
+text-transform: uppercase;
+letter-spacing: 0.15em;
+color: #666666;
+margin-top: 4px;
+}
+
+/* CTA area (right) */
+.countdown-{{ section.id }} .glass-cta-wrapper {
+display: flex;
+justify-content: flex-start;
+}
+
+@media screen and (min-width: 990px) {
+.countdown-{{ section.id }} .glass-cta-wrapper {
+justify-content: flex-end;
+}
+}
+
+.countdown-{{ section.id }} .glass-cta {
+display: inline-flex;
+align-items: center;
+font-family: var(--font-body-family);
+font-size: 12px;
+font-weight: 600;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+text-decoration: none;
+color: #121212;
+border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+padding-bottom: 6px;
+transition: all 0.3s ease;
+}
+
+.countdown-{{ section.id }} .glass-cta svg {
+margin-left: 10px;
+width: 16px;
+height: 12px;
+fill: currentColor;
+transition: transform 0.3s ease;
+}
+
+.countdown-{{ section.id }} .glass-cta:hover {
+color: {{ section.settings.gold_accent_color }};
+border-color: {{ section.settings.gold_accent_color }};
+}
+
+.countdown-{{ section.id }} .glass-cta:hover svg {
+transform: translateX(6px);
+}
+
+@media screen and (max-width: 749px) {
+.countdown-{{ section.id }} {
+flex-direction: column !important;
+min-height: auto !important;
+padding: 0 !important;
+background-color: #121212;
+}
+
+.countdown-{{ section.id }} .countdown-bg {
+position: relative !important;
+height: 350px !important;
+width: 100% !important;
+}
+
+.countdown-{{ section.id }} .countdown-overlay {
+height: 350px !important;
+}
+
+.countdown-{{ section.id }} .glass-container {
+position: relative !important;
+margin: 0 !important;
+width: 100% !important;
+max-width: 100% !important;
+border-radius: 0 !important;
+border: none !important;
+box-shadow: none !important;
+background: rgba(255, 255, 255, 0.95) !important;
+padding: 30px 20px !important;
+}
+}
+{%- endstyle -%}
+
+<div class="countdown-{{ section.id }} scroll-trigger animate--slide-in">
+  <div class="countdown-bg">
+    {%- if section.settings.bg_type == 'video' and section.settings.video_url != blank -%}
+    {{ section.settings.video_url | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline:
+    true }}
+    {%- elsif section.settings.image != blank -%}
+    <picture>
+      {%- if section.settings.mobile_image != blank -%}
+      <source media="(max-width: 749px)" srcset="{{ section.settings.mobile_image | image_url: width: 750 }}">
+      {%- endif -%}
+      <source media="(min-width: 750px)" srcset="{{ section.settings.image | image_url: width: 1920 }}">
+      <img src="{{ section.settings.image | image_url: width: 1500 }}" alt="{{ section.settings.image.alt | escape }}"
+        loading="lazy" width="100%" height="100%">
+    </picture>
+    {%- else -%}
+    <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #2a2015 0%, #121212 100%);"></div>
+    {%- endif -%}
+  </div>
+
+  <div class="countdown-overlay"></div>
+
+  <div class="glass-container">
+    <div class="glass-text">
+      {%- if section.settings.heading != blank -%}
+      <h3 class="glass-heading">{{ section.settings.heading }}</h3>
+      {%- endif -%}
+      {%- if section.settings.description != blank -%}
+      <p class="glass-desc">{{ section.settings.description }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="timer-wrapper" id="CountdownTimer-{{ section.id }}">
+      <div class="timer-item">
+        <span class="timer-num" id="days-{{ section.id }}">00</span>
+        <span class="timer-label">Days</span>
+      </div>
+      <div class="timer-item">
+        <span class="timer-num" id="hours-{{ section.id }}">00</span>
+        <span class="timer-label">Hour</span>
+      </div>
+      <div class="timer-item">
+        <span class="timer-num" id="minutes-{{ section.id }}">00</span>
+        <span class="timer-label">Min</span>
+      </div>
+      <div class="timer-item">
+        <span class="timer-num" id="seconds-{{ section.id }}">00</span>
+        <span class="timer-label">Sec</span>
+      </div>
+    </div>
+
+    <div class="glass-cta-wrapper">
+      {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+      <a href="{{ section.settings.button_link }}" class="glass-cta">
+        {{ section.settings.button_label }}
+        <svg viewBox="0 0 16 12">
+          <path d="M10.15 1L14.7 5.55C14.95 5.8 14.95 6.2 14.7 6.45L10.15 11M14 6H1" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const targetYear = parseInt("{{ section.settings.target_year | default: 2026 }}");
+    const targetMonth = parseInt("{{ section.settings.target_month | default: 12 }}") - 1;
+    const targetDay = parseInt("{{ section.settings.target_day | default: 31 }}");
+    const targetHour = parseInt("{{ section.settings.target_hour | default: 0 }}");
+
+    const targetDate = new Date(targetYear, targetMonth, targetDay, targetHour, 0, 0).getTime();
+
+    const daysEl = document.getElementById('days-{{ section.id }}');
+    const hoursEl = document.getElementById('hours-{{ section.id }}');
+    const minutesEl = document.getElementById('minutes-{{ section.id }}');
+    const secondsEl = document.getElementById('seconds-{{ section.id }}');
+
+    function updateTimer() {
+      const now = new Date().getTime();
+      const difference = targetDate - now;
+
+      if (difference <= 0) {
+        if (daysEl) daysEl.innerText = "00";
+        if (hoursEl) hoursEl.innerText = "00";
+        if (minutesEl) minutesEl.innerText = "00";
+        if (secondsEl) secondsEl.innerText = "00";
+        clearInterval(intervalId);
+        return;
+      }
+
+      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+      if (daysEl) daysEl.innerText = days < 10 ? '0' + days : days;
+      if (hoursEl) hoursEl.innerText = hours < 10 ? '0' + hours : hours;
+      if (minutesEl) minutesEl.innerText = minutes < 10 ? '0' + minutes : minutes;
+      if (secondsEl) secondsEl.innerText = seconds < 10 ? '0' + seconds : seconds;
+    }
+
+    const intervalId = setInterval(updateTimer, 1000);
+    updateTimer();
+  });
+</script>
+
+{% schema %}
+{
+"name": "Custom Countdown Banner",
+"settings": [
+{
+"type": "select",
+"id": "bg_type",
+"label": "Background Media Type",
+"options": [
+{
+"value": "image",
+"label": "Image"
+},
+{
+"value": "video",
+"label": "Video (Shopify Files)"
+}
+],
+"default": "image"
+},
+{
+"type": "video",
+"id": "video_url",
+"label": "Background Video",
+"info": "Upload your background video directly to your Shopify files panel first."
+},
+{
+"type": "image_picker",
+"id": "image",
+"label": "Desktop Background Image"
+},
+{
+"type": "image_picker",
+"id": "mobile_image",
+"label": "Mobile Background Image"
+},
+{
+"type": "range",
+"id": "height_desktop",
+"min": 400,
+"max": 900,
+"step": 50,
+"unit": "px",
+"label": "Desktop height",
+"default": 650
+},
+{
+"type": "range",
+"id": "height_mobile",
+"min": 300,
+"max": 800,
+"step": 50,
+"unit": "px",
+"label": "Mobile height",
+"default": 550
+},
+{
+"type": "color",
+"id": "overlay_color",
+"label": "Background Overlay Color",
+"default": "#000000"
+},
+{
+"type": "range",
+"id": "overlay_opacity",
+"min": 0,
+"max": 90,
+"step": 5,
+"unit": "%",
+"label": "Overlay Opacity",
+"default": 20
+},
+{
+"type": "header",
+"content": "Glass Card Settings"
+},
+{
+"type": "color",
+"id": "card_bg_color",
+"label": "Glass Card Background",
+"default": "#ffffff"
+},
+{
+"type": "color",
+"id": "card_border_color",
+"label": "Glass Card Border",
+"default": "#ffffff"
+},
+{
+"type": "range",
+"id": "card_blur",
+"min": 0,
+"max": 30,
+"step": 1,
+"unit": "px",
+"label": "Backdrop Blur Intensity",
+"default": 15
+},
+{
+"type": "range",
+"id": "card_border_radius",
+"min": 0,
+"max": 60,
+"step": 4,
+"unit": "px",
+"label": "Card Border Radius",
+"default": 40
+},
+{
+"type": "color",
+"id": "gold_accent_color",
+"label": "Gold Accent Color",
+"default": "#c5a880"
+},
+{
+"type": "text",
+"id": "heading",
+"label": "Heading",
+"default": "Limited Edition"
+},
+{
+"type": "textarea",
+"id": "description",
+"label": "Description",
+"default": "Discover timeless jewellery designed to celebrate elegance, beauty, and every unforgettable moment."
+},
+{
+"type": "text",
+"id": "button_label",
+"label": "Button Label",
+"default": "SHOP NOW"
+},
+{
+"type": "url",
+"id": "button_link",
+"label": "Button Link"
+},
+{
+"type": "header",
+"content": "Target Countdown Date"
+},
+{
+"type": "text",
+"id": "target_year",
+"label": "Target Year (YYYY)",
+"default": "2026",
+"info": "Example: 2026"
+},
+{
+"type": "text",
+"id": "target_month",
+"label": "Target Month (MM)",
+"default": "12",
+"info": "Example: 12 for December"
+},
+{
+"type": "text",
+"id": "target_day",
+"label": "Target Day (DD)",
+"default": "31",
+"info": "Example: 31"
+},
+{
+"type": "text",
+"id": "target_hour",
+"label": "Target Hour (HH)",
+"default": "0",
+"info": "0 to 23 (24-hour format)"
+}
+],
+"presets": [
+{
+"name": "Custom Countdown Banner"
+}
+]
+}
+{% endschema %}

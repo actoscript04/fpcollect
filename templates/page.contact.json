@@ -1,0 +1,65 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "eyebrow": "Contact us",
+        "heading": "Have a question? We are here to help.",
+        "heading_size": "h1",
+        "text": "<p>Send us a message and our team will get back to you as soon as possible.</p>",
+        "media_type": "image",
+        "image": "shopify://shop_images/MODEL_2_3.png",
+        "video_url": "",
+        "media_alt": "Contact FP Collection",
+        "panel_heading": "Let us help you choose better.",
+        "panel_text": "Ask about orders, styling, store visits, or product availability.",
+        "response_time_label": "Response time",
+        "response_time": "Usually within 24 hours",
+        "phone_label": "Phone",
+        "phone": "+91 98765 43210",
+        "email_label": "Email",
+        "email": "hello@example.com",
+        "address_label": "Address",
+        "address": "<p>Your store address, city, state, PIN</p>",
+        "timing_label": "Timing",
+        "timing": "<p>Monday to Saturday<br/>10:00 AM - 7:00 PM</p>",
+        "map_embed": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4615.112310703974!2d72.804293876002!3d21.22355608105808!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be04eb45bc8a43b%3A0xf88371af1c17173a!2sActoScript!5e1!3m2!1sen!2sin!4v1782798504463!5m2!1sen!2sin\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
+        "color_scheme": "scheme-1",
+        "container_color_scheme": "scheme-1",
+        "full_width": false,
+        "container_width": 1240,
+        "container_radius": 12,
+        "container_border_opacity": 12,
+        "container_shadow_opacity": 8,
+        "content_padding": 56,
+        "media_position": "left",
+        "media_height": 520,
+        "card_radius": 10,
+        "detail_columns": "four",
+        "map_height": 420,
+        "padding_top": 48,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "main",
+    "form"
+  ]
+}

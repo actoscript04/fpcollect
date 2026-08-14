@@ -1,0 +1,727 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "custom_hero_e8aWxW": {
+      "type": "custom-hero",
+      "blocks": {
+        "tab_c3CnTd": {
+          "type": "tab",
+          "settings": {
+            "tab_title": "Timeless Elegance",
+            "image_left": "shopify://shop_images/1-A.png",
+            "image_right": "shopify://shop_images/1-B.png",
+            "video_url": "",
+            "image_mobile": "shopify://shop_images/1-B.png",
+            "heading": "Gold & Diamonds",
+            "subheading": "Beautifully crafted jewellery that reflects your style, personality, and cherished memories.",
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://collections/best-seller",
+            "overlay_opacity": 30,
+            "heading_color": "#ffffff",
+            "heading_size_desktop": 50,
+            "heading_size_mobile": 30,
+            "heading_weight": "600",
+            "subheading_color": "#f3f3f3",
+            "subheading_size_desktop": 15,
+            "subheading_size_mobile": 13,
+            "subheading_weight": "300",
+            "button_style": "link",
+            "button_size_desktop": 12,
+            "button_size_mobile": 12,
+            "button_weight": "500",
+            "button_color": "#ffffff",
+            "button_bg_color": "#ffffff",
+            "button_border_color": "#ffffff",
+            "button_hover_color": "#c5a880",
+            "button_hover_bg_color": "",
+            "button_hover_border_color": "#c5a880"
+          }
+        },
+        "tab_4pqcH7": {
+          "type": "tab",
+          "settings": {
+            "tab_title": "Timeless Elegance",
+            "image_left": "shopify://shop_images/1-A.png",
+            "image_right": "shopify://shop_images/1-B.png",
+            "video_url": "",
+            "image_mobile": "shopify://shop_images/1-B.png",
+            "heading": "Gold & Diamonds",
+            "subheading": "Beautifully crafted jewellery that reflects your style, personality, and cherished memories.",
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://collections/best-seller",
+            "overlay_opacity": 30,
+            "heading_color": "#ffffff",
+            "heading_size_desktop": 50,
+            "heading_size_mobile": 30,
+            "heading_weight": "600",
+            "subheading_color": "#f3f3f3",
+            "subheading_size_desktop": 15,
+            "subheading_size_mobile": 13,
+            "subheading_weight": "300",
+            "button_style": "link",
+            "button_size_desktop": 12,
+            "button_size_mobile": 12,
+            "button_weight": "500",
+            "button_color": "#ffffff",
+            "button_bg_color": "#ffffff",
+            "button_border_color": "#ffffff",
+            "button_hover_color": "#c5a880",
+            "button_hover_bg_color": "",
+            "button_hover_border_color": "#c5a880"
+          }
+        },
+        "tab_RmbRDA": {
+          "type": "tab",
+          "disabled": true,
+          "settings": {
+            "tab_title": "Feel Extraordinary",
+            "image_left": "shopify://shop_images/MODEL_2_1.png",
+            "image_right": "shopify://shop_images/Mask_group.png",
+            "video_url": "",
+            "image_mobile": "shopify://shop_images/MODEL_2.png",
+            "heading": "Cherished Memories",
+            "subheading": "Beautifully crafted jewellery that reflects your style, personality, and cherished memories.",
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://collections/best-seller",
+            "overlay_opacity": 30,
+            "heading_color": "#ffffff",
+            "heading_size_desktop": 50,
+            "heading_size_mobile": 30,
+            "heading_weight": "600",
+            "subheading_color": "#f3f3f3",
+            "subheading_size_desktop": 15,
+            "subheading_size_mobile": 13,
+            "subheading_weight": "300",
+            "button_style": "link",
+            "button_size_desktop": 12,
+            "button_size_mobile": 12,
+            "button_weight": "500",
+            "button_color": "#ffffff",
+            "button_bg_color": "#ffffff",
+            "button_border_color": "#ffffff",
+            "button_hover_color": "#c5a880",
+            "button_hover_bg_color": "",
+            "button_hover_border_color": "#c5a880"
+          }
+        }
+      },
+      "block_order": [
+        "tab_c3CnTd",
+        "tab_4pqcH7",
+        "tab_RmbRDA"
+      ],
+      "name": "Custom Luxury Hero",
+      "settings": {
+        "height_desktop": 750,
+        "height_mobile": 550,
+        "overlay_color": "#000000",
+        "text_color": "#ffffff",
+        "gold_accent_color": "#c5a880",
+        "heading_size_desktop": 50,
+        "heading_size_mobile": 30,
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "navigation_style": "text_tabs"
+      }
+    },
+    "custom_featured_carousel_FhHJF8": {
+      "type": "custom-featured-carousel",
+      "blocks": {
+        "carousel_item_PYNdPy": {
+          "type": "carousel_item",
+          "settings": {
+            "image": "shopify://shop_images/Ring.png",
+            "title": "Rings Collection",
+            "link": "shopify://collections/fp-signature-collection"
+          }
+        },
+        "carousel_item_3ztRYG": {
+          "type": "carousel_item",
+          "settings": {
+            "image": "shopify://shop_images/Earing.png",
+            "title": "Earrings Collection",
+            "link": "shopify://collections/earrings"
+          }
+        },
+        "carousel_item_tizC9C": {
+          "type": "carousel_item",
+          "settings": {
+            "image": "shopify://shop_images/Bracelate.png",
+            "title": "Bracelets Collection",
+            "link": "shopify://collections/bracelet"
+          }
+        },
+        "carousel_item_t9ktRk": {
+          "type": "carousel_item",
+          "settings": {
+            "image": "shopify://shop_images/Necklace.png",
+            "title": "Necklaces Collection",
+            "link": "shopify://collections/necklace"
+          }
+        },
+        "carousel_item_thkMxn": {
+          "type": "carousel_item",
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-06-03_at_4.06.39_PM_1.jpg",
+            "title": "Engagement Rings",
+            "link": "shopify://collections/engagement-rings"
+          }
+        },
+        "carousel_item_K8YbWa": {
+          "type": "carousel_item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/WhatsAppImage2026-06-03at4.06.40PM.jpg",
+            "title": "Bracelets Collection",
+            "link": "shopify://collections/bracelet"
+          }
+        }
+      },
+      "block_order": [
+        "carousel_item_PYNdPy",
+        "carousel_item_3ztRYG",
+        "carousel_item_tizC9C",
+        "carousel_item_t9ktRk",
+        "carousel_item_thkMxn",
+        "carousel_item_K8YbWa"
+      ],
+      "name": "Custom Featured Carousel",
+      "settings": {
+        "bg_color": "#ffffff",
+        "text_color": "#121212",
+        "gold_accent_color": "#c5a880",
+        "full_width": false,
+        "content_width": 1400,
+        "subtitle": "Signature Collection",
+        "title": "Timeless Treasures",
+        "title_size": 36,
+        "description": "Discover timeless designs that blend tradition, elegance, and modern sophistication.",
+        "aspect_ratio": "0.66",
+        "stagger_offset": 50,
+        "border_radius": 25,
+        "border_width": 0,
+        "border_opacity": 15,
+        "autoplay_enabled": true,
+        "autoplay_interval": 5,
+        "pause_on_hover": true,
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "custom_marquee_c9BwXk": {
+      "type": "custom-marquee",
+      "blocks": {
+        "text_block_LgqVgN": {
+          "type": "text_block",
+          "settings": {
+            "text": "Luxury Essence"
+          }
+        },
+        "text_block_BTDWfL": {
+          "type": "text_block",
+          "settings": {
+            "text": "Timeless Sparkle"
+          }
+        },
+        "text_block_F8wgbX": {
+          "type": "text_block",
+          "settings": {
+            "text": "Luxury Essence"
+          }
+        },
+        "text_block_4iXHN9": {
+          "type": "text_block",
+          "settings": {
+            "text": "Timeless Sparkle"
+          }
+        }
+      },
+      "block_order": [
+        "text_block_LgqVgN",
+        "text_block_BTDWfL",
+        "text_block_F8wgbX",
+        "text_block_4iXHN9"
+      ],
+      "name": "Custom Scrolling Marquee",
+      "settings": {
+        "bg_color": "#f3f3f3",
+        "bg_gradient": "",
+        "text_color": "#121212",
+        "gold_accent_color": "#c5a880",
+        "separator_image": "shopify://shop_images/Vector.png",
+        "separator_svg": "",
+        "enable_spin": true,
+        "icon_width": 30,
+        "icon_height": 30,
+        "font_family": "theme_heading",
+        "font_size": 36,
+        "font_weight": "600",
+        "letter_spacing": 10,
+        "speed": 20,
+        "direction": "normal",
+        "pause_on_hover": false,
+        "item_gap": 40,
+        "border_thickness": 1,
+        "border_color": "#e5e5e5",
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "custom_product_grid": {
+      "type": "custom-product-grid",
+      "settings": {
+        "bg_color": "#ffffff",
+        "text_color": "#121212",
+        "gold_accent_color": "#121212",
+        "subtitle": "Signature Collection",
+        "title": "Timeless Brilliance",
+        "title_size": 36,
+        "description": "Elevate your style with meticulously crafted jewellery that blends contemporary design with classic elegance for every special moment.",
+        "collection": "best-seller",
+        "limit": 12,
+        "enable_slider": true,
+        "loop_enabled": true,
+        "autoplay_enabled": true,
+        "autoplay_interval": 4,
+        "pause_on_hover": true,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "card_border_radius": 24,
+        "card_hover_behavior": "slider",
+        "card_border_color": "rgba(0,0,0,0)",
+        "full_width": false,
+        "content_width": 1400,
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "custom_countdown_E6HLqp": {
+      "type": "custom-countdown",
+      "name": "Custom Countdown Banner",
+      "settings": {
+        "bg_type": "image",
+        "image": "shopify://shop_images/LIMITED_ADITION_IMG.png",
+        "mobile_image": "shopify://shop_images/LIMITED_ADITION_IMG.png",
+        "height_desktop": 900,
+        "height_mobile": 600,
+        "overlay_color": "#000000",
+        "overlay_opacity": 20,
+        "card_bg_color": "#ffffff",
+        "card_border_color": "#ffffff",
+        "card_blur": 5,
+        "card_border_radius": 40,
+        "gold_accent_color": "#c5a880",
+        "heading": "Limited Edition",
+        "description": "Discover timeless jewellery designed to celebrate elegance, beauty, and every unforgettable moment.",
+        "button_label": "SHOP NOW",
+        "button_link": "shopify://collections/best-seller",
+        "target_year": "2026",
+        "target_month": "12",
+        "target_day": "31",
+        "target_hour": "12"
+      }
+    },
+    "custom_reels_homepage": {
+      "type": "custom-reels",
+      "blocks": {
+        "reel_item_yKknpG": {
+          "type": "reel_item",
+          "settings": {
+            "video": "shopify://files/videos/DE REEL 02.mp4",
+            "video_url": "",
+            "title": "",
+            "link": ""
+          }
+        },
+        "reel_item_49mtXL": {
+          "type": "reel_item",
+          "settings": {
+            "video": "shopify://files/videos/07 - Upload - Done.mp4",
+            "video_url": "",
+            "title": "",
+            "link": ""
+          }
+        },
+        "reel_1": {
+          "type": "reel_item",
+          "settings": {
+            "video": "shopify://files/videos/09 - Upload - Done.mp4",
+            "video_url": "",
+            "title": "Elysian Necklace",
+            "link": ""
+          }
+        },
+        "reel_4": {
+          "type": "reel_item",
+          "settings": {
+            "video": "shopify://files/videos/08 - Upload - Done.mp4",
+            "video_url": "",
+            "title": "Seraphina Earrings",
+            "link": ""
+          }
+        },
+        "reel_item_7BXMXP": {
+          "type": "reel_item",
+          "settings": {
+            "video": "shopify://files/videos/DE REEL 02.mp4",
+            "video_url": "",
+            "title": "",
+            "link": ""
+          }
+        },
+        "reel_item_3eiwhk": {
+          "type": "reel_item",
+          "settings": {
+            "video": "shopify://files/videos/07 - Upload - Done.mp4",
+            "video_url": "",
+            "title": "",
+            "link": ""
+          }
+        },
+        "reel_item_pVw9qi": {
+          "type": "reel_item",
+          "settings": {
+            "video": "shopify://files/videos/09 - Upload - Done.mp4",
+            "video_url": "",
+            "title": "Elysian Necklace",
+            "link": ""
+          }
+        },
+        "reel_item_YrUpYw": {
+          "type": "reel_item",
+          "settings": {
+            "video": "shopify://files/videos/08 - Upload - Done.mp4",
+            "video_url": "",
+            "title": "Seraphina Earrings",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "reel_item_yKknpG",
+        "reel_item_49mtXL",
+        "reel_1",
+        "reel_4",
+        "reel_item_7BXMXP",
+        "reel_item_3eiwhk",
+        "reel_item_pVw9qi",
+        "reel_item_YrUpYw"
+      ],
+      "settings": {
+        "bg_color": "#ffffff",
+        "text_color": "#121212",
+        "gold_accent_color": "#c5a880",
+        "full_width": false,
+        "content_width": 1400,
+        "subtitle": "Since The Beginning",
+        "title": "Crafting Timeless Elegance",
+        "title_size": 38,
+        "description": "<p>Inspired by timeless sophistication, we create jewellery that captures emotion, celebrates individuality, and becomes a treasured part of your story for years to come.</p>",
+        "aspect_ratio": "9:16",
+        "card_border_radius": 24,
+        "border_width": 0,
+        "border_opacity": 15,
+        "slides_desktop": 5,
+        "slides_tablet": 3,
+        "slides_mobile": 1.7,
+        "space_between_desktop": 24,
+        "space_between_mobile": 16,
+        "autoplay_enabled": true,
+        "autoplay_interval": 5,
+        "pause_on_hover": true,
+        "loop": true,
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "custom_promo_split_LjzxEk": {
+      "type": "custom-promo-split",
+      "name": "Custom Split Promo",
+      "settings": {
+        "bg_color": "#1a1a1a",
+        "bg_gradient": "",
+        "gold_accent_color": "#f3f3f3",
+        "column_ratio": "1fr 1fr",
+        "show_divider": false,
+        "divider_color": "#ffffff",
+        "left_promo_text": "20% OFF",
+        "left_promo_subtext": "",
+        "left_text_color": "#ffffff",
+        "left_font_size": 80,
+        "left_font_weight": "600",
+        "left_alignment": "center",
+        "left_alignment_mobile": "center",
+        "right_subtitle": "Seasonal Collection Offer",
+        "right_title": "Shine Brighter for Less",
+        "right_text_color": "#ffffff",
+        "right_title_size": 32,
+        "right_alignment": "flex-start",
+        "right_alignment_mobile": "center",
+        "button_label": "SHOP NOW",
+        "button_link": "shopify://collections/best-seller",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "custom_promo_double_AA7j3t": {
+      "type": "custom-promo-double",
+      "blocks": {
+        "promo_card_awRRQz": {
+          "type": "promo_card",
+          "settings": {
+            "image": "shopify://shop_images/0000_01.png",
+            "video_url": "",
+            "direct_video_url": "",
+            "title": "Eternal Sparkle",
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://collections/best-seller",
+            "text_color": "#ffffff",
+            "accent_color": "",
+            "overlay_color": "#000000",
+            "overlay_opacity": 20,
+            "hover_overlay_color": "#000000",
+            "hover_overlay_opacity": 35,
+            "valign": "flex-end",
+            "halign": "center"
+          }
+        },
+        "promo_card_FnPnjY": {
+          "type": "promo_card",
+          "settings": {
+            "image": "shopify://shop_images/0001_02.png",
+            "video_url": "",
+            "direct_video_url": "",
+            "title": "Timeless Sparkle",
+            "button_label": "SHOP NOW",
+            "button_link": "",
+            "text_color": "#ffffff",
+            "accent_color": "",
+            "overlay_color": "#000000",
+            "overlay_opacity": 20,
+            "hover_overlay_color": "#000000",
+            "hover_overlay_opacity": 35,
+            "valign": "flex-end",
+            "halign": "center"
+          }
+        }
+      },
+      "block_order": [
+        "promo_card_awRRQz",
+        "promo_card_FnPnjY"
+      ],
+      "name": "Custom Double Banners",
+      "settings": {
+        "bg_color": "#ffffff",
+        "gold_accent_color": "#c5a880",
+        "aspect_ratio": "1/1",
+        "title_size": 30,
+        "card_height_desktop": 450,
+        "card_height_mobile": 350,
+        "card_border_radius": 24,
+        "border_width": 1,
+        "border_color": "#eaeaea",
+        "full_width": false,
+        "container_width": 1400,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "enable_mobile_slider": false,
+        "autoplay_enabled": true,
+        "autoplay_speed": 3,
+        "autoplay_loop": true
+      }
+    },
+    "custom_reviews_acto_TwFxgY": {
+      "type": "custom-reviews-acto",
+      "blocks": {
+        "review_7paRVq": {
+          "type": "review",
+          "settings": {
+            "review_image": "shopify://shop_images/banner1.png",
+            "review_text": "Every design tells a story of elegance, passion, and craftsmanship. We believe jewellery is more than an accessory — it's a reflection of memories, milestones, and personal style.",
+            "avatar_image": "shopify://shop_images/images.webp",
+            "reviewer_name": "Calvin Harris",
+            "rating": 5
+          }
+        },
+        "review_cV37NP": {
+          "type": "review",
+          "settings": {
+            "review_image": "shopify://shop_images/MODEL_2_1.png",
+            "review_text": "Every design tells a story of elegance, passion, and craftsmanship. We believe jewellery is more than an accessory — it's a reflection of memories, milestones, and personal style.",
+            "avatar_image": "shopify://shop_images/images.webp",
+            "reviewer_name": "Calvin Harris",
+            "rating": 5
+          }
+        },
+        "review_7Bt846": {
+          "type": "review",
+          "settings": {
+            "review_image": "shopify://shop_images/ChatGPT_Image_Jun_5_2026_12_34_23_PM_1.png",
+            "review_text": "Every design tells a story of elegance, passion, and craftsmanship. We believe jewellery is more than an accessory — it's a reflection of memories, milestones, and personal style.",
+            "avatar_image": "shopify://shop_images/images.webp",
+            "reviewer_name": "Calvin Harris",
+            "rating": 5
+          }
+        },
+        "review_6dxWY7": {
+          "type": "review",
+          "settings": {
+            "review_image": "shopify://shop_images/Group_24.png",
+            "review_text": "Every design tells a story of elegance, passion, and craftsmanship. We believe jewellery is more than an accessory — it's a reflection of memories, milestones, and personal style.",
+            "avatar_image": "shopify://shop_images/images.webp",
+            "reviewer_name": "Calvin Harris",
+            "rating": 5
+          }
+        },
+        "review_FKjbki": {
+          "type": "review",
+          "settings": {
+            "review_image": "shopify://shop_images/banner.png",
+            "review_text": "Every design tells a story of elegance, passion, and craftsmanship. We believe jewellery is more than an accessory — it's a reflection of memories, milestones, and personal style.",
+            "avatar_image": "shopify://shop_images/images.webp",
+            "reviewer_name": "Calvin Harris",
+            "rating": 5
+          }
+        },
+        "review_9hGfc3": {
+          "type": "review",
+          "settings": {
+            "review_image": "shopify://shop_images/MODEL1.png",
+            "review_text": "Every design tells a story of elegance, passion, and craftsmanship. We believe jewellery is more than an accessory — it's a reflection of memories, milestones, and personal style.",
+            "avatar_image": "shopify://shop_images/images.webp",
+            "reviewer_name": "Calvin Harris",
+            "rating": 5
+          }
+        },
+        "review_8xLXQF": {
+          "type": "review",
+          "settings": {
+            "review_image": "shopify://shop_images/WhatsAppImage2026-06-03at4.06.41PM_1.jpg",
+            "review_text": "Every design tells a story of elegance, passion, and craftsmanship. We believe jewellery is more than an accessory — it's a reflection of memories, milestones, and personal style.",
+            "avatar_image": "shopify://shop_images/images.webp",
+            "reviewer_name": "Calvin Harris",
+            "rating": 5
+          }
+        }
+      },
+      "block_order": [
+        "review_7paRVq",
+        "review_cV37NP",
+        "review_7Bt846",
+        "review_6dxWY7",
+        "review_FKjbki",
+        "review_9hGfc3",
+        "review_8xLXQF"
+      ],
+      "name": "Reviews Slider",
+      "settings": {
+        "bg_color": "#f9f8f6",
+        "text_color": "#121212",
+        "gold_accent_color": "#000000",
+        "card_bg_color": "#ffffff",
+        "card_border_color": "#ffffff",
+        "card_border_radius": 16,
+        "subtitle": "What Our Customers Say",
+        "title": "Crafting Timeless Elegance",
+        "title_size": 36,
+        "description": "Inspired by timeless sophistication, we create jewellery that captures emotion, celebrates individuality, and becomes a treasured part of your story for years to come.",
+        "enable_slider": true,
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "full_width": false,
+        "content_width": 1400,
+        "loop_enabled": true,
+        "autoplay_enabled": true,
+        "autoplay_interval": 5,
+        "pause_on_hover": true,
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "custom_promise_DwmiVz": {
+      "type": "custom-promise",
+      "blocks": {
+        "promise_badge_tBtNAq": {
+          "type": "promise_badge",
+          "settings": {
+            "preset_icon": "diamond",
+            "custom_svg": "",
+            "icon_image": "shopify://shop_images/diamond2.png",
+            "title": "Certified Diamonds",
+            "description": ""
+          }
+        },
+        "promise_badge_9dMBiM": {
+          "type": "promise_badge",
+          "settings": {
+            "preset_icon": "payment",
+            "custom_svg": "",
+            "icon_image": "shopify://shop_images/payment2.png",
+            "title": "Secure Payment",
+            "description": ""
+          }
+        },
+        "promise_badge_yWnLQQ": {
+          "type": "promise_badge",
+          "settings": {
+            "preset_icon": "shipping",
+            "custom_svg": "",
+            "icon_image": "shopify://shop_images/truck2.png",
+            "title": "Free Shipping",
+            "description": ""
+          }
+        },
+        "promise_badge_EqWXJB": {
+          "type": "promise_badge",
+          "settings": {
+            "preset_icon": "return",
+            "custom_svg": "",
+            "icon_image": "shopify://shop_images/delivery2.png",
+            "title": "Quick Return",
+            "description": ""
+          }
+        }
+      },
+      "block_order": [
+        "promise_badge_tBtNAq",
+        "promise_badge_9dMBiM",
+        "promise_badge_yWnLQQ",
+        "promise_badge_EqWXJB"
+      ],
+      "name": "Custom Promise Bar",
+      "settings": {
+        "bg_color": "#121212",
+        "text_color": "#ffffff",
+        "icon_color": "#c5a880",
+        "icon_size": 60,
+        "subtitle": "",
+        "title": "The FP Collection Promise",
+        "title_size": 28,
+        "description": "",
+        "columns_mobile": "2",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    }
+  },
+  "order": [
+    "custom_hero_e8aWxW",
+    "custom_featured_carousel_FhHJF8",
+    "custom_marquee_c9BwXk",
+    "custom_product_grid",
+    "custom_countdown_E6HLqp",
+    "custom_reels_homepage",
+    "custom_promo_split_LjzxEk",
+    "custom_promo_double_AA7j3t",
+    "custom_reviews_acto_TwFxgY",
+    "custom_promise_DwmiVz"
+  ]
+}

@@ -1,0 +1,15 @@
+{% comment %}
+  Delegates custom card product rendering to the unified card-product snippet.
+{% endcomment %}
+
+{% render 'card-product',
+  card_product: card_product,
+  media_aspect_ratio: media_aspect_ratio,
+  lazy_load: lazy_load,
+  section_id: section_id,
+  card_hover_behavior: section.settings.card_hover_behavior | default: 'slider',
+  card_border_radius: section.settings.card_border_radius | default: 24,
+  card_border_color: section.settings.card_border_color | default: 'transparent',
+  text_color: section.settings.text_color,
+  gold_accent_color: section.settings.gold_accent_color
+%}

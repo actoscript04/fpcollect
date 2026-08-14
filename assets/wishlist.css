@@ -1,0 +1,474 @@
+/* Wishlist page container */
+.wishlist-page-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 20px 80px 20px;
+}
+
+.wishlist-title {
+  font-family: var(--font-heading-family), sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 40px;
+  letter-spacing: 0.05em;
+  color: #121212;
+}
+
+/* Wishlist Grid */
+.wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+@media screen and (min-width: 750px) {
+  .wishlist-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+  }
+}
+
+/* Product Card - Matching custom-product-grid.liquid */
+.wishlist-grid .product-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  overflow: hidden;
+  transition: opacity 0.4s ease;
+}
+
+.wishlist-grid .product-card.is-removing {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.wishlist-grid .card-media-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2/3;
+  background-color: #f7f7f7;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid transparent;
+  transition: transform 0.4s ease, border-color 0.4s ease;
+  isolation: isolate;
+  -webkit-backface-visibility: hidden;
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+}
+
+.wishlist-grid .product-card:hover .card-media-wrapper {
+  border-color: transparent;
+}
+
+.wishlist-grid .card-media-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.wishlist-grid .product-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Badges */
+.wishlist-grid .product-badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background-color: #c5a880;
+  color: #ffffff;
+  padding: 4px 10px;
+  font-family: var(--font-body-family);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: 3px;
+  z-index: 3;
+}
+
+.wishlist-grid .product-badge.sold-out {
+  background-color: #666666;
+}
+
+/* Remove button */
+.wishlist-grid .wishlist-remove-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #121212;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.wishlist-grid .wishlist-remove-btn:hover {
+  background-color: #121212;
+  color: #ffffff;
+  border-color: #121212;
+  transform: scale(1.05);
+}
+
+.wishlist-grid .wishlist-remove-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+/* Add to Cart Hover overlay */
+.wishlist-grid .add-to-cart-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 30px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  z-index: 4;
+}
+
+.wishlist-grid .product-card:hover .add-to-cart-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.wishlist-grid .btn-add-to-cart {
+  background-color: #121212;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50px;
+  padding: 12px 28px;
+  font-family: var(--font-body-family);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+  width: auto;
+  max-width: 200px;
+  text-align: center;
+}
+
+.wishlist-grid .btn-add-to-cart:hover {
+  background-color: #c5a880;
+  color: #ffffff;
+  border-color: #c5a880;
+  transform: scale(1.05);
+}
+
+/* Card Info */
+.wishlist-grid .card-info {
+  padding-top: 15px;
+  text-align: left;
+  text-decoration: none !important;
+}
+
+.wishlist-grid .product-title {
+  font-family: var(--font-body-family);
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  color: #121212;
+  text-decoration: none !important;
+  transition: color 0.3s ease;
+}
+
+.wishlist-grid .product-card:hover .product-title {
+  color: #c5a880;
+}
+
+.wishlist-grid .product-price {
+  font-family: var(--font-body-family);
+  font-size: 14px;
+  font-weight: 400;
+  color: #121212;
+  text-decoration: none !important;
+  margin: 4px 0 0 0;
+}
+
+.wishlist-grid .product-price .compare-at-price {
+  font-size: 13px;
+  text-decoration: line-through;
+  opacity: 0.5;
+  margin-right: 6px;
+}
+
+/* Card Slider - exact styles from custom-product-grid.liquid */
+.wishlist-grid card-slider.card-product-slider {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wishlist-grid card-slider.card-product-slider .card-slider-slides,
+.wishlist-grid card-slider.card-product-slider .card-slider-slide,
+.wishlist-grid card-slider.card-product-slider .card-slider-slide img {
+  width: 100%;
+  height: 100%;
+}
+
+.wishlist-grid .card-slider-slides {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.wishlist-grid .card-slider-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+
+.wishlist-grid .card-slider-slide.is-active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.wishlist-grid .card-slider-slide a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wishlist-grid .card-slider-slide img {
+  object-fit: cover;
+}
+
+.wishlist-grid .card-slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  color: #121212;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  z-index: 3;
+}
+
+.wishlist-grid .card-slider-btn:hover {
+  background-color: #121212;
+  color: #ffffff;
+  border-color: #121212;
+}
+
+.wishlist-grid .card-slider-btn.prev-btn {
+  left: 10px;
+}
+
+.wishlist-grid .card-slider-btn.next-btn {
+  right: 10px;
+}
+
+.wishlist-grid .product-card:hover .card-slider-btn {
+  opacity: 1;
+}
+
+.wishlist-grid .card-slider-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.wishlist-grid .card-slider-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 3;
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.wishlist-grid .product-card:hover .card-slider-dots {
+  opacity: 1;
+}
+
+.wishlist-grid .card-slider-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.wishlist-grid .card-slider-dot.is-active {
+  background-color: #ffffff;
+  transform: scale(1.2);
+}
+
+/* Empty State Styling */
+.wishlist-empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.wishlist-empty-icon {
+  margin-bottom: 24px;
+  color: rgba(18, 18, 18, 0.3);
+}
+
+.wishlist-empty-state h2 {
+  font-family: var(--font-heading-family), sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #121212;
+}
+
+.wishlist-empty-state p {
+  font-family: var(--font-body-family);
+  font-size: 15px;
+  line-height: 1.6;
+  color: #666666;
+  margin-bottom: 30px;
+}
+
+.btn-wishlist-empty {
+  display: inline-block;
+  background-color: #121212;
+  color: #ffffff;
+  border: 1px solid #121212;
+  border-radius: 50px;
+  padding: 14px 36px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.btn-wishlist-empty:hover {
+  background-color: #c5a880;
+  border-color: #c5a880;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Product Page Wishlist Toggle Button Styling */
+.wishlist-btn-pdp {
+  background: transparent;
+  border: 1px solid #121212;
+  color: #121212;
+  border-radius: 4px;
+  /* padding: 15px 30px; */
+  padding: 15px;
+  font-family: var(--font-body-family);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  width: 100%;
+  /* margin-top: 15px; */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.wishlist-btn-pdp:hover {
+  background-color: #121212;
+  color: #ffffff;
+}
+
+.wishlist-btn-pdp.is-active {
+  background-color: #c5a880;
+  border-color: #c5a880;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(197, 168, 128, 0.3);
+}
+
+.wishlist-btn-pdp svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  transition: transform 0.3s ease, fill 0.3s ease;
+}
+
+.wishlist-btn-pdp.is-active svg {
+  fill: #ffffff;
+  transform: scale(1.1);
+}
+
+/* Header Wishlist Icon styling */
+.header__icon--wishlist {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  color: rgba(var(--color-foreground), .75);
+}
+
+.header__icon--wishlist:hover {
+  color: rgb(var(--color-foreground));
+}
+
+.wishlist-count-bubble {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  background-color: #c5a880;
+  color: #ffffff;
+  border-radius: 50%;
+  display: none; /* Managed by JS */
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  width: 1.6rem;
+  height: 1.6rem;
+  line-height: 1.6rem;
+  pointer-events: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}

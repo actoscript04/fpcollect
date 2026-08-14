@@ -1,0 +1,775 @@
+{% doc %}
+  @prompt
+    Create a premium, modern, and fully customizable FAQ section for Shopify using Online Store 2.0 standards. The design should automatically inherit the theme fonts, colors, spacing, and container width while maintaining a clean luxury appearance with 10–15px border radius.
+    
+    Design Requirements
+    Modern minimal design.
+    Responsive for desktop, tablet, and mobile.
+    Theme fonts and color scheme.
+    10–15px rounded corners.
+    Clean spacing and typography.
+    Smooth open/close accordion animation.
+    Soft hover effects.
+    Optional subtle shadow.
+    Equal spacing between FAQ items.
+    FAQ Structure
+    
+    Support multiple FAQ categories, each with unlimited questions.
+    
+    Example:
+    
+    General FAQs
+    Shipping
+    Orders
+    Returns & Refunds
+    Payments
+    Product Care
+    Warranty
+    Custom Category
+    
+    Each category should have:
+    
+    Category heading
+    Optional description
+    Expand/collapse independently
+    Accordion Features
+    Smooth height animation.
+    Only one item open (optional toggle).
+    Allow multiple open (toggle).
+    Open first item by default (toggle).
+    Collapsible active item.
+    Keyboard accessible.
+    ARIA compliant.
+    Accordion Icon Options
+    
+    Provide icon selector with:
+    
+    Plus / Minus
+    Chevron
+    Arrow
+    Caret
+    Circle Plus
+    Square Plus
+    
+    Settings:
+    
+    Icon Size
+    Icon Color
+    Icon Position (Left / Right)
+    Icon Rotation Animation
+    FAQ Item
+    
+    Each FAQ includes:
+    
+    Question
+    Rich text Answer
+    Optional image inside answer
+    Optional button/link
+    Divider toggle
+    Section Settings
+    Content
+    Heading
+    Subheading
+    Description
+    Heading Alignment
+    Categories
+    Add Unlimited Categories
+    Category Title
+    Category Description
+    FAQ Items
+    Unlimited Questions
+    Rich Text Answer
+    Assign FAQ to Category
+    Layout
+    Container Width
+    Theme
+    Wide
+    Full Width
+    Single Column
+    Two Column
+    Left FAQ / Right Image
+    Image Position
+    Mobile Layout
+    Style
+    Card Background
+    Border Toggle
+    Shadow Toggle
+    Border Radius (default 12px)
+    Item Spacing
+    Padding
+    Border Width
+    Typography
+    Heading Size
+    Category Size
+    Question Size
+    Answer Size
+    Font Weight Options
+    Colors
+    Section Background
+    Card Background
+    Question Color
+    Answer Color
+    Border Color
+    Icon Color
+    Active Question Color
+    Hover Color
+    Button (Optional)
+    Enable CTA below FAQs
+    Button Label
+    Button Link
+    Filled / Outline / Text Style
+    Extra Features
+    FAQ Search Bar (optional toggle)
+    Live search/filter questions.
+    Highlight matching text.
+    "No results found" message.
+    Expand All button.
+    Collapse All button.
+    Sticky category navigation (optional).
+    Deep linking to FAQ items using URL hash.
+    Copy FAQ link button (optional).
+    Animations
+    Smooth accordion transition.
+    Fade-in on scroll.
+    Hover lift.
+    Icon rotation.
+    Optional stagger animation.
+    Performance
+    No jQuery.
+    Vanilla JavaScript only.
+    Lazy load images.
+    Lightweight code.
+    Fast loading.
+    SEO optimized with semantic HTML.
+    SEO
+    
+    Implement complete FAQPage JSON-LD structured data automatically using the visible FAQ items so search engines can understand the content.
+    
+    Accessibility
+    Proper ARIA attributes.
+    Keyboard navigation.
+    Focus states.
+    Screen reader support.
+    Semantic heading hierarchy.
+    Schema
+    
+    Generate a complete Shopify {% schema %} including:
+    
+    Presets
+    Category blocks
+    FAQ blocks
+    Color settings
+    Typography settings
+    Layout settings
+    Icon selector
+    Animation settings
+    Search toggle
+    Border radius slider
+    Spacing controls
+    All necessary defaults and labels
+    Coding Requirements
+    Use Liquid, HTML, CSS, and minimal vanilla JavaScript only.
+    Follow Shopify Online Store 2.0 best practices.
+    Keep the code modular, reusable, clean, and well-commented.
+    Ensure the FAQ section is pixel-perfect, premium, elegant, fully responsive, and easily customizable through the Theme Editor.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-faq-block-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    background-color: {{ block.settings.card_background }};
+    border-radius: {{ block.settings.border_radius }}px;
+    overflow: hidden;
+    {% if block.settings.enable_border %}
+      border: {{ block.settings.border_width }}px solid {{ block.settings.border_color }};
+    {% endif %}
+    {% if block.settings.enable_shadow %}
+      box-shadow: {{ block.settings.shadow_horizontal }}px {{ block.settings.shadow_vertical }}px {{ block.settings.shadow_blur }}px {{ block.settings.shadow_color }};
+    {% endif %}
+    transition: all 0.3s ease;
+    margin: 0 auto;
+  }
+
+  .ai-faq-block-{{ ai_gen_id }}:hover {
+    {% if block.settings.enable_hover_lift %}
+      transform: translateY(-2px);
+      box-shadow: {{ block.settings.shadow_horizontal }}px {{ block.settings.shadow_vertical | plus: 4 }}px {{ block.settings.shadow_blur | plus: 5 }}px {{ block.settings.shadow_color }};
+    {% endif %}
+  }
+
+  .ai-faq-question-wrapper-{{ ai_gen_id }} {
+    width: 100%;
+    padding: {{ block.settings.question_padding }}px;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: background-color 0.3s ease;
+    {% if block.settings.icon_position == 'right' %}
+      flex-direction: row-reverse;
+      justify-content: space-between;
+    {% endif %}
+  }
+
+  .ai-faq-question-wrapper-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.question_hover_background }};
+  }
+
+  .ai-faq-question-wrapper-{{ ai_gen_id }}:focus {
+    outline: 2px solid {{ block.settings.icon_color }};
+    outline-offset: -2px;
+  }
+
+  .ai-faq-icon-{{ ai_gen_id }} {
+    flex-shrink: 0;
+    width: {{ block.settings.icon_size }}px;
+    height: {{ block.settings.icon_size }}px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: {{ block.settings.icon_color }};
+    transition: transform 0.3s ease, color 0.3s ease;
+  }
+
+  .ai-faq-icon-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .ai-faq-block-{{ ai_gen_id }}.ai-faq-active-{{ ai_gen_id }} .ai-faq-icon-{{ ai_gen_id }} {
+    color: {{ block.settings.icon_active_color }};
+    {% if block.settings.enable_icon_rotation %}
+      transform: rotate({% if block.settings.icon_style == 'chevron' or block.settings.icon_style == 'arrow' or block.settings.icon_style == 'caret' %}180{% else %}45{% endif %}deg);
+    {% endif %}
+  }
+
+  .ai-faq-question-{{ ai_gen_id }} {
+    flex: 1;
+    font-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    font-size: {{ block.settings.question_size }}px;
+    font-weight: {{ block.settings.question_weight }};
+    color: {{ block.settings.question_color }};
+    margin: 0;
+    line-height: 1.4;
+    transition: color 0.3s ease;
+  }
+
+  .ai-faq-block-{{ ai_gen_id }}.ai-faq-active-{{ ai_gen_id }} .ai-faq-question-{{ ai_gen_id }} {
+    color: {{ block.settings.question_active_color }};
+  }
+
+  .ai-faq-answer-wrapper-{{ ai_gen_id }} {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .ai-faq-answer-{{ ai_gen_id }} {
+    padding: 0 {{ block.settings.question_padding }}px {{ block.settings.answer_padding }}px;
+    {% if block.settings.icon_position == 'left' %}
+      padding-left: calc({{ block.settings.question_padding }}px + {{ block.settings.icon_size }}px + 16px);
+    {% endif %}
+  }
+
+  .ai-faq-answer-content-{{ ai_gen_id }} {
+    font-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    font-size: {{ block.settings.answer_size }}px;
+    color: {{ block.settings.answer_color }};
+    line-height: 1.7;
+  }
+
+  .ai-faq-answer-content-{{ ai_gen_id }} p {
+    margin: 0 0 12px;
+  }
+
+  .ai-faq-answer-content-{{ ai_gen_id }} p:last-child {
+    margin-bottom: 0;
+  }
+
+  .ai-faq-answer-content-{{ ai_gen_id }} ul,
+  .ai-faq-answer-content-{{ ai_gen_id }} ol {
+    margin: 0 0 12px;
+    padding-left: 20px;
+  }
+
+  .ai-faq-answer-content-{{ ai_gen_id }} a {
+    color: {{ block.settings.link_color }};
+    text-decoration: underline;
+  }
+
+  .ai-faq-answer-image-{{ ai_gen_id }} {
+    margin-top: 16px;
+    border-radius: {{ block.settings.image_border_radius }}px;
+    overflow: hidden;
+  }
+
+  .ai-faq-answer-image-{{ ai_gen_id }} img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  {% if block.settings.enable_divider %}
+  .ai-faq-divider-{{ ai_gen_id }} {
+    height: 1px;
+    background-color: {{ block.settings.divider_color }};
+    margin: 0 {{ block.settings.question_padding }}px;
+  }
+  {% endif %}
+
+  @media screen and (max-width: 749px) {
+    .ai-faq-question-{{ ai_gen_id }} {
+      font-size: calc({{ block.settings.question_size }}px * 0.9);
+    }
+
+    .ai-faq-answer-content-{{ ai_gen_id }} {
+      font-size: calc({{ block.settings.answer_size }}px * 0.9);
+    }
+
+    .ai-faq-question-wrapper-{{ ai_gen_id }} {
+      padding: {{ block.settings.question_padding | times: 0.75 }}px;
+    }
+
+    .ai-faq-answer-{{ ai_gen_id }} {
+      padding: 0 {{ block.settings.question_padding | times: 0.75 }}px {{ block.settings.answer_padding | times: 0.75 }}px;
+      {% if block.settings.icon_position == 'left' %}
+        padding-left: calc({{ block.settings.question_padding | times: 0.75 }}px + {{ block.settings.icon_size }}px + 12px);
+      {% endif %}
+    }
+  }
+{% endstyle %}
+
+<faq-item-{{ ai_gen_id }} class="ai-faq-block-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <button
+    class="ai-faq-question-wrapper-{{ ai_gen_id }}"
+    aria-expanded="{% if block.settings.open_by_default %}true{% else %}false{% endif %}"
+    aria-controls="answer-{{ ai_gen_id }}"
+  >
+    <span class="ai-faq-icon-{{ ai_gen_id }}">
+      {% case block.settings.icon_style %}
+        {% when 'plus_minus' %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        {% when 'chevron' %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        {% when 'arrow' %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <polyline points="19 12 12 19 5 12"></polyline>
+          </svg>
+        {% when 'caret' %}
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 10l5 5 5-5z"></path>
+          </svg>
+        {% when 'circle_plus' %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+        {% when 'square_plus' %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+      {% endcase %}
+    </span>
+    <span class="ai-faq-question-{{ ai_gen_id }}">{{ block.settings.question }}</span>
+  </button>
+
+  <div class="ai-faq-answer-wrapper-{{ ai_gen_id }}" id="answer-{{ ai_gen_id }}">
+    <div class="ai-faq-answer-{{ ai_gen_id }}">
+      <div class="ai-faq-answer-content-{{ ai_gen_id }}">
+        {{ block.settings.answer }}
+      </div>
+      {% if block.settings.image != blank %}
+        <div class="ai-faq-answer-image-{{ ai_gen_id }}">
+          <img
+            src="{{ block.settings.image | image_url: width: 800 }}"
+            alt="{{ block.settings.image.alt | escape }}"
+            loading="lazy"
+            width="{{ block.settings.image.width }}"
+            height="{{ block.settings.image.height }}"
+          >
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if block.settings.enable_divider %}
+    <div class="ai-faq-divider-{{ ai_gen_id }}"></div>
+  {% endif %}
+</faq-item-{{ ai_gen_id }}>
+
+<script>
+(function() {
+  class FaqItem{{ ai_gen_id }} extends HTMLElement {
+    constructor() {
+      super();
+      this.button = this.querySelector('.ai-faq-question-wrapper-{{ ai_gen_id }}');
+      this.answerWrapper = this.querySelector('.ai-faq-answer-wrapper-{{ ai_gen_id }}');
+      this.answer = this.querySelector('.ai-faq-answer-{{ ai_gen_id }}');
+      this.openByDefault = {{ block.settings.open_by_default }};
+    }
+
+    connectedCallback() {
+      this.button.addEventListener('click', () => this.toggle());
+      
+      if (this.openByDefault) {
+        this.open();
+      }
+
+      window.addEventListener('resize', () => {
+        if (this.classList.contains('ai-faq-active-{{ ai_gen_id }}')) {
+          this.answerWrapper.style.maxHeight = this.answer.scrollHeight + 'px';
+        }
+      });
+    }
+
+    toggle() {
+      if (this.classList.contains('ai-faq-active-{{ ai_gen_id }}')) {
+        this.close();
+      } else {
+        this.open();
+      }
+    }
+
+    open() {
+      this.classList.add('ai-faq-active-{{ ai_gen_id }}');
+      this.button.setAttribute('aria-expanded', 'true');
+      this.answerWrapper.style.maxHeight = this.answer.scrollHeight + 'px';
+    }
+
+    close() {
+      this.classList.remove('ai-faq-active-{{ ai_gen_id }}');
+      this.button.setAttribute('aria-expanded', 'false');
+      this.answerWrapper.style.maxHeight = '0';
+    }
+  }
+
+  customElements.define('faq-item-{{ ai_gen_id }}', FaqItem{{ ai_gen_id }});
+})();
+</script>
+
+{% schema %}
+{
+  "name": "FAQ item",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "question",
+      "label": "Question",
+      "default": "What is your return policy?"
+    },
+    {
+      "type": "richtext",
+      "id": "answer",
+      "label": "Answer",
+      "default": "<p>We offer a 30-day return policy on all items. Products must be in original condition with tags attached.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Optional image"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_by_default",
+      "label": "Open by default",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Icon"
+    },
+    {
+      "type": "select",
+      "id": "icon_style",
+      "label": "Icon style",
+      "options": [
+        { "value": "plus_minus", "label": "Plus / Minus" },
+        { "value": "chevron", "label": "Chevron" },
+        { "value": "arrow", "label": "Arrow" },
+        { "value": "caret", "label": "Caret" },
+        { "value": "circle_plus", "label": "Circle plus" },
+        { "value": "square_plus", "label": "Square plus" }
+      ],
+      "default": "plus_minus"
+    },
+    {
+      "type": "select",
+      "id": "icon_position",
+      "label": "Icon position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon size",
+      "min": 16,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_icon_rotation",
+      "label": "Enable icon rotation",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Card style"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_border",
+      "label": "Enable border",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "label": "Border width",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_shadow",
+      "label": "Enable shadow",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "shadow_horizontal",
+      "label": "Shadow horizontal offset",
+      "min": -10,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "shadow_vertical",
+      "label": "Shadow vertical offset",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "shadow_blur",
+      "label": "Shadow blur",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_divider",
+      "label": "Enable bottom divider",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_hover_lift",
+      "label": "Enable hover lift effect",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "question_size",
+      "label": "Question size",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "select",
+      "id": "question_weight",
+      "label": "Question weight",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "range",
+      "id": "answer_size",
+      "label": "Answer size",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "question_padding",
+      "label": "Question padding",
+      "min": 12,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "answer_padding",
+      "label": "Answer padding",
+      "min": 12,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "question_color",
+      "label": "Question",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "question_active_color",
+      "label": "Question active",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "question_hover_background",
+      "label": "Question hover background",
+      "default": "#f9f9f9"
+    },
+    {
+      "type": "color",
+      "id": "answer_color",
+      "label": "Answer",
+      "default": "#4c4c4c"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Link",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border",
+      "default": "#e5e5e5"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider",
+      "default": "#e5e5e5"
+    },
+    {
+      "type": "color",
+      "id": "shadow_color",
+      "label": "Shadow",
+      "default": "rgba(0, 0, 0, 0.08)"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "icon_active_color",
+      "label": "Icon active",
+      "default": "#121212"
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "label": "Answer image border radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ item"
+    }
+  ]
+}
+{% endschema %}

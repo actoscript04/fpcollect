@@ -1,0 +1,1397 @@
+<!-- Load Swiper CSS & JS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+{%- style -%}
+
+
+  .hero-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    height: {{ section.settings.height_mobile }}px;
+    background-color: #121212;
+    overflow: hidden;
+  }
+
+  @media screen and (min-width: 750px) {
+    .hero-{{ section.id }} {
+      height: {{ section.settings.height_desktop }}px;
+    }
+  }
+
+  /* Slide States & Animations */
+  .hero-{{ section.id }} .custom-hero-slide {
+    height: 100%;
+    width: 100%;
+  }
+
+  /* Split/Single Background Media */
+  .hero-{{ section.id }} .slide-media-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-{{ section.id }} .desktop-media-wrapper {
+    display: none;
+    width: 100%;
+    height: 100%;
+  }
+
+  @media screen and (min-width: 750px) {
+    .hero-{{ section.id }} .desktop-media-wrapper {
+      display: flex;
+    }
+  }
+
+  .hero-{{ section.id }} .media-panel {
+    flex: 1 1 50%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-{{ section.id }} .media-panel.full-width {
+    flex: 1 1 100%;
+  }
+
+  .hero-{{ section.id }} .media-panel img,
+  .hero-{{ section.id }} .media-panel video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 8s ease;
+  }
+
+  .hero-{{ section.id }} .swiper-slide-active .media-panel img,
+  .hero-{{ section.id }} .swiper-slide-active .media-panel video {
+    transform: scale(1.05);
+  }
+
+  /* Video iframe wrapper to scale and center YouTube videos */
+  .hero-{{ section.id }} .video-iframe-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .hero-{{ section.id }} .video-iframe-wrapper iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 100%;
+    min-height: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Mobile Media Wrapper */
+  .hero-{{ section.id }} .mobile-media-wrapper {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media screen and (min-width: 750px) {
+    .hero-{{ section.id }} .mobile-media-wrapper {
+      display: none;
+    }
+  }
+
+  .hero-{{ section.id }} .mobile-media-wrapper img,
+  .hero-{{ section.id }} .mobile-media-wrapper video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Overlay */
+  .hero-{{ section.id }} .slide-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: {{ section.settings.overlay_color }};
+    z-index: 3;
+  }
+
+  /* Content Positioning */
+  .hero-{{ section.id }} .slide-content-wrapper {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .hero-{{ section.id }} .slide-content {
+    max-width: 650px;
+    text-align: center;
+    color: {{ section.settings.text_color }};
+    padding: 0 10px;
+  }
+
+  /* Headings & Subheadings with dynamic delays */
+  .hero-{{ section.id }} .hero-heading {
+    font-family: var(--font-heading-family);
+    font-size: calc({{ section.settings.heading_size_mobile }}px);
+    font-weight: 400;
+    line-height: 1.15;
+    margin: 0 0 16px 0;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  @media screen and (min-width: 750px) {
+    .hero-{{ section.id }} .hero-heading {
+      font-size: {{ section.settings.heading_size_desktop }}px;
+    }
+  }
+
+  .hero-{{ section.id }} .swiper-slide-active .hero-heading {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.3s;
+  }
+
+  .hero-{{ section.id }} .hero-subheading {
+    font-family: var(--font-body-family);
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.6;
+    margin: 0 0 24px 0;
+    letter-spacing: 0.02em;
+    color: #f3f3f3;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  @media screen and (min-width: 750px) {
+    .hero-{{ section.id }} .hero-subheading {
+      font-size: 15px;
+    }
+  }
+
+  .hero-{{ section.id }} .swiper-slide-active .hero-subheading {
+    opacity: 0.9;
+    transform: translateY(0);
+    transition-delay: 0.5s;
+  }
+
+  .hero-{{ section.id }} .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-body-family);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    padding-bottom: 6px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .hero-{{ section.id }} .hero-cta svg {
+    margin-left: 10px;
+    width: 16px;
+    height: 12px;
+    fill: currentColor;
+    transition: transform 0.3s ease;
+  }
+
+  .hero-{{ section.id }} .swiper-slide-active .hero-cta {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.7s;
+  }
+
+  .hero-{{ section.id }} .hero-cta:hover {
+    color: {{ section.settings.gold_accent_color }};
+    border-color: {{ section.settings.gold_accent_color }};
+  }
+
+  .hero-{{ section.id }} .hero-cta:hover svg {
+    transform: translateX(6px);
+  }
+
+  /* Bottom Navigation Tabs Slider */
+  .hero-{{ section.id }} .hero-slider-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    box-sizing: border-box;
+    max-width: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 0 20px 24px 20px;
+  }
+
+  .hero-{{ section.id }} .hero-slider-nav.style-text_tabs {
+    display: grid;
+    grid-template-columns: repeat({{ section.blocks.size | default: 3 }}, 1fr);
+  }
+
+  @media screen and (min-width: 750px) {
+    .hero-{{ section.id }} .hero-slider-nav.style-text_tabs {
+      gap: 30px;
+      padding: 0 40px 30px 40px;
+    }
+  }
+
+  .hero-{{ section.id }} .nav-tab-item {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0 0 0;
+    text-align: center;
+    outline: none;
+    user-select: none;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+  }
+
+  .hero-{{ section.id }} .nav-tab-item.active {
+    opacity: 1;
+  }
+
+  .hero-{{ section.id }} .nav-tab-label {
+    font-family: var(--font-body-family);
+    font-size: 10px;
+    font-weight: 500;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+    transition: color 0.3s ease;
+  }
+
+  @media screen and (min-width: 750px) {
+    .hero-{{ section.id }} .nav-tab-label {
+      font-size: 12px;
+    }
+  }
+
+  .hero-{{ section.id }} .nav-tab-item:hover .nav-tab-label {
+    color: {{ section.settings.gold_accent_color }};
+  }
+
+  @keyframes heroProgressFill {
+    from {
+      width: 0%;
+    }
+    to {
+      width: 100%;
+    }
+  }
+
+  /* Progress slider line design */
+  .hero-{{ section.id }} .nav-progress-bg {
+    width: 100%;
+    height: 3px;
+    position: relative;
+    background-color: transparent;
+  }
+
+  .hero-{{ section.id }} .nav-progress-bg::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 100%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.15);
+    z-index: 1;
+  }
+
+  .hero-{{ section.id }} .nav-progress-fill {
+    display: block !important;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    height: 3px;
+    width: 0%;
+    background-color: #ffffff;
+    z-index: 2;
+  }
+
+  .hero-{{ section.id }} .nav-tab-item .nav-progress-fill {
+    width: 0%;
+  }
+
+  {%- if section.settings.autoplay -%}
+    .hero-{{ section.id }} .nav-tab-item.active .nav-progress-fill {
+      animation: heroProgressFill {{ section.settings.autoplay_speed | default: 5 }}s linear forwards;
+    }
+  {%- else -%}
+    .hero-{{ section.id }} .nav-tab-item.active .nav-progress-fill {
+      width: 100%;
+    }
+  {%- endif -%}
+
+  /* Mobile Responsive - Single Tab Navigation (Text Tabs only) */
+  @media screen and (max-width: 749px) {
+    .hero-{{ section.id }} .hero-slider-nav.style-text_tabs {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding: 0 20px 15px 20px;
+    }
+    .hero-{{ section.id }} .hero-slider-nav.style-text_tabs .nav-tab-item {
+      display: none;
+      width: 100%;
+    }
+    .hero-{{ section.id }} .hero-slider-nav.style-text_tabs .nav-tab-item.active {
+      display: flex;
+    }
+  }
+
+  /* Styles for circular numbers navigation */
+  .hero-{{ section.id }} .hero-slider-nav.style-numbers_circles {
+    gap: 16px;
+    padding: 0 20px 24px 20px;
+  }
+
+  .hero-{{ section.id }} .hero-slider-nav.style-numbers_circles .nav-tab-item {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+    flex-direction: row;
+    outline: none;
+  }
+
+  .hero-{{ section.id }} .hero-slider-nav.style-numbers_circles .nav-tab-item.active {
+    opacity: 1;
+  }
+
+  .hero-{{ section.id }} .hero-slider-nav.style-numbers_circles .progress-circle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: rotate(-90deg);
+  }
+
+  .hero-{{ section.id }} .hero-slider-nav.style-numbers_circles .circle-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.2);
+    stroke-width: 2px;
+  }
+
+  .hero-{{ section.id }} .hero-slider-nav.style-numbers_circles .circle-fill {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2px;
+    stroke-dasharray: 113.097;
+    stroke-dashoffset: 113.097;
+  }
+
+  {%- if section.settings.autoplay -%}
+    .hero-{{ section.id }} .hero-slider-nav.style-numbers_circles .nav-tab-item.active .circle-fill {
+      animation: circleProgressFill {{ section.settings.autoplay_speed | default: 5 }}s linear forwards;
+    }
+  {%- else -%}
+    .hero-{{ section.id }} .hero-slider-nav.style-numbers_circles .nav-tab-item.active .circle-fill {
+      stroke-dashoffset: 0;
+    }
+  {%- endif -%}
+
+  @keyframes circleProgressFill {
+    from {
+      stroke-dashoffset: 113.097;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .hero-{{ section.id }} .hero-slider-nav.style-numbers_circles .circle-number {
+    font-family: var(--font-body-family);
+    font-size: 14px;
+    font-weight: 500;
+    color: #ffffff;
+    z-index: 2;
+    margin-bottom: 0;
+  }
+
+  /* Styles for capsule and dots navigation */
+  .hero-{{ section.id }} .hero-slider-nav.style-capsule_dots {
+    gap: 8px;
+    padding: 0 20px 24px 20px;
+  }
+
+  .hero-{{ section.id }} .hero-slider-nav.style-capsule_dots .nav-tab-item {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.35);
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
+    flex-direction: row;
+    outline: none;
+  }
+
+  .hero-{{ section.id }} .hero-slider-nav.style-capsule_dots .nav-tab-item.active {
+    width: 24px;
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .hero-{{ section.id }} .hero-slider-nav.style-capsule_dots .nav-progress-fill {
+    display: block !important;
+    position: absolute;
+    top: 0 !important;
+    transform: none !important;
+    height: 100% !important;
+    left: 0;
+    width: 0%;
+    background-color: #ffffff;
+    border-radius: 4px;
+    z-index: 2;
+  }
+
+  {%- if section.settings.autoplay -%}
+    .hero-{{ section.id }} .hero-slider-nav.style-capsule_dots .nav-tab-item.active .nav-progress-fill {
+      animation: heroProgressFill {{ section.settings.autoplay_speed | default: 5 }}s linear forwards;
+    }
+  {%- else -%}
+    .hero-{{ section.id }} .hero-slider-nav.style-capsule_dots .nav-tab-item.active .nav-progress-fill {
+      width: 100%;
+    }
+  {%- endif -%}
+
+  /* Styles for Luxury Fraction & Line navigation */
+  .hero-{{ section.id }} .hero-slider-nav.style-fraction_progress {
+    gap: 15px;
+    max-width: 320px;
+    width: 100%;
+    padding: 0 20px 24px 20px;
+  }
+
+  .hero-{{ section.id }} .hero-slider-nav.style-fraction_progress .fraction-current,
+  .hero-{{ section.id }} .hero-slider-nav.style-fraction_progress .fraction-total {
+    font-family: var(--font-body-family);
+    font-size: 13px;
+    font-weight: 500;
+    color: #ffffff;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-{{ section.id }} .hero-slider-nav.style-fraction_progress .fraction-progress-bar {
+    flex: 1 !important;
+    display: flex !important;
+    gap: 8px !important;
+    align-items: center !important;
+    position: relative !important;
+    width: auto !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+  }
+
+  .hero-{{ section.id }} .hero-slider-nav.style-fraction_progress .fraction-progress-segment {
+    flex: 1;
+    height: 3px;
+    position: relative;
+    overflow: visible;
+  }
+
+  .hero-{{ section.id }} .hero-slider-nav.style-fraction_progress .fraction-progress-segment::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 100%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.15);
+    z-index: 1;
+  }
+
+  .hero-{{ section.id }} .hero-slider-nav.style-fraction_progress .fraction-progress-fill {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    height: 3px;
+    background-color: #ffffff;
+    width: 0%;
+    z-index: 2;
+  }
+
+  .hero-{{ section.id }} .hero-slider-nav.style-fraction_progress .fraction-progress-segment .fraction-progress-fill {
+    width: 0%;
+  }
+
+  {%- if section.settings.autoplay -%}
+    .hero-{{ section.id }} .hero-slider-nav.style-fraction_progress .fraction-progress-segment.active .fraction-progress-fill {
+      animation: heroProgressFill {{ section.settings.autoplay_speed | default: 5 }}s linear forwards;
+    }
+  {%- else -%}
+    .hero-{{ section.id }} .hero-slider-nav.style-fraction_progress .fraction-progress-segment.active .fraction-progress-fill {
+      width: 100%;
+    }
+  {%- endif -%}
+
+  /* Block-specific dynamic styles */
+  {%- for block in section.blocks -%}
+    .hero-{{ section.id }} .block-{{ block.id }} .hero-heading {
+      color: {{ block.settings.heading_color | default: '#ffffff' }};
+      font-size: {{ block.settings.heading_size_mobile | default: 40 }}px;
+      font-weight: {{ block.settings.heading_weight | default: '400' }};
+    }
+    
+    @media screen and (min-width: 750px) {
+      .hero-{{ section.id }} .block-{{ block.id }} .hero-heading {
+        font-size: {{ block.settings.heading_size_desktop | default: 64 }}px;
+      }
+    }
+
+    .hero-{{ section.id }} .block-{{ block.id }} .hero-subheading {
+      color: {{ block.settings.subheading_color | default: '#f3f3f3' }};
+      font-size: {{ block.settings.subheading_size_mobile | default: 13 }}px;
+      font-weight: {{ block.settings.subheading_weight | default: '300' }};
+    }
+
+    @media screen and (min-width: 750px) {
+      .hero-{{ section.id }} .block-{{ block.id }} .hero-subheading {
+        font-size: {{ block.settings.subheading_size_desktop | default: 15 }}px;
+      }
+    }
+
+    .hero-{{ section.id }} .block-{{ block.id }} .hero-cta {
+      font-size: {{ block.settings.button_size_mobile | default: 12 }}px;
+      font-weight: {{ block.settings.button_weight | default: '500' }};
+      transition: all 0.3s ease;
+    }
+
+    @media screen and (min-width: 750px) {
+      .hero-{{ section.id }} .block-{{ block.id }} .hero-cta {
+        font-size: {{ block.settings.button_size_desktop | default: 12 }}px;
+      }
+    }
+
+    {%- if block.settings.button_style == 'solid' -%}
+      .hero-{{ section.id }} .block-{{ block.id }} .hero-cta {
+        background-color: {{ block.settings.button_bg_color | default: '#ffffff' }};
+        color: {{ block.settings.button_color | default: '#000000' }};
+        border: 1px solid {{ block.settings.button_bg_color | default: '#ffffff' }};
+        border-bottom: 1px solid {{ block.settings.button_bg_color | default: '#ffffff' }};
+        padding: 12px 28px;
+        border-radius: 0px;
+      }
+      .hero-{{ section.id }} .block-{{ block.id }} .hero-cta:hover {
+        background-color: {{ block.settings.button_hover_bg_color | default: '#c5a880' }};
+        color: {{ block.settings.button_hover_color | default: '#ffffff' }};
+        border-color: {{ block.settings.button_hover_bg_color | default: '#c5a880' }};
+      }
+    {%- elsif block.settings.button_style == 'outline' -%}
+      .hero-{{ section.id }} .block-{{ block.id }} .hero-cta {
+        background-color: transparent;
+        color: {{ block.settings.button_color | default: '#ffffff' }};
+        border: 1px solid {{ block.settings.button_border_color | default: '#ffffff' }};
+        border-bottom: 1px solid {{ block.settings.button_border_color | default: '#ffffff' }};
+        padding: 12px 28px;
+        border-radius: 0px;
+      }
+      .hero-{{ section.id }} .block-{{ block.id }} .hero-cta:hover {
+        background-color: {{ block.settings.button_hover_bg_color | default: '#ffffff' }};
+        color: {{ block.settings.button_hover_color | default: '#000000' }};
+        border-color: {{ block.settings.button_hover_border_color | default: '#ffffff' }};
+      }
+    {%- else -%}
+      /* Link style (default) */
+      .hero-{{ section.id }} .block-{{ block.id }} .hero-cta {
+        background-color: transparent;
+        color: {{ block.settings.button_color | default: '#ffffff' }};
+        border: none;
+        border-bottom: 1px solid {{ block.settings.button_border_color | default: 'rgba(255, 255, 255, 0.4)' }};
+        padding: 0 0 6px 0;
+        border-radius: 0px;
+      }
+      .hero-{{ section.id }} .block-{{ block.id }} .hero-cta:hover {
+        color: {{ block.settings.button_hover_color | default: '#c5a880' }};
+        border-bottom-color: {{ block.settings.button_hover_color | default: '#c5a880' }};
+      }
+    {%- endif -%}
+  {%- endfor -%}
+{%- endstyle -%}
+
+<div class="swiper custom-hero hero-{{ section.id }}" id="CustomHero-{{ section.id }}">
+  <!-- Slides -->
+  <div class="swiper-wrapper">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign has_video = false
+        if block.settings.video_custom != blank or block.settings.video_url != blank
+          assign has_video = true
+        endif
+
+        assign has_image_left = false
+        if block.settings.image_left != blank
+          assign has_image_left = true
+        endif
+
+        assign has_image_right = false
+        if block.settings.image_right != blank
+          assign has_image_right = true
+        endif
+
+        assign show_split = false
+        assign left_type = 'none'
+        assign right_type = 'none'
+
+        if has_video
+          if has_image_left
+            assign show_split = true
+            assign left_type = 'image'
+            assign right_type = 'video'
+          elsif has_image_right
+            assign show_split = true
+            assign left_type = 'video'
+            assign right_type = 'image'
+          else
+            assign show_split = false
+            assign left_type = 'video'
+          endif
+        else
+          if has_image_left and has_image_right
+            assign show_split = true
+            assign left_type = 'image'
+            assign right_type = 'image'
+          elsif has_image_left
+            assign show_split = false
+            assign left_type = 'image'
+          elsif has_image_right
+            assign show_split = false
+            assign left_type = 'image'
+          endif
+        endif
+      -%}
+
+      {%- capture render_left_media -%}
+        {%- if left_type == 'image' -%}
+          {%- assign img_to_show = block.settings.image_left | default: block.settings.image_right -%}
+          {%- if img_to_show != blank -%}
+            <img
+              src="{{ img_to_show | image_url: width: 1920 }}"
+              alt="{{ block.settings.heading | escape }}"
+              loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+              width="100%"
+              height="100%"
+            >
+          {%- else -%}
+            <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #222 0%, #050505 100%);"></div>
+          {%- endif -%}
+        {%- elsif left_type == 'video' -%}
+          {%- if block.settings.video_custom != blank -%}
+            {{ block.settings.video_custom | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true }}
+          {%- elsif block.settings.video_url != blank -%}
+            <div class="video-iframe-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/{{ block.settings.video_url.id }}?autoplay=1&mute=1&loop=1&playlist={{ block.settings.video_url.id }}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1"
+                frameborder="0"
+                allow="autoplay; encrypted-media"
+                allowfullscreen
+              ></iframe>
+            </div>
+          {%- endif -%}
+        {%- else -%}
+          <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #222 0%, #050505 100%);"></div>
+        {%- endif -%}
+      {%- endcapture -%}
+
+      {%- capture render_right_media -%}
+        {%- if right_type == 'image' -%}
+          {%- assign img_to_show = block.settings.image_right | default: block.settings.image_left -%}
+          {%- if img_to_show != blank -%}
+            <img
+              src="{{ img_to_show | image_url: width: 1200 }}"
+              alt="{{ block.settings.heading | escape }}"
+              loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+              width="100%"
+              height="100%"
+            >
+          {%- endif -%}
+        {%- elsif right_type == 'video' -%}
+          {%- if block.settings.video_custom != blank -%}
+            {{ block.settings.video_custom | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true }}
+          {%- elsif block.settings.video_url != blank -%}
+            <div class="video-iframe-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/{{ block.settings.video_url.id }}?autoplay=1&mute=1&loop=1&playlist={{ block.settings.video_url.id }}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1"
+                frameborder="0"
+                allow="autoplay; encrypted-media"
+                allowfullscreen
+              ></iframe>
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endcapture -%}
+
+      <div 
+        class="swiper-slide custom-hero-slide block-{{ block.id }}" 
+        data-index="{{ forloop.index0 }}" 
+        {{ block.shopify_attributes }}
+      >
+        <!-- Media Layer -->
+        <div class="slide-media-container">
+          <!-- Desktop Media split or single -->
+          <div class="desktop-media-wrapper">
+            <div class="media-panel {% unless show_split %}full-width{% endunless %}">
+              {{ render_left_media }}
+            </div>
+            {%- if show_split -%}
+              <div class="media-panel">
+                {{ render_right_media }}
+              </div>
+            {%- endif -%}
+          </div>
+
+          <!-- Mobile Media single -->
+          <div class="mobile-media-wrapper">
+            {%- if block.settings.image_mobile != blank -%}
+              <img
+                src="{{ block.settings.image_mobile | image_url: width: 750 }}"
+                alt="{{ block.settings.heading | escape }}"
+                loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                width="100%"
+                height="100%"
+              >
+            {%- elsif has_video -%}
+              {%- if block.settings.video_custom != blank -%}
+                {{ block.settings.video_custom | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true }}
+              {%- elsif block.settings.video_url != blank -%}
+                <div class="video-iframe-wrapper">
+                  <iframe
+                    src="https://www.youtube.com/embed/{{ block.settings.video_url.id }}?autoplay=1&mute=1&loop=1&playlist={{ block.settings.video_url.id }}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1"
+                    frameborder="0"
+                    allow="autoplay; encrypted-media"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              {%- endif -%}
+            {%- elsif block.settings.image_left != blank -%}
+              <img
+                src="{{ block.settings.image_left | image_url: width: 750 }}"
+                alt="{{ block.settings.heading | escape }}"
+                loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                width="100%"
+                height="100%"
+              >
+            {%- else -%}
+              <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #222 0%, #050505 100%);"></div>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <!-- Overlay (slide-specific opacity) -->
+        <div class="slide-overlay" style="opacity: {{ block.settings.overlay_opacity | divided_by: 100.0 }};"></div>
+
+        <!-- Content Layer -->
+        <div class="slide-content-wrapper page-width">
+          <div class="slide-content">
+            {%- if block.settings.heading != blank -%}
+              <h2 class="hero-heading">{{ block.settings.heading }}</h2>
+            {%- endif -%}
+            {%- if block.settings.subheading != blank -%}
+              <p class="hero-subheading">{{ block.settings.subheading }}</p>
+            {%- endif -%}
+            {%- if block.settings.button_label != blank and block.settings.button_link != blank -%}
+              <a href="{{ block.settings.button_link }}" class="hero-cta">
+                {{ block.settings.button_label }}
+                <svg viewBox="0 0 16 12">
+                  <path d="M10.15 1L14.7 5.55C14.95 5.8 14.95 6.2 14.7 6.45L10.15 11M14 6H1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+
+  <!-- Bottom Slider Navigation -->
+  {%- if section.blocks.size > 0 -%}
+    <div class="hero-slider-nav style-{{ section.settings.navigation_style | default: 'text_tabs' }}">
+      {%- if section.settings.navigation_style == 'fraction_progress' -%}
+        <span class="fraction-current">01</span>
+        <div class="fraction-progress-bar">
+          {%- for block in section.blocks -%}
+            <div class="fraction-progress-segment" data-index="{{ forloop.index0 }}">
+              <div class="fraction-progress-fill"></div>
+            </div>
+          {%- endfor -%}
+        </div>
+        <span class="fraction-total">{{ section.blocks.size | prepend: '0' }}</span>
+      {%- else -%}
+        {%- for block in section.blocks -%}
+          <button 
+            class="nav-tab-item {% if forloop.first %}active{% endif %}" 
+            data-target="{{ forloop.index0 }}"
+            aria-label="Go to slide {{ forloop.index }}"
+          >
+            {%- if section.settings.navigation_style == 'numbers_circles' -%}
+              <svg class="progress-circle" width="44" height="44" viewBox="0 0 44 44">
+                <circle class="circle-bg" cx="22" cy="22" r="18" />
+                <circle class="circle-fill" cx="22" cy="22" r="18" />
+              </svg>
+              <span class="circle-number">{{ forloop.index }}</span>
+            {%- elsif section.settings.navigation_style == 'capsule_dots' -%}
+              <div class="nav-progress-fill"></div>
+            {%- else -%}
+              <!-- Original text_tabs -->
+              <span class="nav-tab-label">{{ block.settings.tab_title | default: 'Slide' }}</span>
+              <div class="nav-progress-bg">
+                <div class="nav-progress-fill" id="NavProgressFill-{{ section.id }}-{{ forloop.index0 }}"></div>
+              </div>
+            {%- endif -%}
+          </button>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>
+
+<script>
+  function initHeroSlider_{{ section.id | replace: '-', '_' }}() {
+    if (window.Swiper) {
+      initializeSwiperSlider();
+    } else {
+      setTimeout(initHeroSlider_{{ section.id | replace: '-', '_' }}, 50);
+    }
+
+    function initializeSwiperSlider() {
+      const heroEl = document.getElementById('CustomHero-{{ section.id }}');
+      if (!heroEl) return;
+
+      // If swiper is already initialized on this element, destroy it first
+      if (heroEl.swiper) {
+        heroEl.swiper.destroy(true, true);
+      }
+
+      const tabs = heroEl.querySelectorAll('.nav-tab-item');
+      const totalSlides = {{ section.blocks.size | default: 1 }};
+      const autoplayEnabled = {% if section.settings.autoplay %}true{% else %}false{% endif %};
+      const autoplaySpeed = {{ section.settings.autoplay_speed | default: 5 }} * 1000;
+
+      const swiperOptions = {
+        effect: 'fade',
+        fadeEffect: {
+          crossFade: true
+        },
+        loop: totalSlides > 1,
+        speed: 800,
+        autoplay: autoplayEnabled && totalSlides > 1 ? {
+          delay: autoplaySpeed,
+          disableOnInteraction: false,
+        } : false,
+        {%- if section.settings.navigation_style == 'fraction_progress' -%}
+        pagination: {
+          el: '#CustomHero-{{ section.id }} .fraction-progress-bar',
+          type: 'bullets',
+          clickable: true,
+          bulletClass: 'fraction-progress-segment',
+          bulletActiveClass: 'active',
+          renderBullet: function (index, className) {
+            return '<div class="' + className + '" data-index="' + index + '">' +
+                   '<div class="fraction-progress-fill"></div>' +
+                   '</div>';
+          }
+        },
+        {%- endif -%}
+        on: {
+          init: function () {
+            updateActiveTab(this.realIndex);
+          },
+          slideChange: function () {
+            updateActiveTab(this.realIndex);
+          }
+        }
+      };
+
+      function updateActiveTab(index) {
+        // Update tabs active state classes
+        tabs.forEach((tab, i) => {
+          if (i === index) {
+            tab.classList.add('active');
+          } else {
+            tab.classList.remove('active');
+          }
+        });
+
+        // Fraction progress slider animation
+        const currentFraction = heroEl.querySelector('.fraction-current');
+        const segments = heroEl.querySelectorAll('.fraction-progress-segment');
+        if (currentFraction && segments.length > 0) {
+          // Fallback-safe padStart equivalent
+          const displayIndex = index + 1;
+          currentFraction.textContent = (displayIndex < 10 ? '0' : '') + displayIndex;
+          
+          segments.forEach((segment, i) => {
+            if (i < index) {
+              segment.classList.add('past');
+              segment.classList.remove('active');
+            } else if (i === index) {
+              segment.classList.remove('past');
+              segment.classList.add('active');
+            } else {
+              segment.classList.remove('past');
+              segment.classList.remove('active');
+            }
+          });
+        }
+      }
+
+      const swiper = new Swiper(heroEl, swiperOptions);
+
+      // Set click handlers on tabs
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', function() {
+          swiper.slideToLoop(index);
+        });
+      });
+    }
+  }
+
+  // Run immediately
+  initHeroSlider_{{ section.id | replace: '-', '_' }}();
+
+  // Run when Shopify Theme Editor reloads the section
+  document.addEventListener('shopify:section:load', function(event) {
+    if (event.detail.sectionId === '{{ section.id }}') {
+      initHeroSlider_{{ section.id | replace: '-', '_' }}();
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Custom Luxury Hero",
+  "settings": [
+    {
+      "type": "range",
+      "id": "height_desktop",
+      "min": 450,
+      "max": 900,
+      "step": 50,
+      "unit": "px",
+      "label": "Desktop Height",
+      "default": 750
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "min": 350,
+      "max": 800,
+      "step": 50,
+      "unit": "px",
+      "label": "Mobile Height",
+      "default": 550
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Global Overlay Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "gold_accent_color",
+      "label": "Gold Accent Color",
+      "default": "#c5a880"
+    },
+
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "min": 30,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop Heading Font Size",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 24,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile Heading Font Size",
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable Autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "unit": "s",
+      "label": "Autoplay Change Interval",
+      "default": 5
+    },
+    {
+      "type": "select",
+      "id": "navigation_style",
+      "label": "Navigation Style",
+      "options": [
+        { "value": "text_tabs", "label": "Original Text Tabs" },
+        { "value": "numbers_circles", "label": "Numbers with Outlined Fills" },
+        { "value": "capsule_dots", "label": "Capsule & Dots" },
+        { "value": "fraction_progress", "label": "Luxury Fraction & Line" }
+      ],
+      "default": "text_tabs"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Hero Slide",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_title",
+          "label": "Tab Label",
+          "default": "Timeless Elegance",
+          "info": "Appears in the bottom slider navigation menu."
+        },
+        {
+          "type": "header",
+          "content": "Desktop Slide Images"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_left",
+          "label": "Image 1 (Left / Full)",
+          "info": "This image is full-width if Image 2 is left blank."
+        },
+        {
+          "type": "image_picker",
+          "id": "image_right",
+          "label": "Image 2 (Right - Optional)",
+          "info": "Upload an image here to split the desktop layout into two halves."
+        },
+        {
+          "type": "header",
+          "content": "Slide Video (Optional)"
+        },
+        {
+          "type": "video",
+          "id": "video_custom",
+          "label": "Custom Upload Video",
+          "info": "Plays inline, muted, and loop. Takes precedence over YouTube."
+        },
+        {
+          "type": "video_url",
+          "id": "video_url",
+          "label": "YouTube Video URL",
+          "accept": ["youtube"],
+          "info": "Plays inline, muted, and loop."
+        },
+        {
+          "type": "header",
+          "content": "Mobile Slide Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Mobile Image",
+          "info": "Falls back to Image 1 (Left) on mobile if blank."
+        },
+        {
+          "type": "header",
+          "content": "Slide Text Content"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Slide Heading",
+          "default": "Gold & Diamonds"
+        },
+        {
+          "type": "textarea",
+          "id": "subheading",
+          "label": "Slide Subheading",
+          "default": "Beautifully crafted jewellery that reflects your style, personality, and cherished memories."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label",
+          "default": "SHOP NOW"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "min": 0,
+          "max": 90,
+          "step": 5,
+          "label": "Background Overlay Opacity",
+          "default": 30
+        },
+        {
+          "type": "header",
+          "content": "Typography & Colors: Heading"
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "Heading Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "range",
+          "id": "heading_size_desktop",
+          "min": 24,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "label": "Heading Font Size (Desktop)",
+          "default": 64
+        },
+        {
+          "type": "range",
+          "id": "heading_size_mobile",
+          "min": 16,
+          "max": 60,
+          "step": 2,
+          "unit": "px",
+          "label": "Heading Font Size (Mobile)",
+          "default": 40
+        },
+        {
+          "type": "select",
+          "id": "heading_weight",
+          "label": "Heading Font Weight",
+          "options": [
+            { "value": "300", "label": "Light" },
+            { "value": "400", "label": "Regular" },
+            { "value": "500", "label": "Medium" },
+            { "value": "600", "label": "Semi-Bold" },
+            { "value": "700", "label": "Bold" }
+          ],
+          "default": "400"
+        },
+        {
+          "type": "header",
+          "content": "Typography & Colors: Subheading"
+        },
+        {
+          "type": "color",
+          "id": "subheading_color",
+          "label": "Subheading Color",
+          "default": "#f3f3f3"
+        },
+        {
+          "type": "range",
+          "id": "subheading_size_desktop",
+          "min": 12,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "label": "Subheading Font Size (Desktop)",
+          "default": 15
+        },
+        {
+          "type": "range",
+          "id": "subheading_size_mobile",
+          "min": 10,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "label": "Subheading Font Size (Mobile)",
+          "default": 13
+        },
+        {
+          "type": "select",
+          "id": "subheading_weight",
+          "label": "Subheading Font Weight",
+          "options": [
+            { "value": "300", "label": "Light" },
+            { "value": "400", "label": "Regular" },
+            { "value": "500", "label": "Medium" },
+            { "value": "600", "label": "Semi-Bold" },
+            { "value": "700", "label": "Bold" }
+          ],
+          "default": "300"
+        },
+        {
+          "type": "header",
+          "content": "Button Style & Colors"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button Design Style",
+          "options": [
+            { "value": "link", "label": "Underlined Text Link" },
+            { "value": "solid", "label": "Solid Button" },
+            { "value": "outline", "label": "Outline Button" }
+          ],
+          "default": "link"
+        },
+        {
+          "type": "range",
+          "id": "button_size_desktop",
+          "min": 10,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "label": "Button Font Size (Desktop)",
+          "default": 12
+        },
+        {
+          "type": "range",
+          "id": "button_size_mobile",
+          "min": 10,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "label": "Button Font Size (Mobile)",
+          "default": 12
+        },
+        {
+          "type": "select",
+          "id": "button_weight",
+          "label": "Button Font Weight",
+          "options": [
+            { "value": "300", "label": "Light" },
+            { "value": "400", "label": "Regular" },
+            { "value": "500", "label": "Medium" },
+            { "value": "600", "label": "Semi-Bold" },
+            { "value": "700", "label": "Bold" }
+          ],
+          "default": "500"
+        },
+        {
+          "type": "color",
+          "id": "button_color",
+          "label": "Button Text Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "button_bg_color",
+          "label": "Button Background Color (Solid)",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "button_border_color",
+          "label": "Button Border/Underline Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "button_hover_color",
+          "label": "Button Hover Text Color",
+          "default": "#c5a880"
+        },
+        {
+          "type": "color",
+          "id": "button_hover_bg_color",
+          "label": "Button Hover Background Color"
+        },
+        {
+          "type": "color",
+          "id": "button_hover_border_color",
+          "label": "Button Hover Border Color",
+          "default": "#c5a880"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Luxury Hero",
+      "blocks": [
+        {
+          "type": "tab",
+          "settings": {
+            "tab_title": "Timeless Elegance",
+            "heading": "Gold & Diamonds"
+          }
+        },
+        {
+          "type": "tab",
+          "settings": {
+            "tab_title": "Precious Moment",
+            "heading": "Exquisite Craft"
+          }
+        },
+        {
+          "type": "tab",
+          "settings": {
+            "tab_title": "Feel Extraordinary",
+            "heading": "Cherished Memories"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

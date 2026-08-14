@@ -1,0 +1,252 @@
+{% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
+{{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  @media screen and (max-width: 749px) {
+    .collection-hero--with-image .collection-hero__inner {
+      padding-bottom: calc({{ settings.media_shadow_vertical_offset | at_least: 0 }}px + 2rem);
+    }
+  }
+{%- endstyle -%}
+
+{%- if collection.metafields.custom.is_banned.value -%}
+  <div class="collection-banned-container page-width">
+    <div class="collection-banned-card">
+      <div class="lock-icon-wrapper">
+        <svg class="lock-icon" viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <h2>Access Restricted</h2>
+      <p>This collection is currently private or unavailable. Please check back later or explore our other collections.</p>
+      <a href="/" class="button button--primary">Return to Shop</a>
+    </div>
+  </div>
+
+  <style>
+    .collection-banned-container {
+      padding: 8rem 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 50vh;
+    }
+    .collection-banned-card {
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid #eaeaea;
+      border-radius: 16px;
+      padding: 4rem 3rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+    .lock-icon-wrapper {
+      color: #e02424;
+      margin-bottom: 2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 80px;
+      height: 80px;
+      background: #fdf2f2;
+      border-radius: 50%;
+    }
+    .collection-banned-card h2 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      color: #111827;
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+    .collection-banned-card p {
+      font-size: 1.6rem;
+      color: #6b7280;
+      line-height: 1.6;
+      margin-bottom: 3rem;
+    }
+    .collection-banned-card .button {
+      padding: 1.2rem 3rem;
+      font-size: 1.5rem;
+      font-weight: 500;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+  </style>
+{%- else -%}
+  {%- assign banner_image_desktop = collection.metafields.custom.banner_image.value | default: collection.image | default: section.settings.fallback_banner_image -%}
+  {%- assign banner_image_mobile = collection.metafields.custom.banner_image_mobile.value | default: section.settings.fallback_banner_image_mobile | default: banner_image_desktop -%}
+
+  {%- if banner_image_desktop -%}
+    <style>
+      .collection-hero--overlaid {
+        position: relative;
+        height: 250px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      @media screen and (min-width: 750px) {
+        .collection-hero--overlaid {
+          height: 320px;
+        }
+      }
+      .collection-hero--overlaid .collection-hero__inner {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+      }
+      .collection-hero--overlaid .collection-hero__text-wrapper {
+        padding: 0;
+        max-width: 600px;
+      }
+      .collection-hero--overlaid .collection-hero__title {
+        color: #000000;
+        font-size: 3.6rem;
+        font-weight: 700;
+        margin: 0;
+        letter-spacing: 0.05em;
+        text-transform: capitalize;
+      }
+      @media screen and (min-width: 750px) {
+        .collection-hero--overlaid .collection-hero__title {
+          font-size: 4.8rem;
+        }
+      }
+      .collection-hero--overlaid .collection-hero__image-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        z-index: 1;
+      }
+      .collection-hero--overlaid .collection-hero__image-container img,
+      .collection-hero--overlaid .collection-hero__image-container picture,
+      .collection-hero--overlaid .collection-hero__image-container source {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    </style>
+
+    <div class="collection-hero collection-hero--overlaid color-{{ section.settings.color_scheme }} gradient">
+      <div class="collection-hero__image-container media">
+        <picture class="collection-hero__picture">
+          {%- if banner_image_mobile != blank -%}
+            <source
+              media="(max-width: 749px)"
+              srcset="
+                {%- if banner_image_mobile.width >= 165 -%}{{ banner_image_mobile | image_url: width: 165 }} 165w,{%- endif -%}
+                {%- if banner_image_mobile.width >= 360 -%}{{ banner_image_mobile | image_url: width: 360 }} 360w,{%- endif -%}
+                {%- if banner_image_mobile.width >= 535 -%}{{ banner_image_mobile | image_url: width: 535 }} 535w,{%- endif -%}
+                {%- if banner_image_mobile.width >= 750 -%}{{ banner_image_mobile | image_url: width: 750 }} 750w,{%- endif -%}
+                {{ banner_image_mobile | image_url }} {{ banner_image_mobile.width }}w
+              "
+            >
+          {%- endif -%}
+          <img
+            srcset="
+              {%- if banner_image_desktop.width >= 165 -%}{{ banner_image_desktop | image_url: width: 165 }} 165w,{%- endif -%}
+              {%- if banner_image_desktop.width >= 360 -%}{{ banner_image_desktop | image_url: width: 360 }} 360w,{%- endif -%}
+              {%- if banner_image_desktop.width >= 535 -%}{{ banner_image_desktop | image_url: width: 535 }} 535w,{%- endif -%}
+              {%- if banner_image_desktop.width >= 750 -%}{{ banner_image_desktop | image_url: width: 750 }} 750w,{%- endif -%}
+              {%- if banner_image_desktop.width >= 1070 -%}{{ banner_image_desktop | image_url: width: 1070 }} 1070w,{%- endif -%}
+              {%- if banner_image_desktop.width >= 1500 -%}{{ banner_image_desktop | image_url: width: 1500 }} 1500w,{%- endif -%}
+              {%- if banner_image_desktop.width >= 2000 -%}{{ banner_image_desktop | image_url: width: 2000 }} 2000w,{%- endif -%}
+              {{ banner_image_desktop | image_url }} {{ banner_image_desktop.width }}w
+            "
+            src="{{ banner_image_desktop | image_url: width: 1500 }}"
+            sizes="100vw"
+            alt="{{ collection.title | escape }}"
+            width="{{ banner_image_desktop.width }}"
+            height="{{ banner_image_desktop.height }}"
+            class="collection-hero__image"
+          >
+        </picture>
+      </div>
+      <div class="collection-hero__inner page-width">
+        <div class="collection-hero__text-wrapper">
+          <h1 class="collection-hero__title">
+            Collection
+          </h1>
+        </div>
+      </div>
+    </div>
+  {%- else -%}
+    <div class="collection-hero color-{{ section.settings.color_scheme }} gradient">
+      <div class="collection-hero__inner page-width {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+        <div class="collection-hero__text-wrapper">
+          <h1 class="collection-hero__title">
+            <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
+            {{- collection.title | escape -}}
+          </h1>
+
+          {%- if section.settings.show_collection_description -%}
+            <div class="collection-hero__description rte">{{ collection.description }}</div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- render 'breadcrumbs' -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.main-collection-banner.name",
+  "class": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-collection-banner.settings.paragraph.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_description",
+      "default": true,
+      "label": "t:sections.main-collection-banner.settings.show_collection_description.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_image",
+      "default": true,
+      "label": "t:sections.main-collection-banner.settings.show_collection_image.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "fallback_banner_image",
+      "label": "Default Fallback Banner Image (Desktop)",
+      "info": "This image displays if neither the collection custom banner metafield nor the collection's featured image is set."
+    },
+    {
+      "type": "image_picker",
+      "id": "fallback_banner_image_mobile",
+      "label": "Default Fallback Banner Image (Mobile)",
+      "info": "This image displays on mobile if no collection mobile banner metafield is set."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

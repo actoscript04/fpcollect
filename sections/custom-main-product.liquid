@@ -1,0 +1,2291 @@
+{{ 'custom-main-product.css' | asset_url | stylesheet_tag }}
+
+<div class="custom-product-container">
+  <div class="custom-media-gallery-wrapper"
+       id="MediaGallery-{{ section.id }}"
+       data-layout="{{ section.settings.media_layout | default: 'grid' }}"
+       data-ratio="{{ section.settings.media_aspect_ratio | default: 'portrait' }}"
+       data-thumbs-visible="{% if section.settings.show_thumbnails %}true{% else %}false{% endif %}"
+       data-thumbs-dir="{{ section.settings.thumbnail_direction | default: 'bottom' }}"
+       data-thumb-shape="{{ section.settings.thumbnail_shape | default: 'square' }}"
+       data-autoplay="{% if section.settings.enable_autoplay %}true{% else %}false{% endif %}"
+       data-mobile-autoplay="{% if section.settings.mobile_autoplay %}true{% else %}false{% endif %}"
+       data-autoplay-interval="{{ section.settings.autoplay_interval | default: 5 }}"
+       data-mobile-style="{{ section.settings.mobile_slider_style | default: 'style-1' }}">
+    
+    <div class="custom-media-gallery-inner">
+      <!-- Main Media Container -->
+      <div class="custom-media-main-container">
+        <div class="custom-media-slides" id="Slides-{{ section.id }}">
+          {% if product.media.size > 0 %}
+            {% for media in product.media %}
+              <div class="custom-media-slide {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index0 }}">
+                <img src="{{ media | img_url: '1200x' }}" alt="{{ media.alt | escape }}" loading="lazy" class="custom-media-image">
+              </div>
+            {% endfor %}
+          {% else %}
+            {% for i in (1..4) %}
+              <div class="custom-media-slide {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index0 }}">
+                {% assign placeholder_name = 'product-' | append: i %}
+                {{ placeholder_name | placeholder_svg_tag: 'custom-product-media-placeholder custom-media-image' }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        </div>
+        
+        <!-- Slider Navigation Arrows -->
+        <button class="custom-gallery-arrow custom-gallery-prev" aria-label="Previous Slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button class="custom-gallery-arrow custom-gallery-next" aria-label="Next Slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+
+        <!-- Mobile Indicators -->
+        {% assign media_count = product.media.size %}
+        {% if media_count == 0 %}
+          {% assign media_count = 4 %}
+        {% endif %}
+        <div class="custom-mobile-indicators" data-mobile-style="{{ section.settings.mobile_slider_style | default: 'style-1' }}">
+          <!-- Style 1, 4 & 5: Dots / Dashes -->
+          <div class="custom-mobile-dots">
+            {% for i in (1..media_count) %}
+              <span class="custom-mobile-dot {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index0 }}"></span>
+            {% endfor %}
+          </div>
+          <!-- Style 2: Numeric Counter -->
+          <div class="custom-mobile-counter">
+            <span class="custom-current-slide">01</span>
+            <span class="custom-counter-separator">/</span>
+            <span class="custom-total-slides">{% if media_count < 10 %}0{% endif %}{{ media_count }}</span>
+          </div>
+          <!-- Style 3: Progress Bar -->
+          <div class="custom-mobile-progress">
+            <div class="custom-mobile-progress-bar" style="width: {{ 1.0 | divided_by: media_count | times: 100 }}%;"></div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Thumbnails Container -->
+      <div class="custom-media-thumbnails" id="Thumbnails-{{ section.id }}">
+        <div class="custom-media-thumbnails-track">
+          {% if product.media.size > 0 %}
+            {% for media in product.media %}
+              <button class="custom-thumbnail-item {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index0 }}" aria-label="Go to slide {{ forloop.index }}">
+                <img src="{{ media | img_url: '150x' }}" alt="Thumbnail {{ forloop.index }}" loading="lazy">
+              </button>
+            {% endfor %}
+          {% else %}
+            {% for i in (1..4) %}
+              <button class="custom-thumbnail-item {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index0 }}" aria-label="Go to slide {{ i }}">
+                {% assign placeholder_name = 'product-' | append: i %}
+                {{ placeholder_name | placeholder_svg_tag: 'custom-product-media-placeholder' }}
+              </button>
+            {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    
+    <!-- Floating Interactive Controls Toolbar (Glassmorphic) -->
+    {% if section.settings.show_layout_switchers %}
+      <div class="custom-media-controls-widget">
+        <button class="custom-controls-toggle-btn" aria-label="Toggle Layout Editor">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Gallery Design</span>
+        </button>
+        
+        <div class="custom-controls-dropdown-panel">
+          <div class="custom-control-section">
+            <div class="custom-control-label">Layout Mode</div>
+            <div class="custom-control-options" data-control="layout">
+              <button class="custom-control-btn" data-value="grid">Grid</button>
+              <button class="custom-control-btn" data-value="slider">Slider</button>
+            </div>
+          </div>
+          
+          <div class="custom-control-section">
+            <div class="custom-control-label">Image Aspect Ratio</div>
+            <div class="custom-control-options" data-control="ratio">
+              <button class="custom-control-btn" data-value="square">Square (1:1)</button>
+              <button class="custom-control-btn" data-value="portrait">Portrait (3:4)</button>
+            </div>
+          </div>
+
+          <div class="custom-control-section slider-only-control">
+            <div class="custom-control-label">Thumbnails</div>
+            <div class="custom-control-options" data-control="thumbs-visible">
+              <button class="custom-control-btn" data-value="true">Show</button>
+              <button class="custom-control-btn" data-value="false">Hide</button>
+            </div>
+          </div>
+
+          <div class="custom-control-section slider-only-control thumb-dependent-control">
+            <div class="custom-control-label">Thumbnail Direction</div>
+            <div class="custom-control-options" data-control="thumbs-dir">
+              <button class="custom-control-btn" data-value="bottom">Bottom</button>
+              <button class="custom-control-btn" data-value="left">Left</button>
+              <button class="custom-control-btn" data-value="right">Right</button>
+            </div>
+          </div>
+
+          <div class="custom-control-section slider-only-control thumb-dependent-control">
+            <div class="custom-control-label">Thumbnail Shape</div>
+            <div class="custom-control-options" data-control="thumb-shape">
+              <button class="custom-control-btn" data-value="square">Square</button>
+              <button class="custom-control-btn" data-value="portrait">Portrait</button>
+            </div>
+          </div>
+
+          <div class="custom-control-section slider-only-control autoplay-control">
+            <div class="custom-control-label">Autoplay</div>
+            <div class="custom-control-options" data-control="autoplay">
+              <button class="custom-control-btn" data-value="true">On</button>
+              <button class="custom-control-btn" data-value="false">Off</button>
+            </div>
+          </div>
+
+          <div class="custom-control-section mobile-only-control">
+            <div class="custom-control-label">Mobile Slider Style</div>
+            <div class="custom-control-options" data-control="mobile-style">
+              <button class="custom-control-btn" data-value="style-1">Dots</button>
+              <button class="custom-control-btn" data-value="style-2">Counter</button>
+              <button class="custom-control-btn" data-value="style-3">Progress</button>
+              <button class="custom-control-btn" data-value="style-4">Peek</button>
+              <button class="custom-control-btn" data-value="style-5">Dashes</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="custom-product-info">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'title' -%}
+          <h1 class="custom-product-title" style="font-size: {{ block.settings.font_size }}px; color: {{ block.settings.color }}; text-transform: {{ block.settings.text_transform }}; font-weight: {{ block.settings.font_weight }}; text-align: {{ block.settings.alignment }};" {{ block.shopify_attributes }}>{{ product.title | default: 'Product Title' }}</h1>
+        
+        {%- when 'reviews' -%}
+          <div class="custom-product-reviews" style="font-size: {{ block.settings.font_size }}px; color: {{ block.settings.text_color }}; justify-content: {{ block.settings.alignment }};" {{ block.shopify_attributes }}>
+            <svg viewBox="0 0 24 24" style="fill: {{ block.settings.star_color }};"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span>{{ block.settings.review_text | default: '4.8 (read reviews)' }}</span>
+          </div>
+
+        {%- when 'price' -%}
+          <div class="custom-product-price" id="price-{{ section.id }}" style="font-size: {{ block.settings.font_size }}px; color: {{ block.settings.color }}; font-weight: {{ block.settings.font_weight }}; text-align: {{ block.settings.alignment }};" {{ block.shopify_attributes }}>
+            {{ product.selected_or_first_available_variant.price | money }}
+          </div>
+
+        {%- when 'subtitle' -%}
+          {% if block.settings.subtitle != blank %}
+            <div class="custom-product-subtitle" style="font-size: {{ block.settings.font_size }}px; color: {{ block.settings.color }}; text-align: {{ block.settings.alignment }};" {{ block.shopify_attributes }}>
+              {{ block.settings.subtitle }}
+            </div>
+          {% endif %}
+
+        {%- when 'description' -%}
+          <div class="custom-product-option" {{ block.shopify_attributes }}>
+            <div class="custom-product-option-title" style="font-size: {{ block.settings.title_font_size }}px; color: {{ block.settings.title_color }};">{{ block.settings.heading | default: 'Description' }}</div>
+            <div class="custom-product-description" style="font-size: {{ block.settings.body_font_size }}px; color: {{ block.settings.body_color }}; line-height: {{ block.settings.line_height }};">
+              {{ product.description | strip_html | truncatewords: 30 }}
+            </div>
+          </div>
+
+        {%- when 'variant_picker' -%}
+          {%- unless product.has_only_default_variant -%}
+            {%- liquid
+              assign product_category = 'ring'
+              assign type_dc = product.type | downcase
+              assign title_dc = product.title | downcase
+              
+              if type_dc contains 'ring' or title_dc contains 'ring'
+                assign product_category = 'ring'
+              elsif type_dc contains 'bracelet' or type_dc contains 'bangle' or title_dc contains 'bracelet' or title_dc contains 'bangle'
+                assign product_category = 'bracelet'
+              elsif type_dc contains 'earring' or title_dc contains 'earring'
+                assign product_category = 'earring'
+              elsif type_dc contains 'necklace' or type_dc contains 'pendant' or title_dc contains 'necklace' or title_dc contains 'pendant'
+                assign product_category = 'necklace'
+              endif
+
+              assign size_chart_image = null
+              assign size_chart_pdf = null
+
+              if product.metafields.custom.size_chart_image != blank
+                assign size_chart_image = product.metafields.custom.size_chart_image.value | image_url: width: 800 | default: product.metafields.custom.size_chart_image | image_url: width: 800
+              endif
+              if product.metafields.custom.size_chart_pdf != blank
+                if product.metafields.custom.size_chart_pdf.value.url != blank
+                  assign size_chart_pdf = product.metafields.custom.size_chart_pdf.value.url
+                else
+                  assign size_chart_pdf = product.metafields.custom.size_chart_pdf.value | default: product.metafields.custom.size_chart_pdf
+                endif
+              endif
+
+              if size_chart_image == null or size_chart_pdf == null
+                if product_category == 'ring'
+                  if size_chart_image == null and block.settings.ring_size_chart_img != blank
+                    assign size_chart_image = block.settings.ring_size_chart_img | image_url: width: 800
+                  endif
+                  if size_chart_pdf == null and block.settings.ring_size_chart_pdf != blank
+                    assign size_chart_pdf = block.settings.ring_size_chart_pdf
+                  endif
+                elsif product_category == 'bracelet'
+                  if size_chart_image == null and block.settings.bracelet_size_chart_img != blank
+                    assign size_chart_image = block.settings.bracelet_size_chart_img | image_url: width: 800
+                  endif
+                  if size_chart_pdf == null and block.settings.bracelet_size_chart_pdf != blank
+                    assign size_chart_pdf = block.settings.bracelet_size_chart_pdf
+                  endif
+                elsif product_category == 'earring'
+                  if size_chart_image == null and block.settings.earring_size_chart_img != blank
+                    assign size_chart_image = block.settings.earring_size_chart_img | image_url: width: 800
+                  endif
+                  if size_chart_pdf == null and block.settings.earring_size_chart_pdf != blank
+                    assign size_chart_pdf = block.settings.earring_size_chart_pdf
+                  endif
+                elsif product_category == 'necklace'
+                  if size_chart_image == null and block.settings.necklace_size_chart_img != blank
+                    assign size_chart_image = block.settings.necklace_size_chart_img | image_url: width: 800
+                  endif
+                  if size_chart_pdf == null and block.settings.necklace_size_chart_pdf != blank
+                    assign size_chart_pdf = block.settings.necklace_size_chart_pdf
+                  endif
+                endif
+              endif
+            -%}
+            <variant-selects class="no-js-hidden" data-section="{{ section.id }}" data-url="{{ product.url }}" {{ block.shopify_attributes }}>
+              {%- for option in product.options_with_values -%}
+                <div class="custom-product-option">
+                  <div class="custom-product-option-title">
+                    <span>{{ option.name }}</span>
+                    {%- assign option_name_dc = option.name | downcase -%}
+                    {%- if option_name_dc contains 'size' or option_name_dc contains 'metal' or option_name_dc contains 'color' -%}
+                      <span class="custom-selected-value-label" data-option-name="{{ option.name | escape }}">{{ option.selected_value }}</span>
+                    {%- endif -%}
+                  </div>
+                  
+                  {%- assign option_name_downcase = option.name | downcase -%}
+                  
+                  {%- if option_name_downcase contains 'metal' or option_name_downcase contains 'color' -%}
+                  
+                  {%- assign swatch_lines = settings.custom_swatches | newline_to_br | split: '<br />' -%}
+                  
+                  <div class="custom-variant-box">
+                    <span class="custom-variant-box-label">Select {{ option.name | split: ' ' | first }}</span>
+                    <div class="custom-metal-swatch-group">
+                  
+                      {%- for value in option.values -%}
+                      {%- assign value_handle = value | handleize -%}
+                      {%- assign swatch_style = '' -%}
+                      {%- assign swatch_resolved = false -%}
+                      {%- assign swatch_img_name = '' -%}
+                  
+                      {%- comment -%} ── 1. Parse textarea mappings ── {%- endcomment -%}
+                      {%- for line in swatch_lines -%}
+                      {%- unless swatch_resolved -%}
+                      {%- assign line_trimmed = line | strip -%}
+                      {%- if line_trimmed != '' -%}
+                      {%- assign line_parts = line_trimmed | split: ':' -%}
+                      {%- assign line_key_dc = line_parts[0] | strip | downcase -%}
+                      {%- assign value_dc = value | downcase -%}
+                      {%- if line_key_dc == value_dc -%}
+                      {% comment %} {%- assign line_value_parts = line_parts | shift -%}
+                      {%- assign raw_val = line_value_parts | join: ':' | strip -%} {% endcomment %}
+                      {%- comment -%}
+                      Safely extract everything after the first colon to support full URLs
+                      {%- endcomment -%}
+                      {%- assign key_with_colon = line_parts[0] | append: ':' -%}
+                      {%- assign raw_val = line_trimmed | remove_first: key_with_colon | strip -%}
+                      
+                      {%- if raw_val contains 'http' or raw_val contains '//' -%}
+                      {%- assign swatch_style = 'background-image:url(' | append: raw_val | append:
+                      ');background-size:cover;background-color:transparent;' -%}
+                      {%- assign swatch_resolved = true -%}
+                      {%- elsif raw_val contains '.png' or raw_val contains '.jpg' or raw_val contains '.jpeg' or raw_val contains '.webp'
+                      -%}
+                      {%- assign swatch_img_name = raw_val -%}
+                      {%- assign swatch_resolved = true -%}
+                      {%- else -%}
+                      {%- assign swatch_style = 'background-color:' | append: raw_val | append: ';' -%}
+                      {%- assign swatch_resolved = true -%}
+                      {%- endif -%}
+                      {%- endif -%}
+                      {%- endif -%}
+                      {%- endunless -%}
+                      {%- endfor -%}
+                  
+                      {%- comment -%} ── 2. Filename from textarea → Shopify Files, then Assets ── {%- endcomment -%}
+                      {%- if swatch_img_name != blank -%}
+                      {%- assign files_url = swatch_img_name | file_img_url: '60x60' -%}
+                      {%- assign asset_url = swatch_img_name | asset_img_url: '60x60' -%}
+                      {%- if files_url != blank -%}
+                      {%- assign swatch_style = 'background-image:url(' | append: files_url | append:
+                      ');background-size:cover;background-color:transparent;' -%}
+                      {%- elsif asset_url != blank -%}
+                      {%- assign swatch_style = 'background-image:url(' | append: asset_url | append:
+                      ');background-size:cover;background-color:transparent;' -%}
+                      {%- endif -%}
+                  
+                      {%- comment -%} ── 3. Auto-handleized filename → Shopify Files, then Assets ── {%- endcomment -%}
+                      {%- elsif swatch_resolved == false -%}
+                      {%- assign auto_filename = value_handle | append: '.png' -%}
+                      {%- assign files_url = auto_filename | file_img_url: '60x60' -%}
+                      {%- assign asset_url = auto_filename | asset_img_url: '60x60' -%}
+                      {%- if files_url != blank -%}
+                      {%- assign swatch_style = 'background-image:url(' | append: files_url | append:
+                      ');background-size:cover;background-color:transparent;' -%}
+                      {%- elsif asset_url != blank -%}
+                      {%- assign swatch_style = 'background-image:url(' | append: asset_url | append:
+                      ');background-size:cover;background-color:transparent;' -%}
+                      {%- endif -%}
+                      {%- comment -%} Fallback 4: CSS class handles it (no inline style) ── {%- endcomment -%}
+                      {%- endif -%}
+                  
+                      <label
+                        class="custom-swatch custom-swatch-{{ value_handle }} {% if option.selected_value == value %}active{% endif %}"
+                        title="{{ value }}" {% if swatch_style !=blank %}style="{{ swatch_style }}" {% endif %}>
+                        <input type="radio" name="options[{{ option.name | escape }}]" value="{{ value | escape }}"
+                          form="CustomAddToCartForm" {% if option.selected_value==value %}checked{% endif %}
+                          class="visually-hidden custom-option-input">
+                      </label>
+                  
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                  
+                  {%- elsif option_name_downcase contains 'size' -%}
+                    <div class="custom-variant-box">
+                      <div class="custom-variant-box-label-wrapper" style="display: inline-flex; align-items: center; gap: 6px;">
+                        <span class="custom-variant-box-label underline" onclick="openSizeChartModal()" style="cursor: pointer; text-decoration: underline;">Size Chart</span>
+                        {%- if size_chart_pdf != blank -%}
+                          <a href="{{ size_chart_pdf }}" target="_blank" class="custom-size-chart-pdf-link" title="Open PDF in a new tab" style="color: #666; font-size: 11px; text-decoration: none; display: inline-flex; align-items: center; vertical-align: middle;">
+                            <svg class="icon icon-pdf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 14px; height: 14px; display: inline-block;">
+                              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                              <polyline points="14 2 14 8 20 8"></polyline>
+                            </svg>
+                          </a>
+                        {%- endif -%}
+                      </div>
+                      <ul class="custom-size-list">
+                        {%- for value in option.values -%}
+                          {%- assign is_hidden = false -%}
+                          {%- if forloop.index > 6 -%}
+                            {%- assign is_hidden = true -%}
+                          {%- endif -%}
+                          <label class="custom-size-item {% if option.selected_value == value %}active{% endif %} {% if is_hidden and option.selected_value != value %}visually-hidden-size{% endif %}" data-index="{{ forloop.index }}" data-value="{{ value | escape }}">
+                            <input type="radio" name="options[{{ option.name | escape }}]" value="{{ value | escape }}" form="CustomAddToCartForm" {% if option.selected_value == value %}checked{% endif %} class="visually-hidden custom-option-input">
+                            {{ value }}
+                          </label>
+                        {%- endfor -%}
+                        {%- if option.values.size > 6 -%}
+                          <li><button type="button" class="custom-size-more-btn" onclick="openSizeModal()">+ More</button></li>
+                        {%- endif -%}
+                      </ul>
+                    </div>
+
+                    <!-- Size Selection Modal -->
+                    <div id="CustomSizeModal" class="custom-modal">
+                      <div class="custom-modal-content">
+                        <span class="custom-modal-close" onclick="closeSizeModal()">&times;</span>
+                        <h3 style="margin-top: 0; font-size: 16px; font-weight: 700;">Select Size</h3>
+                        <div class="custom-modal-size-grid">
+                          {%- for value in option.values -%}
+                            <button type="button" class="custom-modal-size-item {% if option.selected_value == value %}active{% endif %}" data-size-value="{{ value | escape }}">
+                              {{ value }}
+                            </button>
+                          {%- endfor -%}
+                        </div>
+                      </div>
+                    </div>
+                  {%- else -%}
+                    <div class="custom-dropdown">
+                      <select class="custom-select custom-option-input visually-hidden" name="options[{{ option.name | escape }}]" form="CustomAddToCartForm">
+                        {%- for value in option.values -%}
+                          <option value="{{ value | escape }}" {% if option.selected_value == value %}selected="selected"{% endif %}>
+                            {{ value }}
+                          </option>
+                        {%- endfor -%}
+                      </select>
+                      <div class="custom-dropdown-trigger">
+                        <span class="custom-dropdown-selected-value">{{ option.selected_value }}</span>
+                        <svg class="custom-dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                      </div>
+                      <div class="custom-dropdown-menu">
+                        {%- for value in option.values -%}
+                          <div class="custom-dropdown-item {% if option.selected_value == value %}active{% endif %}" data-value="{{ value | escape }}">
+                            {{ value }}
+                          </div>
+                        {%- endfor -%}
+                      </div>
+                    </div>
+                  {%- endif -%}
+                </div>
+              {%- endfor -%}
+              
+              <script type="application/json" id="ProductJSON-{{ product.id }}">
+                {{ product.variants | json }}
+              </script>
+            </variant-selects>
+
+            <!-- Size Chart Modal -->
+            <div id="CustomSizeChartModal" class="custom-modal">
+              <div class="custom-modal-content" style="max-width: 600px; padding: 25px;">
+                <span class="custom-modal-close" onclick="closeSizeChartModal()">&times;</span>
+                <h3 style="margin-top: 0; font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #eee; padding-bottom: 10px;">Size Chart - {{ product.type | default: 'Guide' }}</h3>
+                <div class="custom-modal-size-chart-body" style="text-align: center; margin-top: 15px;">
+                  {%- if size_chart_image != blank -%}
+                    <img src="{{ size_chart_image }}" alt="Size Chart" style="max-width: 100%; max-height: 60vh; width: auto; object-fit: contain; border-radius: 4px; display: block; margin: 0 auto;" />
+                  {%- else -%}
+                    <p style="font-size: 14px; color: #666;">No size chart image available for this category.</p>
+                  {%- endif -%}
+                </div>
+                {%- if size_chart_pdf != blank -%}
+                  <div style="margin-top: 20px; text-align: center;">
+                    <a href="{{ size_chart_pdf }}" target="_blank" class="button" style="display: inline-block; padding: 10px 20px; background-color: #000; color: #fff; text-decoration: none; border-radius: 4px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+                      Open PDF in New Tab
+                    </a>
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endunless -%}
+
+        {%- when 'buy_buttons' -%}
+          <div {{ block.shopify_attributes }}>
+            <form method="post" action="/cart/add" id="CustomAddToCartForm" enctype="multipart/form-data">
+              <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" id="ProductSelect-{{ section.id }}">
+              
+              {% if block.settings.show_gift_wrap %}
+                <label class="custom-gift-wrap">
+                  <input type="checkbox" name="properties[Gift Wrap]" value="Yes">
+                  <span>{{ block.settings.gift_wrap_text | default: 'Is this a Gift? 🎁 Wrap it for just $5.00' }}</span>
+                </label>
+              {% endif %}
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                <button type="submit" class="custom-add-to-cart" 
+                  style="background-color: {{ block.settings.bg_color }}; color: {{ block.settings.text_color }}; border-radius: {{ block.settings.border_radius }}px; padding: {{ block.settings.padding }}px; font-size: {{ block.settings.font_size }}px;" 
+                  {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %} id="AddToCart-{{ section.id }}">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                  <span id="AddToCartText-{{ section.id }}">
+                    {% if product.selected_or_first_available_variant.available %}
+                      ADD TO BAG
+                    {% else %}
+                      SOLD OUT
+                    {% endif %}
+                  </span>
+                </button>
+
+                <button type="button" class="wishlist-btn-pdp" data-wishlist-toggle data-product-handle="{{ product.handle }}" aria-label="Add to Wishlist" style="width: max-content;">
+                  <svg viewBox="0 0 24 24" class="icon-heart">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                  </svg>
+                  {% comment %} <span class="wishlist-btn-text">ADD TO WISHLIST</span> {% endcomment %}
+                </button>
+              </div>
+            </form>
+          </div>
+
+        {%- when 'feature_icons' -%}
+          <div class="custom-features" {{ block.shopify_attributes }}>
+            {%- if block.settings.icon_1_text != blank -%}
+            <div class="custom-feature-item" style="color: {{ block.settings.text_color }}; font-size: {{ block.settings.font_size }}px;">
+              <div class="custom-feature-icon" style="background-color: {{ block.settings.icon_bg_color }};">
+                <svg viewBox="0 0 24 24" fill="none" style="color: {{ block.settings.icon_color }};" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              </div>
+              <span>{{ block.settings.icon_1_text }}</span>
+            </div>
+            {%- endif -%}
+            {%- if block.settings.icon_2_text != blank -%}
+            <div class="custom-feature-item" style="color: {{ block.settings.text_color }}; font-size: {{ block.settings.font_size }}px;">
+              <div class="custom-feature-icon" style="background-color: {{ block.settings.icon_bg_color }};">
+                <svg viewBox="0 0 24 24" fill="none" style="color: {{ block.settings.icon_color }};" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              </div>
+              <span>{{ block.settings.icon_2_text }}</span>
+            </div>
+            {%- endif -%}
+            {%- if block.settings.icon_3_text != blank -%}
+            <div class="custom-feature-item" style="color: {{ block.settings.text_color }}; font-size: {{ block.settings.font_size }}px;">
+              <div class="custom-feature-icon" style="background-color: {{ block.settings.icon_bg_color }};">
+                <svg viewBox="0 0 24 24" fill="none" style="color: {{ block.settings.icon_color }};" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+              </div>
+              <span>{{ block.settings.icon_3_text }}</span>
+            </div>
+            {%- endif -%}
+            {%- if block.settings.icon_4_text != blank -%}
+            <div class="custom-feature-item" style="color: {{ block.settings.text_color }}; font-size: {{ block.settings.font_size }}px;">
+              <div class="custom-feature-icon" style="background-color: {{ block.settings.icon_bg_color }};">
+                <svg viewBox="0 0 24 24" fill="none" style="color: {{ block.settings.icon_color }};" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><polyline points="23 20 23 14 17 14"></polyline><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path></svg>
+              </div>
+              <span>{{ block.settings.icon_4_text }}</span>
+            </div>
+            {%- endif -%}
+          </div>
+
+        {%- when 'accordion' -%}
+          <div class="custom-accordion" {{ block.shopify_attributes }}>
+            <div class="custom-accordion-header" style="font-size: {{ block.settings.heading_font_size }}px; color: {{ block.settings.heading_color }};" onclick="toggleCustomAccordion(this.parentElement)">
+              <span>{{ block.settings.heading | default: 'Details' }}</span>
+              <svg class="custom-accordion-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="custom-accordion-content">
+              <div class="custom-accordion-inner" style="font-size: {{ block.settings.content_font_size }}px; color: {{ block.settings.content_color }};">
+                {{ block.settings.content }}
+              </div>
+            </div>
+          </div>
+
+        {%- when 'offers_for_you' -%}
+          {%- liquid
+            assign static_offer_1 = block.settings.offer_1_text
+            assign static_offer_2 = block.settings.offer_2_text
+            assign static_offer_1_code = block.settings.offer_1_code
+            assign static_offer_2_code = block.settings.offer_2_code
+            assign static_offer_3 = block.settings.offer_3_text
+            assign static_offer_4 = block.settings.offer_4_text
+            assign static_offer_5 = block.settings.offer_5_text
+            assign static_offer_3_code = block.settings.offer_3_code
+            assign static_offer_4_code = block.settings.offer_4_code
+            assign static_offer_5_code = block.settings.offer_5_code
+          -%}
+          <div class="custom-offers-block" {{ block.shopify_attributes }}>
+            <div class="custom-offers-header">
+              <span class="custom-offers-title">Offers For You</span>
+              <span class="custom-offers-subtitle">(Can be applied at checkout)</span>
+            </div>
+
+            {%- assign all_offers = '' | split: '' -%}
+            {%- assign all_codes = '' | split: '' -%}
+
+            {%- comment %} Collect static offers {%- endcomment -%}
+            {%- if static_offer_1 != blank -%}{%- assign all_offers = all_offers | push: static_offer_1 -%}{%- assign all_codes = all_codes | push: static_offer_1_code -%}{%- endif -%}
+            {%- if static_offer_2 != blank -%}{%- assign all_offers = all_offers | push: static_offer_2 -%}{%- assign all_codes = all_codes | push: static_offer_2_code -%}{%- endif -%}
+            {%- if static_offer_3 != blank -%}{%- assign all_offers = all_offers | push: static_offer_3 -%}{%- assign all_codes = all_codes | push: static_offer_3_code -%}{%- endif -%}
+            {%- if static_offer_4 != blank -%}{%- assign all_offers = all_offers | push: static_offer_4 -%}{%- assign all_codes = all_codes | push: static_offer_4_code -%}{%- endif -%}
+            {%- if static_offer_5 != blank -%}{%- assign all_offers = all_offers | push: static_offer_5 -%}{%- assign all_codes = all_codes | push: static_offer_5_code -%}{%- endif -%}
+
+            {%- comment %} Dynamic discount metafield: product.metafields.discounts.offers (list of strings or JSON) {%- endcomment -%}
+            {%- assign dynamic_offers = product.metafields.discounts.offers.value -%}
+
+            {%- assign visible_count = 0 -%}
+            {%- for offer in all_offers -%}
+              {%- assign code = all_codes[forloop.index0] -%}
+              {%- if forloop.index <= 2 -%}
+                <div class="custom-offer-row" data-offer-index="{{ forloop.index0 }}">
+                  <div class="custom-offer-tag-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                  </div>
+                  <span class="custom-offer-text">{{ offer }}</span>
+                  {%- if code != blank -%}
+                    <button class="custom-offer-copy-btn" data-code="{{ code | escape }}" onclick="copyOfferCode(this)" title="Copy code">{{ code }}</button>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+              {%- assign visible_count = visible_count | plus: 1 -%}
+            {%- endfor -%}
+
+            {%- comment %} Render dynamic offers from metafield {%- endcomment -%}
+            {%- if dynamic_offers != blank -%}
+              {%- for dyn_offer in dynamic_offers -%}
+                {%- assign d_idx = forloop.index0 | plus: all_offers.size -%}
+                {%- if d_idx < 2 -%}
+                  <div class="custom-offer-row" data-offer-index="{{ d_idx }}">
+                    <div class="custom-offer-tag-icon">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                    </div>
+                    <span class="custom-offer-text">{{ dyn_offer }}</span>
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+
+            {%- comment %} + more offers button {%- endcomment -%}
+            {%- assign total_static = all_offers.size -%}
+            {%- assign total_dynamic = 0 -%}
+            {%- if dynamic_offers != blank -%}{%- assign total_dynamic = dynamic_offers.size -%}{%- endif -%}
+            {%- assign grand_total = total_static | plus: total_dynamic -%}
+            {%- if grand_total > 2 -%}
+              <button class="custom-offers-more-btn" onclick="openOffersModal()">
+                +{{ grand_total | minus: 2 }} More Offers
+              </button>
+            {%- endif -%}
+          </div>
+
+          {%- comment %} Offers Modal {%- endcomment -%}
+          <div id="CustomOffersModal" class="custom-offers-modal">
+            <div class="custom-offers-modal-content">
+              <div class="custom-offers-modal-header">
+                <h3>All Offers For You</h3>
+                <button class="custom-offers-modal-close" onclick="closeOffersModal()">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+              <p class="custom-offers-modal-subtitle">These offers can be applied at checkout</p>
+              <div class="custom-offers-modal-list">
+                {%- for offer in all_offers -%}
+                  {%- assign code = all_codes[forloop.index0] -%}
+                  <div class="custom-offer-modal-row">
+                    <div class="custom-offer-modal-top">
+                      <div class="custom-offer-modal-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                      </div>
+                      <span class="custom-offer-modal-text">{{ offer }}</span>
+                    </div>
+                    {%- if code != blank -%}
+                      <div class="custom-offer-modal-code-row">
+                        <span class="custom-offer-modal-code-label">Use code:</span>
+                        <div class="custom-offer-modal-code-box">
+                          <span class="custom-offer-modal-code-val">{{ code }}</span>
+                          <button class="custom-offer-modal-copy" data-code="{{ code | escape }}" onclick="copyOfferCode(this)">Copy</button>
+                        </div>
+                      </div>
+                    {%- endif -%}
+                  </div>
+                {%- endfor -%}
+
+                {%- if dynamic_offers != blank -%}
+                  {%- for dyn_offer in dynamic_offers -%}
+                    <div class="custom-offer-modal-row">
+                      <div class="custom-offer-modal-top">
+                        <div class="custom-offer-modal-icon">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                        </div>
+                        <span class="custom-offer-modal-text">{{ dyn_offer }}</span>
+                      </div>
+                    </div>
+                  {%- endfor -%}
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+          
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{%- assign sticky_image = product.featured_image | img_url: '120x' -%}
+
+<!-- Sticky Add To Cart Bar -->
+<div class="sticky-atc-bar" id="StickyATC-{{ section.id }}" aria-hidden="true">
+  <div class="sticky-atc-inner">
+    <div class="sticky-atc-product">
+      {%- if product.featured_image -%}
+        <img
+          src="{{ sticky_image }}"
+          alt="{{ product.featured_image.alt | escape }}"
+          class="sticky-atc-image"
+          loading="lazy"
+          id="StickyATCImage-{{ section.id }}"
+        >
+      {%- endif -%}
+      <div class="sticky-atc-details">
+        <span class="sticky-atc-title">{{ product.title }}</span>
+        <span class="sticky-atc-price" id="StickyATCPrice-{{ section.id }}">
+          {{ product.selected_or_first_available_variant.price | money }}
+        </span>
+      </div>
+    </div>
+    <button
+      type="button"
+      class="sticky-atc-btn"
+      id="StickyATCBtn-{{ section.id }}"
+      {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}
+      aria-label="Add to cart"
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <path d="M16 10a4 4 0 0 1-8 0"></path>
+      </svg>
+      <span class="sticky-atc-btn-text" id="StickyATCBtnText-{{ section.id }}">
+        {%- if product.selected_or_first_available_variant.available -%}
+          ADD TO BAG
+        {%- else -%}
+          SOLD OUT
+        {%- endif -%}
+      </span>
+    </button>
+  </div>
+</div>
+
+<style>
+.custom-product-media-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    background-color: #f5f5f5;
+    fill: #ccc;
+}
+.visually-hidden {
+    position: absolute !important;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    clip: rect(0 0 0 0);
+    word-wrap: normal !important;
+}
+.visually-hidden-size {
+    display: none !important;
+}
+.custom-size-more-btn {
+    background: none;
+    border: none;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: #555;
+    padding: 0;
+}
+/* Modal Styles */
+.custom-modal {
+    display: none;
+    position: fixed;
+    z-index: 100000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    background-color: rgba(0,0,0,0.5);
+    align-items: flex-start;
+    justify-content: center;
+    padding: 30px 10px;
+    box-sizing: border-box;
+}
+.custom-modal.active {
+    display: flex;
+}
+.custom-modal-content {
+    background-color: #ffffff;
+    padding: 24px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 380px;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    animation: modalFadeIn 0.3s ease;
+    margin: auto;
+    box-sizing: border-box;
+}
+#CustomSizeChartModal .custom-modal-content {
+    max-width: 600px;
+}
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.custom-modal-close {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+}
+.custom-modal-close:hover {
+    color: #000;
+}
+.custom-modal-size-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+.custom-modal-size-item {
+    padding: 12px;
+    border: 1px solid #ddd;
+    background: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    text-align: center;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+.custom-modal-size-item.active, .custom-modal-size-item:hover {
+    background-color: #000;
+    color: #fff;
+    border-color: #000;
+}
+</style>
+
+<script>
+  function openSizeModal() {
+    const modal = document.getElementById('CustomSizeModal');
+    if(modal) {
+      document.body.appendChild(modal);
+      modal.classList.add('active');
+      document.body.classList.add('overflow-hidden');
+    }
+  }
+  function closeSizeModal() {
+    const modal = document.getElementById('CustomSizeModal');
+    if(modal) {
+      modal.classList.remove('active');
+      document.body.classList.remove('overflow-hidden');
+    }
+  }
+
+  /* ====== Smooth Accordion ====== */
+  function toggleCustomAccordion(el) {
+    const content = el.querySelector('.custom-accordion-content');
+    const inner = el.querySelector('.custom-accordion-inner');
+    const isOpen = el.classList.contains('active');
+    if (isOpen) {
+      content.style.maxHeight = content.scrollHeight + 'px';
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          content.style.maxHeight = '0px';
+        });
+      });
+      el.classList.remove('active');
+    } else {
+      el.classList.add('active');
+      content.style.maxHeight = inner.scrollHeight + 'px';
+      content.addEventListener('transitionend', function handler() {
+        content.style.maxHeight = 'none';
+        content.removeEventListener('transitionend', handler);
+      });
+    }
+  }
+
+  /* ====== Offers Modal ====== */
+  function openOffersModal() {
+    const modal = document.getElementById('CustomOffersModal');
+    if (modal) {
+      document.body.appendChild(modal);
+      modal.classList.add('active');
+      document.body.classList.add('overflow-hidden');
+    }
+  }
+  function closeOffersModal() {
+    const modal = document.getElementById('CustomOffersModal');
+    if (modal) {
+      modal.classList.remove('active');
+      document.body.classList.remove('overflow-hidden');
+    }
+  }
+
+  /* ====== Size Chart Modal ====== */
+  function openSizeChartModal() {
+    const modal = document.getElementById('CustomSizeChartModal');
+    if (modal) {
+      document.body.appendChild(modal);
+      modal.classList.add('active');
+      document.body.classList.add('overflow-hidden');
+    }
+  }
+  function closeSizeChartModal() {
+    const modal = document.getElementById('CustomSizeChartModal');
+    if (modal) {
+      modal.classList.remove('active');
+      document.body.classList.remove('overflow-hidden');
+    }
+  }
+
+  /* ====== Copy Coupon Code ====== */
+  function copyOfferCode(btn) {
+    const code = btn.getAttribute('data-code');
+    if (!code) return;
+    navigator.clipboard.writeText(code).then(() => {
+      const original = btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove('copied');
+      }, 1800);
+    }).catch(() => {
+      // Fallback
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = code; }, 1800);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // Gallery Slider and Control Panel Logic
+    const gallery = document.querySelector('.custom-media-gallery-wrapper');
+    if (gallery) {
+      const slidesContainer = gallery.querySelector('.custom-media-slides');
+      const slides = gallery.querySelectorAll('.custom-media-slide');
+      const thumbnails = gallery.querySelectorAll('.custom-thumbnail-item');
+      const prevBtn = gallery.querySelector('.custom-gallery-prev');
+      const nextBtn = gallery.querySelector('.custom-gallery-next');
+      
+      let currentIndex = 0;
+      let autoplayTimer = null;
+      
+      function updateSlider() {
+        const layout = gallery.getAttribute('data-layout');
+        const isMobile = window.innerWidth <= 767;
+        
+        // If not slider layout and not on mobile, don't do anything
+        if (layout !== 'slider' && !isMobile) return;
+        
+        // Ensure index boundary
+        if (currentIndex < 0) currentIndex = slides.length - 1;
+        if (currentIndex >= slides.length) currentIndex = 0;
+        
+        // Translate slide
+        const mobileStyle = gallery.getAttribute('data-mobile-style') || 'style-1';
+        if (isMobile && mobileStyle === 'style-4') {
+          // Centered Peek layout: slide is 80% wide, 3% gap, 10% padding centered
+          const slideWidth = 80;
+          const stepSize = 83; // 80% slide width + 3% gap
+          const offset = 10;
+          const translateX = -currentIndex * stepSize + offset;
+          const transformVal = `translateX(${translateX}%)`;
+          slidesContainer.style.transform = transformVal;
+          slidesContainer.style.setProperty('--slides-transform', transformVal);
+        } else {
+          // Standard layout translation
+          const transformVal = `translateX(-${currentIndex * 100}%)`;
+          slidesContainer.style.transform = transformVal;
+          slidesContainer.style.setProperty('--slides-transform', transformVal);
+        }
+        
+        // Update active class on slides
+        slides.forEach((slide, idx) => {
+          if (idx === currentIndex) {
+            slide.classList.add('active');
+          } else {
+            slide.classList.remove('active');
+          }
+        });
+        
+        // Update active class on desktop thumbnails
+        if (layout === 'slider') {
+          thumbnails.forEach((thumb, idx) => {
+            if (idx === currentIndex) {
+              thumb.classList.add('active');
+              thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+            } else {
+              thumb.classList.remove('active');
+            }
+          });
+        }
+
+        // Update mobile indicators
+        updateMobileIndicators();
+      }
+      
+      function updateMobileIndicators() {
+        const mediaCount = slides.length;
+        if (mediaCount === 0) return;
+        
+        // 1. Update dots
+        const mobileDots = gallery.querySelectorAll('.custom-mobile-dot');
+        mobileDots.forEach((dot, idx) => {
+          if (idx === currentIndex) {
+            dot.classList.add('active');
+          } else {
+            dot.classList.remove('active');
+          }
+        });
+        
+        // 2. Update numeric counter
+        const currentCounter = gallery.querySelector('.custom-current-slide');
+        if (currentCounter) {
+          const displayIdx = currentIndex + 1;
+          currentCounter.textContent = (displayIdx < 10 ? '0' : '') + displayIdx;
+        }
+        
+        // 3. Update progress bar
+        const progressBar = gallery.querySelector('.custom-mobile-progress-bar');
+        if (progressBar) {
+          const progressPercent = ((currentIndex + 1) / mediaCount) * 100;
+          progressBar.style.width = `${progressPercent}%`;
+        }
+      }
+      
+      function nextSlide() {
+        currentIndex++;
+        updateSlider();
+      }
+      
+      function prevSlide() {
+        currentIndex--;
+        updateSlider();
+      }
+      
+      // Event Listeners for Prev/Next
+      if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+      if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+      
+      // Event Listeners for Thumbnails
+      thumbnails.forEach((thumb) => {
+        thumb.addEventListener('click', function() {
+          currentIndex = parseInt(this.getAttribute('data-index'));
+          updateSlider();
+        });
+      });
+
+      // Event Listeners for Mobile Dots
+      const mobileDots = gallery.querySelectorAll('.custom-mobile-dot');
+      mobileDots.forEach((dot) => {
+        dot.addEventListener('click', function() {
+          currentIndex = parseInt(this.getAttribute('data-index'));
+          updateSlider();
+        });
+      });
+      
+      // Autoplay control
+      function startAutoplay() {
+        stopAutoplay();
+        const isMobile = window.innerWidth <= 767;
+        const autoplay = isMobile
+          ? (gallery.getAttribute('data-mobile-autoplay') === 'true')
+          : (gallery.getAttribute('data-autoplay') === 'true');
+        const layout = gallery.getAttribute('data-layout') === 'slider';
+        if (autoplay && (isMobile || layout)) {
+          const interval = parseInt(gallery.getAttribute('data-autoplay-interval')) || 5;
+          autoplayTimer = setInterval(nextSlide, interval * 1000);
+        }
+      }
+      
+      function stopAutoplay() {
+        if (autoplayTimer) {
+          clearInterval(autoplayTimer);
+          autoplayTimer = null;
+        }
+      }
+      
+      // Start Autoplay initially if configured
+      startAutoplay();
+      
+      // Pause on hover
+      const mainContainer = gallery.querySelector('.custom-media-main-container');
+      if (mainContainer) {
+        mainContainer.addEventListener('mouseenter', stopAutoplay);
+        mainContainer.addEventListener('mouseleave', startAutoplay);
+      }
+      
+      // Swipe / Drag Gestures
+      let startX = 0;
+      let isDragging = false;
+      
+      if (mainContainer) {
+        mainContainer.addEventListener('touchstart', (e) => {
+          startX = e.touches[0].clientX;
+          isDragging = true;
+        }, { passive: true });
+        
+        mainContainer.addEventListener('touchmove', (e) => {
+          if (!isDragging) return;
+          const diffX = startX - e.touches[0].clientX;
+          if (Math.abs(diffX) > 60) {
+            if (diffX > 0) {
+              nextSlide();
+            } else {
+              prevSlide();
+            }
+            isDragging = false;
+          }
+        }, { passive: true });
+        
+        mainContainer.addEventListener('touchend', () => {
+          isDragging = false;
+        });
+        
+        // Mouse drag support for desktop
+        mainContainer.addEventListener('mousedown', (e) => {
+          startX = e.clientX;
+          isDragging = true;
+        });
+        
+        mainContainer.addEventListener('mousemove', (e) => {
+          if (!isDragging) return;
+          const diffX = startX - e.clientX;
+          if (Math.abs(diffX) > 80) {
+            if (diffX > 0) {
+              nextSlide();
+            } else {
+              prevSlide();
+            }
+            isDragging = false;
+          }
+        });
+        
+        mainContainer.addEventListener('mouseup', () => {
+          isDragging = false;
+        });
+        
+        mainContainer.addEventListener('mouseleave', () => {
+          isDragging = false;
+        });
+      }
+      
+      // Interactive controls click handler
+      const controlBtns = gallery.querySelectorAll('.custom-control-btn');
+      controlBtns.forEach(btn => {
+        // Set active class on buttons matching current attribute value
+        const controlType = btn.parentElement.getAttribute('data-control');
+        const isMobile = window.innerWidth <= 767;
+        let currentValue = '';
+        if (controlType === 'autoplay' && isMobile) {
+          currentValue = gallery.getAttribute('data-mobile-autoplay');
+        } else {
+          currentValue = gallery.getAttribute('data-' + controlType);
+        }
+        if (currentValue === btn.getAttribute('data-value')) {
+          btn.classList.add('active');
+        }
+        
+        btn.addEventListener('click', function() {
+          const value = this.getAttribute('data-value');
+          gallery.setAttribute('data-' + controlType, value);
+          
+          // Toggle active button style
+          this.parentElement.querySelectorAll('.custom-control-btn').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          
+          // If switching layout, make sure to reset index and handle autoplay
+          if (controlType === 'layout') {
+            currentIndex = 0;
+            if (value === 'slider') {
+              updateSlider();
+              startAutoplay();
+            } else {
+              stopAutoplay();
+              // Reset slides transform in grid mode
+              slidesContainer.style.transform = '';
+              slidesContainer.style.removeProperty('--slides-transform');
+            }
+          }
+          
+          // Handle autoplay attribute update
+          if (controlType === 'autoplay') {
+            const isMob = window.innerWidth <= 767;
+            if (isMob) {
+              gallery.setAttribute('data-mobile-autoplay', value);
+            }
+            if (value === 'true') {
+              startAutoplay();
+            } else {
+              stopAutoplay();
+            }
+          }
+
+          if (controlType === 'mobile-style') {
+            const indicators = gallery.querySelector('.custom-mobile-indicators');
+            if (indicators) {
+              indicators.setAttribute('data-mobile-style', value);
+            }
+            updateSlider();
+          }
+          
+          // Handle visibility logic for sub-controls
+          updateControlsVisibility();
+        });
+      });
+      
+      function updateControlsVisibility() {
+        const layout = gallery.getAttribute('data-layout');
+        const thumbsVisible = gallery.getAttribute('data-thumbs-visible');
+        
+        // Show/hide slider-only controls
+        const sliderOnlySections = gallery.querySelectorAll('.slider-only-control');
+        sliderOnlySections.forEach(section => {
+          if (layout === 'slider') {
+            section.style.display = 'block';
+          } else {
+            section.style.display = 'none';
+          }
+        });
+        
+        // Show/hide thumb-dependent controls
+        const thumbDependentSections = gallery.querySelectorAll('.thumb-dependent-control');
+        thumbDependentSections.forEach(section => {
+          if (layout === 'slider' && thumbsVisible === 'true') {
+            section.style.display = 'block';
+          } else {
+            section.style.display = 'none';
+          }
+        });
+      }
+      
+      // Initialize visibility logic
+      updateControlsVisibility();
+      
+      // Toggle dropdown panel
+      const toggleBtn = gallery.querySelector('.custom-controls-toggle-btn');
+      const widget = gallery.querySelector('.custom-media-controls-widget');
+      if (toggleBtn && widget) {
+        toggleBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          widget.classList.toggle('active');
+        });
+        // Click outside to close the dropdown panel
+        document.addEventListener('click', function(e) {
+          if (!widget.contains(e.target)) {
+            widget.classList.remove('active');
+          }
+        });
+      }
+
+      // Initialize indicators
+      updateMobileIndicators();
+
+      // Handle window resize
+      window.addEventListener('resize', function() {
+        updateSlider();
+      });
+    }
+
+    // Initialize custom dropdowns
+    const customDropdowns = document.querySelectorAll('.custom-dropdown');
+    customDropdowns.forEach(dropdown => {
+      const select = dropdown.querySelector('select');
+      const trigger = dropdown.querySelector('.custom-dropdown-trigger');
+      const selectedValue = dropdown.querySelector('.custom-dropdown-selected-value');
+      const items = dropdown.querySelectorAll('.custom-dropdown-item');
+
+      trigger.addEventListener('click', function(e) {
+        e.stopPropagation();
+        document.querySelectorAll('.custom-dropdown').forEach(other => {
+          if (other !== dropdown) other.classList.remove('active');
+        });
+        dropdown.classList.toggle('active');
+      });
+
+      items.forEach(item => {
+        item.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const val = this.dataset.value;
+          select.value = val;
+          selectedValue.textContent = val;
+          items.forEach(i => i.classList.remove('active'));
+          this.classList.add('active');
+          dropdown.classList.remove('active');
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+      });
+    });
+
+    document.addEventListener('click', function() {
+      document.querySelectorAll('.custom-dropdown').forEach(dropdown => {
+        dropdown.classList.remove('active');
+      });
+    });
+
+    // Modal background click to close
+    const modal = document.getElementById('CustomSizeModal');
+    if (modal) {
+      modal.addEventListener('click', function(e) {
+        if(e.target === modal) closeSizeModal();
+      });
+    }
+
+    const variantSelects = document.querySelector('variant-selects');
+    if (!variantSelects) return;
+
+    const productJsonScript = document.getElementById('ProductJSON-{{ product.id }}');
+    if (!productJsonScript) return;
+
+    const variants = JSON.parse(productJsonScript.textContent);
+    const formInputs = variantSelects.querySelectorAll('.custom-option-input');
+
+    function formatMoney(cents, format) {
+      if (typeof cents === 'string') { cents = cents.replace('.',''); }
+      let value = '';
+      const placeholderRegex = /\{\{\s*(\w+)\s*\}\}/;
+      const formatString = format || '${{amount}}';
+
+      function defaultOption(opt, def) {
+         return (typeof opt == 'undefined' ? def : opt);
+      }
+
+      function formatWithDelimiters(number, precision, thousands, decimal) {
+        precision = defaultOption(precision, 2);
+        thousands = defaultOption(thousands, ',');
+        decimal   = defaultOption(decimal, '.');
+
+        if (isNaN(number) || number == null) { return 0; }
+
+        number = (number/100.0).toFixed(precision);
+
+        var parts   = number.split('.'),
+            dollars = parts[0].replace(/(\d)(?=(\d\d\d)+(?!\d))/g, '$1' + thousands),
+            cents   = parts[1] ? (decimal + parts[1]) : '';
+
+        return dollars + cents;
+      }
+
+      const match = formatString.match(placeholderRegex);
+      if (!match) return (cents/100.0).toFixed(2);
+      
+      switch(match[1]) {
+        case 'amount':
+          value = formatWithDelimiters(cents, 2);
+          break;
+        case 'amount_no_decimals':
+          value = formatWithDelimiters(cents, 0);
+          break;
+        case 'amount_with_comma_separator':
+          value = formatWithDelimiters(cents, 2, '.', ',');
+          break;
+        case 'amount_no_decimals_with_comma_separator':
+          value = formatWithDelimiters(cents, 0, '.', ',');
+          break;
+      }
+
+      return formatString.replace(placeholderRegex, value);
+    }
+
+    formInputs.forEach(input => {
+      input.addEventListener('change', function() {
+        // Update UI classes for swatches/sizes
+        if (this.type === 'radio') {
+          const parent = this.closest('.custom-metal-swatch-group, .custom-size-list');
+          if (parent) {
+            parent.querySelectorAll('.custom-swatch, .custom-size-item').forEach(el => el.classList.remove('active'));
+            this.parentElement.classList.add('active');
+
+            // Handle visibility for >6 sizes in the main list
+            if (parent.classList.contains('custom-size-list')) {
+              parent.querySelectorAll('.custom-size-item').forEach(el => {
+                const idx = parseInt(el.dataset.index);
+                if (idx > 6) {
+                  if (el.classList.contains('active')) {
+                    el.classList.remove('visually-hidden-size');
+                  } else {
+                    el.classList.add('visually-hidden-size');
+                  }
+                }
+              });
+            }
+          }
+
+          // Update selected value label in option title
+          const optName = this.name.replace('options[', '').replace(']', '');
+          const label = variantSelects.querySelector(`.custom-selected-value-label[data-option-name="${optName}"]`);
+          if (label) label.textContent = this.value;
+        }
+
+        // Sync Modal selection highlights
+        const selectedOptions = [];
+        variantSelects.querySelectorAll('.custom-option-input').forEach(inp => {
+          if ((inp.type === 'radio' && inp.checked) || inp.type === 'select-one') {
+            selectedOptions.push(inp.value);
+
+            // Update active state in modal if it's the size list
+            if(inp.name.includes('Size') || inp.name.includes('Ring Size')) {
+              const modalItems = document.querySelectorAll('.custom-modal-size-item');
+              modalItems.forEach(item => {
+                if(item.dataset.sizeValue === inp.value) {
+                  item.classList.add('active');
+                } else {
+                  item.classList.remove('active');
+                }
+              });
+            }
+          }
+        });
+
+        // Find matching variant
+        const currentVariant = variants.find(variant => {
+          return selectedOptions.every((val, index) => variant.options[index] === val);
+        });
+
+        const idInput = document.getElementById('ProductSelect-{{ section.id }}');
+        const addToCartBtn = document.getElementById('AddToCart-{{ section.id }}');
+        const addToCartText = document.getElementById('AddToCartText-{{ section.id }}');
+        const priceElement = document.getElementById('price-{{ section.id }}');
+
+        if (currentVariant) {
+          idInput.value = currentVariant.id;
+          
+          // Update URL
+          window.history.replaceState({ }, '', `${variantSelects.dataset.url}?variant=${currentVariant.id}`);
+
+          // Update Price
+          if (priceElement) {
+            priceElement.innerHTML = formatMoney(currentVariant.price, "{{ shop.money_format }}");
+          }
+
+          // Update Button
+          if (currentVariant.available) {
+            addToCartBtn.removeAttribute('disabled');
+            addToCartText.textContent = 'ADD TO BAG';
+          } else {
+            addToCartBtn.setAttribute('disabled', 'disabled');
+            addToCartText.textContent = 'SOLD OUT';
+          }
+        } else {
+          // Variant doesn't exist
+          addToCartBtn.setAttribute('disabled', 'disabled');
+          addToCartText.textContent = 'UNAVAILABLE';
+        }
+      });
+    });
+
+    // Handle clicks inside the size modal grid
+    const modalSizeItems = document.querySelectorAll('.custom-modal-size-item');
+    modalSizeItems.forEach(item => {
+      item.addEventListener('click', function() {
+        const val = this.dataset.sizeValue;
+        const mainLabel = document.querySelector(`.custom-size-list label[data-value="${val}"]`);
+        if (mainLabel) {
+          const radio = mainLabel.querySelector('input');
+          radio.checked = true;
+          radio.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        closeSizeModal();
+      });
+    });
+
+    // Close offers modal on backdrop click
+    const offersModal = document.getElementById('CustomOffersModal');
+    if (offersModal) {
+      offersModal.addEventListener('click', function(e) {
+        if (e.target === offersModal) closeOffersModal();
+      });
+    }
+
+    // Close size chart modal on backdrop click
+    const sizeChartModal = document.getElementById('CustomSizeChartModal');
+    if (sizeChartModal) {
+      sizeChartModal.addEventListener('click', function(e) {
+        if (e.target === sizeChartModal) closeSizeChartModal();
+      });
+    }
+  });
+</script>
+
+<script>
+(function() {
+  'use strict';
+
+  const sectionId    = '{{ section.id }}';
+  const stickyBar    = document.getElementById('StickyATC-' + sectionId);
+  const mainBtn      = document.getElementById('AddToCart-' + sectionId);
+  const stickyBtn    = document.getElementById('StickyATCBtn-' + sectionId);
+  const stickyBtnTxt = document.getElementById('StickyATCBtnText-' + sectionId);
+  const stickyPrice  = document.getElementById('StickyATCPrice-' + sectionId);
+  const mainPrice    = document.getElementById('price-' + sectionId);
+  const mainForm     = document.getElementById('CustomAddToCartForm');
+
+  if (!stickyBar || !mainBtn || !stickyBtn || !mainForm) return;
+
+  /* ── 1. Show / hide via IntersectionObserver ── */
+  // Watch the media gallery — sticky bar appears only AFTER the image section
+  // has fully scrolled out of view (scrolled upward past it).
+  const galleryEl = document.getElementById('MediaGallery-' + sectionId) || mainBtn;
+
+  const observer = new IntersectionObserver(
+    function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          // Gallery is still on screen — hide sticky bar
+          stickyBar.classList.remove('is-visible');
+          stickyBar.setAttribute('aria-hidden', 'true');
+        } else {
+          // Gallery has scrolled off-screen upward — show sticky bar
+          stickyBar.classList.add('is-visible');
+          stickyBar.setAttribute('aria-hidden', 'false');
+        }
+      });
+    },
+    { threshold: 0 }
+  );
+  observer.observe(galleryEl);
+
+  /* ── 2. Mirror variant state (availability + price) ── */
+  function syncState() {
+    // sync disabled
+    if (mainBtn.disabled) {
+      stickyBtn.setAttribute('disabled', 'disabled');
+      stickyBtnTxt.textContent = mainBtn.querySelector('#AddToCartText-' + sectionId)
+                                  ? mainBtn.querySelector('#AddToCartText-' + sectionId).textContent.trim()
+                                  : 'SOLD OUT';
+    } else {
+      stickyBtn.removeAttribute('disabled');
+      stickyBtnTxt.textContent = 'ADD TO BAG';
+    }
+
+    // sync price
+    if (stickyPrice && mainPrice) {
+      stickyPrice.textContent = mainPrice.textContent.trim();
+    }
+  }
+
+  // Watch for variant changes (main button text / disabled attr mutation)
+  const mutObs = new MutationObserver(syncState);
+  mutObs.observe(mainBtn, { attributes: true, childList: true, subtree: true });
+  if (mainPrice) {
+    mutObs.observe(mainPrice, { childList: true, subtree: true, characterData: true });
+  }
+
+  /* ── 3. AJAX add-to-cart ── */
+  stickyBtn.addEventListener('click', function() {
+    if (stickyBtn.disabled || stickyBtn.classList.contains('is-loading')) return;
+
+    const formData = new FormData(mainForm);
+
+    stickyBtn.classList.add('is-loading');
+
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'X-Requested-With': 'XMLHttpRequest' },
+      body: formData
+    })
+    .then(function(res) {
+      if (!res.ok) throw new Error('Cart error');
+      return res.json();
+    })
+    .then(function() {
+      stickyBtn.classList.remove('is-loading');
+      stickyBtn.classList.add('is-success');
+      stickyBtnTxt.textContent = '✓ ADDED';
+
+      // Refresh cart bubble count (Shopify standard)
+      fetch('/?section_id=cart-icon-bubble')
+        .then(function(r) { return r.text(); })
+        .then(function(html) {
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(html, 'text/html');
+          const newBubble = doc.querySelector('.shopify-section');
+          const oldBubble = document.querySelector('#cart-icon-bubble');
+          if (newBubble && oldBubble) {
+            oldBubble.innerHTML = newBubble.innerHTML;
+          }
+        })
+        .catch(function() {});
+
+      // Open cart drawer if it exists, otherwise trigger cart notification
+      const cartDrawer = document.querySelector('cart-drawer');
+      const cartNotification = document.querySelector('cart-notification');
+      if (cartDrawer && typeof cartDrawer.open === 'function') {
+        cartDrawer.open(stickyBtn);
+      } else if (cartNotification && typeof cartNotification.renderContents === 'function') {
+        // Trigger notification by clicking the main form's submit (silently)
+        // We already added, so just dispatch custom event
+        document.dispatchEvent(new CustomEvent('cart:updated'));
+      }
+
+      setTimeout(function() {
+        stickyBtn.classList.remove('is-success');
+        stickyBtnTxt.textContent = 'ADD TO BAG';
+      }, 2200);
+    })
+    .catch(function() {
+      stickyBtn.classList.remove('is-loading');
+      stickyBtnTxt.textContent = 'TRY AGAIN';
+      setTimeout(function() {
+        stickyBtnTxt.textContent = 'ADD TO BAG';
+      }, 2000);
+    });
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Custom Product Info",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Product Media Gallery"
+    },
+    {
+      "type": "select",
+      "id": "media_layout",
+      "label": "Default Layout Mode",
+      "options": [
+        { "value": "grid", "label": "Grid" },
+        { "value": "slider", "label": "Slider" }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "select",
+      "id": "mobile_slider_style",
+      "label": "Mobile Slider Style",
+      "options": [
+        { "value": "style-1", "label": "Elegant Dots" },
+        { "value": "style-2", "label": "Luxury Counter" },
+        { "value": "style-3", "label": "Apple Progress Bar" },
+        { "value": "style-4", "label": "Centered Peek Preview" },
+        { "value": "style-5", "label": "Sleek Dash Lines" }
+      ],
+      "default": "style-1"
+    },
+    {
+      "type": "select",
+      "id": "media_aspect_ratio",
+      "label": "Default Image Aspect Ratio",
+      "options": [
+        { "value": "square", "label": "Square (1:1)" },
+        { "value": "portrait", "label": "Portrait (3:4)" }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_thumbnails",
+      "label": "Show Thumbnails (Slider Mode)",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "thumbnail_direction",
+      "label": "Thumbnail Direction",
+      "options": [
+        { "value": "bottom", "label": "Bottom" },
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "bottom"
+    },
+    {
+      "type": "select",
+      "id": "thumbnail_shape",
+      "label": "Thumbnail Shape",
+      "options": [
+        { "value": "square", "label": "Square" },
+        { "value": "portrait", "label": "Portrait" }
+      ],
+      "default": "square"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "label": "Enable Autoplay",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_autoplay",
+      "label": "Enable Mobile Autoplay",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_interval",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Autoplay Interval",
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "show_layout_switchers",
+      "label": "Show Interactive controls on Page",
+      "default": true,
+      "info": "Display floating layout switcher buttons on the page to let customers play with layouts."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "title",
+      "name": "Title",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "font_size",
+          "min": 16,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size",
+          "default": 28
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Text Color",
+          "default": "#1a1a1a"
+        },
+        {
+          "type": "select",
+          "id": "text_transform",
+          "label": "Text Transform",
+          "options": [
+            { "value": "none", "label": "Normal" },
+            { "value": "uppercase", "label": "Uppercase" },
+            { "value": "capitalize", "label": "Capitalize" }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "select",
+          "id": "font_weight",
+          "label": "Font Weight",
+          "options": [
+            { "value": "400", "label": "Regular" },
+            { "value": "500", "label": "Medium" },
+            { "value": "600", "label": "Semi-Bold" },
+            { "value": "700", "label": "Bold" }
+          ],
+          "default": "700"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "left"
+        }
+      ]
+    },
+    {
+      "type": "reviews",
+      "name": "Reviews",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "review_text",
+          "label": "Review Text",
+          "default": "4.8 (read reviews)"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "min": 10,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size",
+          "default": 12
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#666666"
+        },
+        {
+          "type": "color",
+          "id": "star_color",
+          "label": "Star Color",
+          "default": "#ffb800"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment",
+          "options": [
+            { "value": "flex-start", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "flex-end", "label": "Right" }
+          ],
+          "default": "flex-start"
+        }
+      ]
+    },
+    {
+      "type": "price",
+      "name": "Price",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "font_size",
+          "min": 16,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size",
+          "default": 22
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Price Color",
+          "default": "#333333"
+        },
+        {
+          "type": "select",
+          "id": "font_weight",
+          "label": "Font Weight",
+          "options": [
+            { "value": "400", "label": "Regular" },
+            { "value": "500", "label": "Medium" },
+            { "value": "600", "label": "Semi-Bold" },
+            { "value": "700", "label": "Bold" }
+          ],
+          "default": "700"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "left"
+        }
+      ]
+    },
+    {
+      "type": "subtitle",
+      "name": "Subtitle",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Golden Butterfly Tiny Studded Affair Earrings"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "min": 11,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size",
+          "default": 13
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Text Color",
+          "default": "#666666"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "left"
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Description"
+        },
+        {
+          "type": "range",
+          "id": "title_font_size",
+          "min": 11,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "label": "Title Font Size",
+          "default": 13
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Title Color",
+          "default": "#111111"
+        },
+        {
+          "type": "range",
+          "id": "body_font_size",
+          "min": 11,
+          "max": 18,
+          "step": 1,
+          "unit": "px",
+          "label": "Body Font Size",
+          "default": 13
+        },
+        {
+          "type": "color",
+          "id": "body_color",
+          "label": "Body Color",
+          "default": "#555555"
+        },
+        {
+          "type": "select",
+          "id": "line_height",
+          "label": "Line Height",
+          "options": [
+            { "value": "1.2", "label": "Tight" },
+            { "value": "1.4", "label": "Medium" },
+            { "value": "1.6", "label": "Normal" },
+            { "value": "1.8", "label": "Loose" }
+          ],
+          "default": "1.6"
+        }
+      ]
+    },
+    {
+      "type": "variant_picker",
+      "name": "Variant Picker",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Ring Size Chart"
+        },
+        {
+          "type": "image_picker",
+          "id": "ring_size_chart_img",
+          "label": "Ring Size Chart Image"
+        },
+        {
+          "type": "url",
+          "id": "ring_size_chart_pdf",
+          "label": "Ring Size Chart PDF Link"
+        },
+        {
+          "type": "header",
+          "content": "Bracelet/Bangle Size Chart"
+        },
+        {
+          "type": "image_picker",
+          "id": "bracelet_size_chart_img",
+          "label": "Bracelet/Bangle Size Chart Image"
+        },
+        {
+          "type": "url",
+          "id": "bracelet_size_chart_pdf",
+          "label": "Bracelet/Bangle Size Chart PDF Link"
+        },
+        {
+          "type": "header",
+          "content": "Necklace Size Chart"
+        },
+        {
+          "type": "image_picker",
+          "id": "necklace_size_chart_img",
+          "label": "Necklace Size Chart Image"
+        },
+        {
+          "type": "url",
+          "id": "necklace_size_chart_pdf",
+          "label": "Necklace Size Chart PDF Link"
+        },
+        {
+          "type": "header",
+          "content": "Earring Size Chart"
+        },
+        {
+          "type": "image_picker",
+          "id": "earring_size_chart_img",
+          "label": "Earring Size Chart Image"
+        },
+        {
+          "type": "url",
+          "id": "earring_size_chart_pdf",
+          "label": "Earring Size Chart PDF Link"
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Buy Buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_gift_wrap",
+          "label": "Show Gift Wrap Option",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "gift_wrap_text",
+          "label": "Gift Wrap Text",
+          "default": "Is this a Gift? 🎁 Wrap it for just $5.00"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Button Background Color",
+          "default": "#1f1f1f"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Button Text Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "range",
+          "id": "border_radius",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "label": "Border Radius",
+          "default": 4
+        },
+        {
+          "type": "range",
+          "id": "padding",
+          "min": 10,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "label": "Button Padding",
+          "default": 16
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "min": 12,
+          "max": 18,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size",
+          "default": 14
+        }
+      ]
+    },
+    {
+      "type": "feature_icons",
+      "name": "Feature Icons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon_1_text",
+          "label": "Icon 1 Text",
+          "default": "Certified Diamonds"
+        },
+        {
+          "type": "text",
+          "id": "icon_2_text",
+          "label": "Icon 2 Text",
+          "default": "Secure Payment"
+        },
+        {
+          "type": "text",
+          "id": "icon_3_text",
+          "label": "Icon 3 Text",
+          "default": "Free Shipping"
+        },
+        {
+          "type": "text",
+          "id": "icon_4_text",
+          "label": "Icon 4 Text",
+          "default": "Quick Return"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "min": 9,
+          "max": 14,
+          "step": 1,
+          "unit": "px",
+          "label": "Text Font Size",
+          "default": 11
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#333333"
+        },
+        {
+          "type": "color",
+          "id": "icon_bg_color",
+          "label": "Icon Background Color",
+          "default": "#f9f9f9"
+        },
+        {
+          "type": "color",
+          "id": "icon_color",
+          "label": "Icon Color",
+          "default": "#111111"
+        }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Accordion",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Accordion Title"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Accordion Content</p>"
+        },
+        {
+          "type": "range",
+          "id": "heading_font_size",
+          "min": 11,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "label": "Header Font Size",
+          "default": 13
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "Header Color",
+          "default": "#111111"
+        },
+        {
+          "type": "range",
+          "id": "content_font_size",
+          "min": 11,
+          "max": 18,
+          "step": 1,
+          "unit": "px",
+          "label": "Content Font Size",
+          "default": 13
+        },
+        {
+          "type": "color",
+          "id": "content_color",
+          "label": "Content Color",
+          "default": "#555555"
+        }
+      ]
+    },
+    {
+      "type": "offers_for_you",
+      "name": "Offers For You",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Static Offer 1"
+        },
+        {
+          "type": "text",
+          "id": "offer_1_text",
+          "label": "Offer 1 Text",
+          "default": "FLAT 15% OFF on your first order about $199 on Silver Jewellery"
+        },
+        {
+          "type": "text",
+          "id": "offer_1_code",
+          "label": "Offer 1 Coupon Code (optional)",
+          "placeholder": "e.g. SAVE15"
+        },
+        {
+          "type": "header",
+          "content": "Static Offer 2"
+        },
+        {
+          "type": "text",
+          "id": "offer_2_text",
+          "label": "Offer 2 Text",
+          "default": "FLAT 15% OFF on Silver Jewellery about $299"
+        },
+        {
+          "type": "text",
+          "id": "offer_2_code",
+          "label": "Offer 2 Coupon Code (optional)",
+          "placeholder": "e.g. SILVER299"
+        },
+        {
+          "type": "header",
+          "content": "Static Offer 3"
+        },
+        {
+          "type": "text",
+          "id": "offer_3_text",
+          "label": "Offer 3 Text",
+          "placeholder": "Leave blank to hide"
+        },
+        {
+          "type": "text",
+          "id": "offer_3_code",
+          "label": "Offer 3 Coupon Code (optional)"
+        },
+        {
+          "type": "header",
+          "content": "Static Offer 4"
+        },
+        {
+          "type": "text",
+          "id": "offer_4_text",
+          "label": "Offer 4 Text",
+          "placeholder": "Leave blank to hide"
+        },
+        {
+          "type": "text",
+          "id": "offer_4_code",
+          "label": "Offer 4 Coupon Code (optional)"
+        },
+        {
+          "type": "header",
+          "content": "Static Offer 5"
+        },
+        {
+          "type": "text",
+          "id": "offer_5_text",
+          "label": "Offer 5 Text",
+          "placeholder": "Leave blank to hide"
+        },
+        {
+          "type": "text",
+          "id": "offer_5_code",
+          "label": "Offer 5 Coupon Code (optional)"
+        },
+        {
+          "type": "header",
+          "content": "Dynamic Offers (via Metafield)"
+        },
+        {
+          "type": "paragraph",
+          "content": "Set a product metafield namespace=discounts, key=offers (type: list.single_line_text_field) to pull in offers dynamically per product."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Product Info",
+      "blocks": [
+        { "type": "title" },
+        { "type": "reviews" },
+        { "type": "price" },
+        { "type": "subtitle" },
+        { "type": "description" },
+        { "type": "variant_picker" },
+        { "type": "buy_buttons" },
+        { "type": "feature_icons" },
+        { "type": "offers_for_you" },
+        { "type": "accordion" },
+        { "type": "accordion" },
+        { "type": "accordion" },
+        { "type": "accordion" }
+      ]
+    }
+  ]
+}
+{% endschema %}

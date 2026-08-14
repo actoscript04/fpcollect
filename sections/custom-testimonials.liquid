@@ -1,0 +1,883 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+{%- style -%}
+  .testimonials-{{ section.id }} {
+    background-color: {{ section.settings.bg_color | default: '#ffffff' }};
+    color: {{ section.settings.text_color | default: '#121212' }};
+    overflow: hidden;
+    padding: calc({{ section.settings.padding_top }}px * 0.6) 0 calc({{ section.settings.padding_bottom }}px * 0.6);
+  }
+
+  @media screen and (min-width: 750px) {
+    .testimonials-{{ section.id }} {
+      padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .testimonials-{{ section.id }} .section-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 42px auto;
+    padding: 0 20px;
+  }
+
+  .testimonials-{{ section.id }} .product-grid-subtitle {
+    font-family: var(--font-body-family) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    text-transform: none;
+    letter-spacing: 0.15em !important;
+    color: {{ section.settings.text_color | default: '#121212' }} !important;
+    opacity: 0.6;
+    display: block !important;
+    margin-bottom: 0 !important;
+    text-align: center !important;
+  }
+
+  .testimonials-{{ section.id }} .product-grid-subtitle-divider {
+    width: 320px !important;
+    max-width: 90% !important;
+    height: 1px !important;
+    background-color: {{ section.settings.text_color | default: '#121212' }} !important;
+    margin: 12px auto 18px auto !important;
+    display: {% if section.settings.show_subtitle_divider %}block{% else %}none{% endif %} !important;
+  }
+
+  .testimonials-{{ section.id }} .product-grid-title {
+    font-family: var(--font-heading-family), sans-serif !important;
+    font-size: calc({{ section.settings.title_size }}px * 0.8) !important;
+    font-weight: 700 !important;
+    color: {{ section.settings.text_color | default: '#121212' }} !important;
+    margin: 0 auto 16px auto !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .testimonials-{{ section.id }} .product-grid-title {
+      font-size: {{ section.settings.title_size }}px !important;
+    }
+  }
+
+  .testimonials-{{ section.id }} .product-grid-description {
+    font-family: var(--font-body-family), sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 300 !important;
+    line-height: 1.6 !important;
+    color: {{ section.settings.text_color | default: '#121212' }} !important;
+    opacity: 0.75;
+    margin: 0 auto !important;
+    max-width: 680px !important;
+    text-align: center !important;
+  }
+
+  .testimonials-{{ section.id }} .testimonials-container {
+    width: 100%;
+    margin: 0 auto;
+    padding-left: {{ section.settings.container_padding_mobile }}px;
+    padding-right: {{ section.settings.container_padding_mobile }}px;
+    box-sizing: border-box;
+    {% if section.settings.full_width %}
+      max-width: 100%;
+    {% else %}
+      max-width: {{ section.settings.content_width }}px;
+    {% endif %}
+  }
+
+  @media screen and (min-width: 750px) {
+    .testimonials-{{ section.id }} .testimonials-container {
+      padding-left: {{ section.settings.container_padding_desktop }}px;
+      padding-right: {{ section.settings.container_padding_desktop }}px;
+    }
+  }
+
+  .testimonials-{{ section.id }} .testimonials-slider {
+    overflow: visible;
+    padding: 0 0 8px;
+  }
+
+  .testimonials-{{ section.id }} .testimonial-card {
+    height: auto;
+    min-height: 100%;
+    overflow: hidden;
+    border-radius: {{ section.settings.card_border_radius }}px;
+    background-color: {{ section.settings.card_bg_color }};
+    border: {{ section.settings.card_border_width }}px solid {{ section.settings.card_border_color }};
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+
+  .testimonials-{{ section.id }} .testimonial-card:hover {
+    transform: translateY(-6px);
+    border-color: {{ section.settings.gold_accent_color }};
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
+  }
+
+  .testimonials-{{ section.id }} .testimonial-media {
+    width: 100%;
+    aspect-ratio: {{ section.settings.image_aspect_ratio }};
+    border-radius: {{ section.settings.card_border_radius }}px;
+    overflow: hidden;
+    background-color: rgba(var(--color-foreground), 0.04);
+  }
+
+  .testimonials-{{ section.id }} .testimonial-media img,
+  .testimonials-{{ section.id }} .testimonial-placeholder {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .testimonials-{{ section.id }} .testimonial-card:hover .testimonial-media img,
+  .testimonials-{{ section.id }} .testimonial-card:hover .testimonial-placeholder {
+    transform: scale(1.045);
+  }
+
+  .testimonials-{{ section.id }} .testimonial-placeholder {
+    background: linear-gradient(135deg, #d8d2c7 0%, #f4f1eb 48%, #b9b4ac 100%);
+  }
+
+  .testimonials-{{ section.id }} .testimonial-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: {{ section.settings.card_padding }}px;
+  }
+
+  .testimonials-{{ section.id }} .testimonial-quote {
+    font-family: var(--font-body-family), sans-serif;
+    color: {{ section.settings.text_color }};
+    font-size: {{ section.settings.review_font_size }}px;
+    font-weight: 300;
+    line-height: 1.55;
+    opacity: 0.74;
+    margin: 0 0 20px;
+  }
+
+  .testimonials-{{ section.id }} .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+  }
+
+  .testimonials-{{ section.id }} .author-img {
+    width: {{ section.settings.avatar_size }}px;
+    height: {{ section.settings.avatar_size }}px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex: 0 0 {{ section.settings.avatar_size }}px;
+    background-color: rgba(var(--color-foreground), 0.08);
+  }
+
+  .testimonials-{{ section.id }} .author-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .testimonials-{{ section.id }} .author-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background-color: {{ section.settings.gold_accent_color }};
+    color: #ffffff;
+  }
+
+  .testimonials-{{ section.id }} .author-name {
+    font-family: var(--font-heading-family), sans-serif;
+    color: {{ section.settings.text_color }};
+    font-size: {{ section.settings.author_font_size }}px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .testimonials-{{ section.id }} .testimonial-stars {
+    display: flex;
+    gap: 3px;
+    color: {{ section.settings.star_color }};
+    margin-top: 18px;
+  }
+
+  .testimonials-{{ section.id }} .testimonial-stars svg {
+    width: {{ section.settings.star_size }}px;
+    height: {{ section.settings.star_size }}px;
+    fill: currentColor;
+    display: block;
+  }
+
+  .testimonials-{{ section.id }} .testimonials-nav {
+    display: {% if section.settings.show_navigation %}flex{% else %}none{% endif %};
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+    max-width: 500px;
+    margin: 34px auto 0;
+    user-select: none;
+  }
+
+  .testimonials-{{ section.id }} .testimonials-arrow {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    color: {{ section.settings.text_color }};
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.6;
+    padding: 8px;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .testimonials-{{ section.id }} .testimonials-arrow:hover {
+    opacity: 1;
+  }
+
+  .testimonials-{{ section.id }} .testimonials-arrow:active {
+    transform: scale(0.92);
+  }
+
+  .testimonials-{{ section.id }} .testimonials-arrow svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .testimonials-{{ section.id }} .swiper-pagination-progressbar.testimonials-progress {
+    position: relative;
+    flex: 1;
+    height: 1px !important;
+    width: auto !important;
+    inset: auto !important;
+    background-color: {{ section.settings.text_color | color_modify: 'alpha', 0.14 }} !important;
+  }
+
+  .testimonials-{{ section.id }} .swiper-pagination-progressbar .swiper-pagination-progressbar-fill {
+    background-color: {{ section.settings.gold_accent_color }} !important;
+    height: 2px !important;
+    top: -0.5px !important;
+  }
+
+  @media screen and (max-width: 749px) {
+    .testimonials-{{ section.id }} .section-header {
+      margin-bottom: 28px;
+    }
+
+    .testimonials-{{ section.id }} .testimonial-content {
+      padding: {{ section.settings.card_padding | times: 0.82 | round: 0 }}px;
+    }
+
+    .testimonials-{{ section.id }} .testimonials-nav {
+      margin-top: 22px;
+      gap: 16px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="testimonials-{{ section.id }} scroll-trigger animate--slide-in">
+  <div class="section-header">
+    {%- if section.settings.subtitle != blank -%}
+      <div class="product-grid-subtitle">{{ section.settings.subtitle }}</div>
+      <div class="product-grid-subtitle-divider"></div>
+    {%- endif -%}
+    {%- if section.settings.title != blank -%}
+      <h2 class="product-grid-title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    {%- if section.settings.description != blank -%}
+      <p class="product-grid-description">{{ section.settings.description }}</p>
+    {%- endif -%}
+  </div>
+
+  <div class="testimonials-container">
+    <div class="swiper testimonials-slider swiper-container-{{ section.id }}">
+      <div class="swiper-wrapper">
+        {%- for block in section.blocks -%}
+          {%- assign initials = block.settings.author_name | default: 'Customer' | slice: 0, 2 | upcase -%}
+          {%- assign fallback_index = forloop.index0 | modulo: 4 -%}
+          {%- case fallback_index -%}
+            {%- when 0 -%}
+              {%- assign fallback_img = 'instagram_1.png' -%}
+            {%- when 1 -%}
+              {%- assign fallback_img = 'diamond_whisper_ring.png' -%}
+            {%- when 2 -%}
+              {%- assign fallback_img = 'elysian_necklace.png' -%}
+            {%- else -%}
+              {%- assign fallback_img = 'instagram_4.png' -%}
+          {%- endcase -%}
+
+          <div class="swiper-slide testimonial-card" data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>
+            <div class="testimonial-media">
+              {%- if block.settings.image != blank -%}
+                <img
+                  src="{{ block.settings.image | image_url: width: 700 }}"
+                  alt="{{ block.settings.image.alt | default: block.settings.author_name | escape }}"
+                  loading="lazy"
+                  width="700"
+                  height="520"
+                >
+              {%- else -%}
+                <img
+                  src="{{ fallback_img | asset_url }}"
+                  alt="{{ block.settings.author_name | default: 'Customer review' | escape }}"
+                  loading="lazy"
+                  width="700"
+                  height="520"
+                >
+              {%- endif -%}
+            </div>
+
+            <div class="testimonial-content">
+              {%- if block.settings.quote != blank -%}
+                <p class="testimonial-quote">{{ block.settings.quote }}</p>
+              {%- endif -%}
+
+              <div class="testimonial-author">
+                <div class="author-img">
+                  {%- if block.settings.avatar != blank -%}
+                    <img
+                      src="{{ block.settings.avatar | image_url: width: 120, height: 120, crop: 'center' }}"
+                      alt="{{ block.settings.author_name | escape }}"
+                      loading="lazy"
+                      width="60"
+                      height="60"
+                    >
+                  {%- else -%}
+                    <span class="author-fallback">{{ initials }}</span>
+                  {%- endif -%}
+                </div>
+                {%- if block.settings.author_name != blank -%}
+                  <span class="author-name">{{ block.settings.author_name }}</span>
+                {%- endif -%}
+              </div>
+
+              <div class="testimonial-stars" aria-label="{{ block.settings.stars }} out of 5 stars">
+                {%- assign stars_count = block.settings.stars | plus: 0 -%}
+                {%- for i in (1..5) -%}
+                  {%- if i <= stars_count -%}
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.132 9.21l8.2-1.192z"></path>
+                    </svg>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- if section.blocks.size > 1 -%}
+      <div class="testimonials-nav">
+        <button class="testimonials-arrow prev" id="TestimonialsPrev-{{ section.id }}" aria-label="Previous review">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div class="swiper-pagination testimonials-progress" id="TestimonialsProgress-{{ section.id }}"></div>
+        <button class="testimonials-arrow next" id="TestimonialsNext-{{ section.id }}" aria-label="Next review">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+<script>
+  (function() {
+    const initTestimonials = function() {
+      const selector = '.swiper-container-{{ section.id }}';
+      const swiperContainer = document.querySelector(selector);
+      if (!swiperContainer || swiperContainer.dataset.initialized === 'true') return;
+
+      const slideCount = {{ section.blocks.size | json }};
+      const loopEnabled = {{ section.settings.loop_enabled | json }} && slideCount > {{ section.settings.slides_desktop | json }};
+      const autoplayEnabled = {{ section.settings.autoplay_enabled | json }};
+      const autoplayConfig = autoplayEnabled ? {
+        delay: {{ section.settings.autoplay_interval | times: 1000 | json }},
+        disableOnInteraction: false,
+        pauseOnMouseEnter: {{ section.settings.pause_on_hover | json }}
+      } : false;
+
+      const swiper = new Swiper(selector, {
+        loop: loopEnabled,
+        speed: {{ section.settings.slide_speed | json }},
+        autoplay: autoplayConfig,
+        slidesPerView: {{ section.settings.slides_mobile | plus: 0 | json }},
+        spaceBetween: {{ section.settings.space_between_mobile | json }},
+        grabCursor: true,
+        watchOverflow: true,
+        navigation: {
+          nextEl: '#TestimonialsNext-{{ section.id }}',
+          prevEl: '#TestimonialsPrev-{{ section.id }}'
+        },
+        pagination: {
+          el: '#TestimonialsProgress-{{ section.id }}',
+          type: 'progressbar'
+        },
+        breakpoints: {
+          750: {
+            slidesPerView: {{ section.settings.slides_tablet | plus: 0 | json }},
+            spaceBetween: {{ section.settings.space_between_tablet | json }}
+          },
+          990: {
+            slidesPerView: {{ section.settings.slides_desktop | json }},
+            spaceBetween: {{ section.settings.space_between_desktop | json }}
+          }
+        }
+      });
+
+      swiperContainer.dataset.initialized = 'true';
+
+      if (window.Shopify && Shopify.designMode) {
+        document.addEventListener('shopify:block:select', function(event) {
+          if (event.detail.sectionId !== '{{ section.id }}') return;
+          const slides = swiper.slides;
+          for (let i = 0; i < slides.length; i += 1) {
+            if (slides[i].getAttribute('data-block-id') === event.detail.blockId) {
+              if (loopEnabled) {
+                swiper.slideToLoop(parseInt(slides[i].getAttribute('data-swiper-slide-index'), 10) || 0);
+              } else {
+                swiper.slideTo(i);
+              }
+              break;
+            }
+          }
+        });
+      }
+    };
+
+    const waitForSwiper = function() {
+      if (window.Swiper) {
+        initTestimonials();
+        return;
+      }
+
+      let retries = 0;
+      const timer = window.setInterval(function() {
+        if (window.Swiper) {
+          window.clearInterval(timer);
+          initTestimonials();
+        }
+        retries += 1;
+        if (retries > 60) window.clearInterval(timer);
+      }, 50);
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', waitForSwiper);
+    } else {
+      waitForSwiper();
+    }
+
+    document.addEventListener('shopify:section:load', function(event) {
+      if (event.detail.sectionId === '{{ section.id }}') {
+        waitForSwiper();
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Custom Testimonials",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "gold_accent_color",
+      "label": "Gold Accent Color",
+      "default": "#121212"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "What Our Customers Say"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Main Title",
+      "default": "Crafting Timeless Elegance"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 24,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Title Size",
+      "default": 36
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Inspired by timeless sophistication, we create jewellery that captures emotion, celebrates individuality, and becomes a treasured part of your story for years to come."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_subtitle_divider",
+      "label": "Show Subtitle Divider",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Container"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Make Section Full Width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "min": 900,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Content Max Width",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "container_padding_desktop",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Container Side Padding Desktop",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "container_padding_mobile",
+      "min": 12,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Container Side Padding Mobile",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Card Style"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Color",
+      "default": "#f3f3f3"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card Border Color",
+      "default": "#f3f3f3"
+    },
+    {
+      "type": "range",
+      "id": "card_border_width",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "label": "Card Border Width",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 36,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Border Radius",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "card_padding",
+      "min": 10,
+      "max": 36,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Content Padding",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "image_aspect_ratio",
+      "label": "Card Image Ratio",
+      "options": [
+        { "value": "4 / 3", "label": "Landscape 4:3" },
+        { "value": "3 / 2", "label": "Landscape 3:2" },
+        { "value": "1 / 1", "label": "Square 1:1" },
+        { "value": "4 / 5", "label": "Portrait 4:5" }
+      ],
+      "default": "4 / 3"
+    },
+    {
+      "type": "range",
+      "id": "review_font_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Review Text Size",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "author_font_size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Author Text Size",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "avatar_size",
+      "min": 30,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Avatar Size",
+      "default": 36
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Stars Color",
+      "default": "#121212"
+    },
+    {
+      "type": "range",
+      "id": "star_size",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Star Size",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Slider"
+    },
+    {
+      "type": "range",
+      "id": "slides_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "label": "Cards Per Row Desktop",
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "slides_tablet",
+      "label": "Cards Per Row Tablet",
+      "options": [
+        { "value": "2", "label": "2 Cards" },
+        { "value": "3", "label": "3 Cards" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "slides_mobile",
+      "label": "Cards Per Row Mobile",
+      "options": [
+        { "value": "1.05", "label": "1 Card" },
+        { "value": "1.2", "label": "1 Card Peek" },
+        { "value": "1.35", "label": "Large Peek" }
+      ],
+      "default": "1.2"
+    },
+    {
+      "type": "range",
+      "id": "space_between_desktop",
+      "min": 12,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Space Between Cards Desktop",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "space_between_tablet",
+      "min": 12,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Space Between Cards Tablet",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "space_between_mobile",
+      "min": 10,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Space Between Cards Mobile",
+      "default": 14
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay_enabled",
+      "label": "Enable Smooth Autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_interval",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Autoplay Interval",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "slide_speed",
+      "min": 300,
+      "max": 1200,
+      "step": 100,
+      "unit": "ms",
+      "label": "Slide Animation Speed",
+      "default": 700
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause on Hover",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "loop_enabled",
+      "label": "Enable Infinite Loop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_navigation",
+      "label": "Show Arrows and Progress",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Review Card Image"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Customer Review Quote",
+          "default": "Every design tells a story of elegance, passion, and craftsmanship. We believe jewellery is more than an accessory it's a reflection of memories, milestones, and personal style."
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Customer Avatar"
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Customer Name",
+          "default": "SOPHIA LAURENT"
+        },
+        {
+          "type": "range",
+          "id": "stars",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Star Rating",
+          "default": 5
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Testimonials",
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial" },
+        { "type": "testimonial" },
+        { "type": "testimonial" },
+        { "type": "testimonial" },
+        { "type": "testimonial" }
+      ]
+    }
+  ]
+}
+{% endschema %}

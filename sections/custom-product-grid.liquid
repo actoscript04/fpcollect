@@ -1,0 +1,659 @@
+{%- if section.settings.enable_slider -%}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+{%- endif -%}
+
+{%- style -%}
+  .prod-grid-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+    padding: calc({{ section.settings.padding_top }}px * 0.6) 0 calc({{ section.settings.padding_bottom }}px * 0.6) 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    .prod-grid-{{ section.id }} {
+      padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px 0;
+    }
+  }
+
+  .prod-grid-{{ section.id }} .section-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+    padding: 0 20px;
+  }
+
+  .prod-grid-{{ section.id }} .product-grid-subtitle {
+    font-family: var(--font-body-family) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    text-transform: none;
+    letter-spacing: 0.15em !important;
+    color: {{ section.settings.text_color | default: '#121212' }} !important;
+    opacity: 0.6;
+    display: block !important;
+    margin-bottom: 0 !important;
+    text-align: center !important;
+  }
+
+  .prod-grid-{{ section.id }} .product-grid-subtitle-divider {
+    width: 320px !important;
+    max-width: 90% !important;
+    height: 1px !important;
+    background-color: {{ section.settings.text_color | default: '#121212' }} !important;
+    margin: 12px auto 18px auto !important;
+    display: block !important;
+  }
+
+  .prod-grid-{{ section.id }} .product-grid-title {
+    font-family: var(--font-heading-family), sans-serif !important;
+    font-size: calc({{ section.settings.title_size }}px * 0.8) !important;
+    font-weight: 700 !important; /* Bold weight */
+    color: {{ section.settings.text_color | default: '#121212' }} !important;
+    margin: 0 auto 16px auto !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .prod-grid-{{ section.id }} .product-grid-title {
+      font-size: {{ section.settings.title_size }}px !important;
+    }
+  }
+
+  .prod-grid-{{ section.id }} .product-grid-description {
+    font-family: var(--font-body-family), sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 300 !important;
+    line-height: 1.6 !important;
+    color: {{ section.settings.text_color | default: '#121212' }} !important;
+    opacity: 0.75;
+    margin: 0 auto !important;
+    max-width: 680px !important;
+    text-align: center !important;
+  }
+
+  .prod-grid-{{ section.id }} .products-container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+    {%- if section.settings.full_width -%}
+      max-width: 100%;
+    {%- else -%}
+      max-width: {{ section.settings.content_width | default: 1200 }}px;
+    {%- endif -%}
+  }
+
+  .prod-grid-{{ section.id }} .products-grid {
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.columns_mobile }}, 1fr);
+    gap: 20px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .prod-grid-{{ section.id }} .products-grid {
+      grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);
+      gap: 30px;
+    }
+  }
+
+  /* Swiper slider styling adjustments */
+  .prod-grid-{{ section.id }} .swiper {
+    width: 100%;
+    height: auto;
+  }
+
+  .prod-grid-{{ section.id }} .swiper-wrapper {
+    display: flex;
+    flex-direction: row;
+    z-index: 1;
+  }
+
+  .prod-grid-{{ section.id }} .carousel-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    max-width: 500px;
+    margin: 40px auto 0 auto;
+    user-select: none;
+  }
+
+  .prod-grid-{{ section.id }} .carousel-arrow {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: {{ section.settings.text_color }};
+    opacity: 0.6;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s ease, transform 0.2s ease;
+  }
+
+  .prod-grid-{{ section.id }} .carousel-arrow:hover {
+    opacity: 1;
+  }
+
+  .prod-grid-{{ section.id }} .carousel-arrow:active {
+    transform: scale(0.9);
+  }
+
+  .prod-grid-{{ section.id }} .carousel-arrow svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+
+  /* Swiper Progressbar styles overrides */
+  .prod-grid-{{ section.id }} .swiper-pagination-progressbar.carousel-progress-bar-wrapper {
+    position: relative;
+    flex-grow: 1;
+    height: 1px !important;
+    background-color: rgba(18, 18, 18, 0.12); /* Gray track */
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: auto !important;
+  }
+
+  .prod-grid-{{ section.id }} .swiper-pagination-progressbar .swiper-pagination-progressbar-fill {
+    background-color: {{ section.settings.gold_accent_color | default: '#c5a880' }} !important; /* Gold fill */
+    height: 2px !important;
+    top: -0.5px !important;
+    position: absolute;
+  }
+{%- endstyle -%}
+
+<div class="prod-grid-{{ section.id }} scroll-trigger animate--slide-in">
+  <!-- Header -->
+  <div class="section-header">
+    {%- if section.settings.subtitle != blank -%}
+      <div class="product-grid-subtitle">{{ section.settings.subtitle }}</div>
+      <div class="product-grid-subtitle-divider"></div>
+    {%- endif -%}
+    {%- if section.settings.title != blank -%}
+      <h2 class="product-grid-title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    {%- if section.settings.description != blank -%}
+      <p class="product-grid-description">{{ section.settings.description }}</p>
+    {%- endif -%}
+  </div>
+
+  <div class="products-container">
+    {%- if section.settings.enable_slider -%}
+      <div class="swiper swiper-container-{{ section.id }}">
+        <div class="swiper-wrapper">
+    {%- else -%}
+      <div class="products-grid">
+    {%- endif -%}
+
+      {%- liquid
+        assign products_rendered = 0
+        assign collection_handle = section.settings.collection
+        assign collection_obj = collections[collection_handle]
+        assign limit = section.settings.limit
+      -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <!-- Render manually added block items -->
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign prod = block.settings.product
+            assign card_title = block.settings.custom_title | default: prod.title | default: "Luxury Jewellery Item"
+            assign card_price = block.settings.custom_price | default: prod.price | money | default: "$299.00"
+            assign card_img = block.settings.custom_image | default: prod.featured_image
+            assign card_url = prod.url | default: "#"
+            assign available = true
+            if prod != blank and prod.available == false
+              assign available = false
+            endif
+          -%}
+          <div class="{% if section.settings.enable_slider %}swiper-slide{% endif %}" {{ block.shopify_attributes }}>
+            {% render 'card-product',
+              card_product: prod,
+              custom_title: card_title,
+              custom_price: card_price,
+              custom_image: card_img,
+              custom_url: card_url,
+              section_id: section.id,
+              card_hover_behavior: section.settings.card_hover_behavior,
+              card_border_radius: section.settings.card_border_radius,
+              card_border_color: section.settings.card_border_color,
+              text_color: section.settings.text_color,
+              gold_accent_color: section.settings.gold_accent_color,
+              quick_add: true
+            %}
+          </div>
+        {%- endfor -%}
+
+      {%- elsif collection_obj != blank and collection_obj.products_count > 0 -%}
+        <!-- Render from Collection -->
+        {%- for prod in collection_obj.products limit: limit -%}
+          <div class="{% if section.settings.enable_slider %}swiper-slide{% endif %}">
+            {% render 'card-product',
+              card_product: prod,
+              section_id: section.id,
+              card_hover_behavior: section.settings.card_hover_behavior,
+              card_border_radius: section.settings.card_border_radius,
+              card_border_color: section.settings.card_border_color,
+              text_color: section.settings.text_color,
+              gold_accent_color: section.settings.gold_accent_color,
+              quick_add: true
+            %}
+          </div>
+        {%- endfor -%}
+
+      {%- else -%}
+        <!-- Dynamic Placeholders up to limit (supports grid of 8 and slider toggle) -->
+        {%- assign placeholder_limit = limit | default: 8 -%}
+        {%- for i in (1..placeholder_limit) -%}
+          {%- liquid
+            assign mod = i | modulo: 4
+            if mod == 1
+              assign title = "Diamond Whisper Ring"
+              assign price = "$999.00"
+              assign img_name = "diamond_whisper_ring.png"
+            elsif mod == 2
+              assign title = "Majestic Pearl Necklace"
+              assign price = "$999.00"
+              assign img_name = "majestic_pearl_necklace.png"
+            elsif mod == 3
+              assign title = "Elysian Necklace"
+              assign price = "$999.00"
+              assign img_name = "elysian_necklace.png"
+            else
+              assign title = "Seraphina Earrings"
+              assign price = "$999.00"
+              assign img_name = "seraphina_earrings.png"
+            endif
+            
+            # Make names and prices distinct for slots 5 to 8 to feel premium and showcase a grid of 8
+            if i > 4
+              if mod == 1
+                assign title = "Diamond Infinite Necklace"
+                assign price = "$1,099.00"
+                assign img_name = "elysian_necklace.png"
+              elsif mod == 2
+                assign title = "Diamond Bright Ring"
+                assign price = "$999.00"
+                assign img_name = "diamond_whisper_ring.png"
+              elsif mod == 3
+                assign title = "Classic Gold Band"
+                assign price = "$899.00"
+                assign img_name = "majestic_pearl_necklace.png"
+              else
+                assign title = "Diamond Blossom Earrings"
+                assign price = "$599.00"
+                assign img_name = "seraphina_earrings.png"
+              endif
+            endif
+
+            # Set up mockup slides for placeholders
+            if mod == 1
+              assign placeholder_slides = "diamond_whisper_ring.png,elysian_necklace.png,majestic_pearl_necklace.png" | split: ","
+            elsif mod == 2
+              assign placeholder_slides = "majestic_pearl_necklace.png,seraphina_earrings.png,diamond_whisper_ring.png" | split: ","
+            elsif mod == 3
+              assign placeholder_slides = "elysian_necklace.png,diamond_whisper_ring.png,seraphina_earrings.png" | split: ","
+            else
+              assign placeholder_slides = "seraphina_earrings.png,majestic_pearl_necklace.png,elysian_necklace.png" | split: ","
+            endif
+
+            if i > 4
+              if mod == 1
+                assign placeholder_slides = "elysian_necklace.png,diamond_whisper_ring.png,majestic_pearl_necklace.png" | split: ","
+              elsif mod == 2
+                assign placeholder_slides = "diamond_whisper_ring.png,seraphina_earrings.png,elysian_necklace.png" | split: ","
+              elsif mod == 3
+                assign placeholder_slides = "majestic_pearl_necklace.png,elysian_necklace.png,seraphina_earrings.png" | split: ","
+              else
+                assign placeholder_slides = "seraphina_earrings.png,diamond_whisper_ring.png,majestic_pearl_necklace.png" | split: ","
+              endif
+            endif
+          -%}
+          <div class="{% if section.settings.enable_slider %}swiper-slide{% endif %}">
+            {% render 'card-product',
+              is_placeholder: true,
+              custom_title: title,
+              custom_price: price,
+              custom_image: img_name,
+              custom_url: "#",
+              custom_placeholder_slides: placeholder_slides,
+              section_id: section.id,
+              card_hover_behavior: section.settings.card_hover_behavior,
+              card_border_radius: section.settings.card_border_radius,
+              card_border_color: section.settings.card_border_color,
+              text_color: section.settings.text_color,
+              gold_accent_color: section.settings.gold_accent_color,
+              quick_add: true
+            %}
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+
+    {%- if section.settings.enable_slider -%}
+        </div>
+      </div>
+      <!-- Carousel Navigation -->
+      <div class="carousel-nav">
+        <button class="carousel-arrow prev" id="CarouselPrev-{{ section.id }}" aria-label="Previous slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div class="swiper-pagination carousel-progress-bar-wrapper" id="CarouselProgress-{{ section.id }}"></div>
+        <button class="carousel-arrow next" id="CarouselNext-{{ section.id }}" aria-label="Next slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    {%- else -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{%- if section.settings.enable_slider -%}
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    (function() {
+      const runSwiper = function() {
+        const swiperContainer = document.querySelector('.swiper-container-{{ section.id }}');
+        if (!swiperContainer) return;
+        
+        const autoplayEnabled = {{ section.settings.autoplay_enabled | json }};
+        const autoplayInterval = {{ section.settings.autoplay_interval | times: 1000 | json }};
+        const pauseOnHover = {{ section.settings.pause_on_hover | json }};
+        
+        const autoplayConfig = autoplayEnabled ? {
+          delay: autoplayInterval,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: pauseOnHover
+        } : false;
+
+        const swiper = new Swiper('.swiper-container-{{ section.id }}', {
+          loop: {{ section.settings.loop_enabled | json }},
+          autoplay: autoplayConfig,
+          slidesPerView: 1.3,
+          spaceBetween: 20,
+          grabCursor: true,
+          navigation: {
+            nextEl: '#CarouselNext-{{ section.id }}',
+            prevEl: '#CarouselPrev-{{ section.id }}',
+          },
+          pagination: {
+            el: '#CarouselProgress-{{ section.id }}',
+            type: 'progressbar',
+          },
+          breakpoints: {
+            550: {
+              slidesPerView: {% if section.settings.columns_mobile == '2' %}2.3{% else %}1.3{% endif %},
+              spaceBetween: 20
+            },
+            990: {
+              slidesPerView: {{ section.settings.columns_desktop }},
+              spaceBetween: 30
+            }
+          }
+        });
+      };
+
+      const checkSwiper = function() {
+        if (window.Swiper) {
+          runSwiper();
+        } else {
+          let retries = 0;
+          const timer = setInterval(function() {
+            if (window.Swiper) {
+              clearInterval(timer);
+              runSwiper();
+            }
+            retries++;
+            if (retries > 50) clearInterval(timer);
+          }, 50);
+        }
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', checkSwiper);
+      } else {
+        checkSwiper();
+      }
+
+      document.addEventListener('shopify:section:load', function(e) {
+        if (e.detail.sectionId === '{{ section.id }}') {
+          checkSwiper();
+        }
+      });
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Custom Product Grid",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "gold_accent_color",
+      "label": "Gold Accent Color",
+      "default": "#c5a880"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Signature Collection"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Main Title",
+      "default": "Timeless Brilliance"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 24,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Title Size",
+      "default": 36
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Elevate your style with meticulously crafted jewellery that blends contemporary design with classic elegance for every special moment."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Dynamic Collection",
+      "info": "Pulls products from a collection. Block items below will override this."
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "label": "Product Limit",
+      "default": 8
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_slider",
+      "label": "Enable Slider Layout",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "loop_enabled",
+      "label": "Enable Infinite Loop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay_enabled",
+      "label": "Enable Autoplay",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_interval",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Autoplay Interval",
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause on Hover",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "label": "Desktop Columns",
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Mobile Columns",
+      "options": [
+        { "value": "1", "label": "1 Column" },
+        { "value": "2", "label": "2 Columns" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Border Radius",
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "card_hover_behavior",
+      "label": "Card hover behavior",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "second_image",
+          "label": "Show second image on hover"
+        },
+        {
+          "value": "slider",
+          "label": "Image slider on hover"
+        }
+      ],
+      "default": "slider"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card Border Color",
+      "default": "transparent"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full Width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "min": 800,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Content Max Width",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "manual_product",
+      "name": "Manual Product Override",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Custom Image Override"
+        },
+        {
+          "type": "text",
+          "id": "custom_title",
+          "label": "Custom Title Override"
+        },
+        {
+          "type": "text",
+          "id": "custom_price",
+          "label": "Custom Price Override (e.g. $450.00)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Product Grid"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,356 @@
+{%- style -%}
+  .marquee-{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    {%- if section.settings.bg_gradient != blank -%}
+      background: {{ section.settings.bg_gradient }};
+    {%- endif -%}
+    padding: calc({{ section.settings.padding_top }}px * 0.6) 0 calc({{ section.settings.padding_bottom }}px * 0.6) 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-top: {{ section.settings.border_thickness }}px solid {{ section.settings.border_color }};
+    border-bottom: {{ section.settings.border_thickness }}px solid {{ section.settings.border_color }};
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  @media screen and (min-width: 750px) {
+    .marquee-{{ section.id }} {
+      padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px 0;
+    }
+  }
+
+  .marquee-{{ section.id }} .marquee-content-wrapper {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: marqueeAnimation-{{ section.id }} {{ section.settings.speed }}s linear infinite;
+    animation-direction: {{ section.settings.direction }};
+  }
+
+  .marquee-{{ section.id }} .marquee-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .marquee-{{ section.id }} .marquee-item {
+    {%- if section.settings.font_family == 'theme_body' -%}
+      font-family: var(--font-body-family);
+    {%- else -%}
+      font-family: var(--font-heading-family);
+    {%- endif -%}
+    font-size: calc({{ section.settings.font_size }}px * 0.75);
+    font-weight: {{ section.settings.font_weight }};
+    color: {{ section.settings.text_color }};
+    /* text-transform: uppercase; */
+    letter-spacing: {{ section.settings.letter_spacing | divided_by: 100.0 }}em;
+    margin-right: {{ section.settings.item_gap }}px;
+    display: inline-flex;
+    align-items: center;
+    line-height: 1.2;
+  }
+
+  @media screen and (min-width: 750px) {
+    .marquee-{{ section.id }} .marquee-item {
+      font-size: {{ section.settings.font_size }}px;
+    }
+  }
+
+  /* Sparkle / Separator styling */
+  .marquee-{{ section.id }} .marquee-separator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: {{ section.settings.gold_accent_color }};
+    margin-right: {{ section.settings.item_gap }}px;
+  }
+
+  .marquee-{{ section.id }} .marquee-separator svg,
+  .marquee-{{ section.id }} .marquee-separator img {
+    width: {{ section.settings.icon_width }}px;
+    height: {{ section.settings.icon_height }}px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .marquee-{{ section.id }} .marquee-separator svg {
+    fill: currentColor;
+  }
+
+  {%- if section.settings.enable_spin -%}
+    .marquee-{{ section.id }} .marquee-separator svg,
+    .marquee-{{ section.id }} .marquee-separator img {
+      animation: spinSlow 12s linear infinite;
+    }
+  {%- endif -%}
+
+  @keyframes marqueeAnimation-{{ section.id }} {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @keyframes spinSlow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Pause on hover if setting enabled */
+  {%- if section.settings.pause_on_hover -%}
+    .marquee-{{ section.id }}:hover .marquee-content-wrapper {
+      animation-play-state: paused;
+    }
+  {%- endif -%}
+{%- endstyle -%}
+
+<div class="marquee-{{ section.id }} scroll-trigger animate--fade-in">
+  <div class="marquee-content-wrapper">
+    <!-- Duplicate the group 4 times to ensure seamless looping and screen coverage -->
+    {%- for i in (1..4) -%}
+      <div class="marquee-group">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.text != blank -%}
+            <span class="marquee-item" {{ block.shopify_attributes }}>
+              {{ block.settings.text }}
+            </span>
+            <!-- Separator -->
+            <span class="marquee-separator">
+              {%- if section.settings.separator_image != blank -%}
+                {{ section.settings.separator_image | image_url: width: 100 | image_tag: 
+                  class: 'marquee-separator-img',
+                  loading: 'lazy',
+                  alt: section.settings.separator_image.alt | default: 'separator'
+                }}
+              {%- elsif section.settings.separator_svg != blank -%}
+                {{ section.settings.separator_svg }}
+              {%- else -%}
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"/>
+                </svg>
+              {%- endif -%}
+            </span>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Custom Scrolling Marquee",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color_background",
+      "id": "bg_gradient",
+      "label": "Background Gradient",
+      "info": "Overrides solid background color if defined."
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "gold_accent_color",
+      "label": "Sparkle Icon Color",
+      "default": "#c5a880"
+    },
+    {
+      "type": "image_picker",
+      "id": "separator_image",
+      "label": "Separator Image (Priority)",
+      "info": "Upload an image (PNG, SVG, JPG, etc.) to use as the separator icon. Overrides custom SVG code."
+    },
+    {
+      "type": "html",
+      "id": "separator_svg",
+      "label": "Separator SVG Code",
+      "info": "Paste custom SVG code (e.g. <svg>...</svg>) to use as the separator. Overridden by separator image if uploaded."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_spin",
+      "label": "Enable Icon Spin Animation",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "icon_width",
+      "min": 10,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "label": "Separator Icon/Image Width",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "icon_height",
+      "min": 10,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "label": "Separator Icon/Image Height",
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "font_family",
+      "label": "Font Family",
+      "options": [
+        { "value": "theme_heading", "label": "Theme Heading Font" },
+        { "value": "theme_body", "label": "Theme Body Font" }
+      ],
+      "default": "theme_heading"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "min": 14,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Font Size",
+      "default": 36
+    },
+    {
+      "type": "select",
+      "id": "font_weight",
+      "label": "Font Weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-Bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "range",
+      "id": "letter_spacing",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "unit": "%",
+      "label": "Letter Spacing",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "unit": "s",
+      "label": "Scroll Duration (Seconds)",
+      "default": 20
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Scroll Direction",
+      "options": [
+        { "value": "normal", "label": "Right to Left" },
+        { "value": "reverse", "label": "Left to Right" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause on Hover",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "item_gap",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Spacing Between Items",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "border_thickness",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "label": "Border Thickness",
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "#e5e5e5"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 10,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 10,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 24
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text_block",
+      "name": "Marquee Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Luxury Essence"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Scrolling Marquee",
+      "blocks": [
+        { "type": "text_block", "settings": { "text": "Luxury Essence" } },
+        { "type": "text_block", "settings": { "text": "Timeless Sparkle" } },
+        { "type": "text_block", "settings": { "text": "Luxury Essence" } },
+        { "type": "text_block", "settings": { "text": "Timeless Sparkle" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

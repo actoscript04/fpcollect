@@ -1,0 +1,136 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "custom_faq": {
+      "type": "custom-faq",
+      "blocks": {
+        "faq_Hzj97e": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I place an order?",
+            "answer": "<p>Browse your favorite products, select the size and quantity, add them to your cart, and proceed to checkout. Complete your payment to confirm your order.</p>"
+          }
+        },
+        "faq_nzxnm8": {
+          "type": "faq",
+          "settings": {
+            "question": "What payment methods do you accept?",
+            "answer": "<p>We accept secure online payments through major Credit Cards, Debit Cards, UPI, Net Banking, Wallets, and other payment options available at checkout.</p>"
+          }
+        },
+        "faq_XkxNnY": {
+          "type": "faq",
+          "settings": {
+            "question": " How long does delivery take?",
+            "answer": "<p>Orders are usually delivered within <strong>3–7 business days</strong> across India. Delivery times may vary depending on your location.<br/><br/><br/><br/></p>"
+          }
+        },
+        "faq_ja9kPL": {
+          "type": "faq",
+          "settings": {
+            "question": "How can I track my order?",
+            "answer": "<p>Once your order is shipped, you'll receive a tracking link via email or SMS to monitor your shipment.</p>"
+          }
+        },
+        "faq_H8t8hM": {
+          "type": "faq",
+          "settings": {
+            "question": " Can I cancel my order?",
+            "answer": "<p>Orders can be cancelled before they are shipped. Once dispatched, cancellations may not be possible.</p>"
+          }
+        },
+        "faq_iMqURG": {
+          "type": "faq",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>Eligible products can be returned or exchanged within <strong>7 days</strong> of delivery, provided they are unused, unworn, and returned with their original tags and packaging.</p>"
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "When will I receive my refund?",
+            "answer": "<p>Approved refunds are processed within <strong>5–7 business days</strong> after your returned item has been inspected.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>Standard shipping takes 3-5 business days. Express shipping takes 1-2 business days.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you ship internationally?",
+            "answer": "<p>Yes, we ship to most countries worldwide. International shipping times vary between 7-14 business days.</p>"
+          }
+        },
+        "faq_BRpjQW": {
+          "type": "faq",
+          "settings": {
+            "question": "What should I do if I receive a damaged or incorrect product?",
+            "answer": "<p>Please contact our customer support within <strong>48 hours</strong> of delivery with your order number and photos of the item. We'll resolve the issue as quickly as possible.</p>"
+          }
+        },
+        "faq_BcgMHG": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I choose the correct size?",
+            "answer": "<p>Each product includes a Size Guide to help you select the best fit. If you're unsure, feel free to contact our support team before placing your order.</p>"
+          }
+        },
+        "faq_dTK8jz": {
+          "type": "faq",
+          "settings": {
+            "question": "How can I contact the FT Collection?",
+            "answer": "<p>You can reach our customer support via email or phone during business hours. We'll be happy to assist you with any questions about your order or products.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_Hzj97e",
+        "faq_nzxnm8",
+        "faq_XkxNnY",
+        "faq_ja9kPL",
+        "faq_H8t8hM",
+        "faq_iMqURG",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_BRpjQW",
+        "faq_BcgMHG",
+        "faq_dTK8jz"
+      ],
+      "settings": {
+        "title": "Frequently Asked Questions",
+        "heading_size": "h1",
+        "close_others": true,
+        "open_first": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main",
+    "custom_faq"
+  ]
+}

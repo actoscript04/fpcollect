@@ -1,0 +1,154 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "custom_footer_aNdXjy": {
+      "type": "custom-footer",
+      "blocks": {
+        "custom_brand_info_XYKNVm": {
+          "type": "custom_brand_info",
+          "settings": {
+            "logo": "shopify://shop_images/Asset_3_2x_-_Copy.png",
+            "logo_width": 240,
+            "description": "<p>Where timeless craftsmanship meets modern luxury Jewellery. Where timeless craftsmanship meets modern luxury Jewellery.</p>"
+          }
+        },
+        "link_list_4A8CPg": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Company",
+            "menu": "information"
+          }
+        },
+        "link_list_7dh6Yf": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Get Help",
+            "menu": "quick-links"
+          }
+        },
+        "text_EXXzc7": {
+          "type": "text",
+          "settings": {
+            "heading": "Information",
+            "subtext": "<p>3770 Village View Drive, Immokalee, Florida.</p><p>loremipsum@gmail.com</p><p>+1 111-222-3333</p>"
+          }
+        }
+      },
+      "block_order": [
+        "custom_brand_info_XYKNVm",
+        "link_list_4A8CPg",
+        "link_list_7dh6Yf",
+        "text_EXXzc7"
+      ],
+      "name": "Custom Luxury Footer",
+      "settings": {
+        "container_width": "wide",
+        "newsletter_bg_color": "#ffffff",
+        "newsletter_text_color": "#121212",
+        "footer_bg_color": "#151515",
+        "footer_text_color": "#ffffff",
+        "newsletter_enable": true,
+        "newsletter_heading": "Subscribe for updates, tips & exclusive offers",
+        "newsletter_disclaimer": "<p>By subscribing you agree to the <a href=\"/policies/terms-of-service\">Terms of Use</a> & <a href=\"/policies/privacy-policy\">Privacy Policy</a>.</p>",
+        "instagram_heading": "Follow Us On Instagram",
+        "instagram_feed_mode": "manual",
+        "instagram_access_token": "",
+        "instagram_profile_url": "https://instagram.com/",
+        "instagram_image_1": "shopify://shop_images/Group_25.png",
+        "instagram_link_1": "",
+        "instagram_image_2": "shopify://shop_images/Group_24.png",
+        "instagram_link_2": "",
+        "instagram_image_3": "shopify://shop_images/WhatsApp_Image_2026-06-03_at_4.06.39_PM_1.jpg",
+        "instagram_link_3": "",
+        "instagram_image_4": "shopify://shop_images/MODEL_1_1.png",
+        "instagram_link_4": "",
+        "instagram_image_5": "shopify://shop_images/WhatsApp_Image_2026-06-03_at_4.06.40_PM_2.jpg",
+        "instagram_link_5": "",
+        "instagram_image_6": "shopify://shop_images/MODEL_2.png",
+        "instagram_link_6": "",
+        "show_social": true,
+        "social_whatsapp_link": "https://wa.me/11112223333",
+        "social_instagram_link": "https://instagram.com/shopify",
+        "social_youtube_link": "https://youtube.com/shopify",
+        "social_twitter_link": "https://twitter.com/shopify",
+        "show_policy": false,
+        "policy_label_1": "Accessibility",
+        "policy_link_1": "",
+        "policy_label_2": "Terms of Service",
+        "policy_link_2": "",
+        "policy_label_3": "Privacy Policy",
+        "policy_link_3": "",
+        "margin_top": 0,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "brand_info": {
+          "type": "brand_information",
+          "settings": {
+            "show_social": true
+          }
+        },
+        "menu_company": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Company",
+            "menu": "information"
+          }
+        },
+        "menu_help": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Get Help",
+            "menu": "quick-links"
+          }
+        },
+        "info_text": {
+          "type": "text",
+          "settings": {
+            "heading": "Information",
+            "subtext": "<p>3770 Village View Drive, Immokalee, Florida<br>loremipsum@gmail.com<br>+1 111-222-3333</p>"
+          }
+        }
+      },
+      "block_order": [
+        "brand_info",
+        "menu_company",
+        "menu_help",
+        "info_text"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "newsletter_enable": true,
+        "newsletter_heading": "Subscribe for updates, tips & exclusive offers",
+        "enable_follow_on_shop": true,
+        "show_social": true,
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "payment_enable": true,
+        "show_policy": true,
+        "margin_top": 0,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "custom_footer_aNdXjy",
+    "footer"
+  ]
+}

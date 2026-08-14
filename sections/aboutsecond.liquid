@@ -1,0 +1,499 @@
+{% comment %}
+Section: House of Elegance Hero
+File: sections/house-of-elegance-hero.liquid
+{% endcomment %}
+
+<section class="hoe-hero" id="hoe-hero-{{ section.id }}" style="
+    --hoe-bg: {{ section.settings.background_color }};
+    --hoe-accent: {{ section.settings.accent_color }};
+    --hoe-text-primary: {{ section.settings.text_primary_color }};
+    --hoe-text-secondary: {{ section.settings.text_secondary_color }};
+    --hoe-text-link: {{ section.settings.link_color }};
+    --hoe-radius: {{ section.settings.image_radius }}px;
+    padding-top: {{ section.settings.section_padding_top }}px;
+    padding-bottom: {{ section.settings.section_padding_bottom }}px;
+  " aria-label="{{ section.settings.heading | escape }}">
+    <div class="hoe-hero__container">
+
+        <div class="hoe-hero__grid">
+
+            {% comment %} ── LEFT COLUMN ── {% endcomment %}
+            <div class="hoe-hero__left">
+
+                {% comment %} Top-left small image {% endcomment %}
+                <div class="hoe-hero__img-card hoe-hero__img-card--tl">
+                    {% if section.settings.image_top_left != blank %}
+                    {{
+                    section.settings.image_top_left
+                    | image_url: width: 480
+                    | image_tag:
+                    loading: 'eager',
+                    class: 'hoe-hero__img',
+                    alt: section.settings.image_top_left.alt | default: section.settings.heading,
+                    widths: '240, 360, 480',
+                    sizes: '(max-width: 767px) 45vw, 240px'
+                    }}
+                    {% else %}
+                    {{ 'lifestyle-1' | placeholder_svg_tag: 'hoe-hero__img hoe-hero__img--placeholder' }}
+                    {% endif %}
+                </div>
+
+                {% comment %} Text card {% endcomment %}
+                <div class="hoe-hero__text-card">
+                    {% if section.settings.eyebrow != blank %}
+                    <p class="hoe-hero__eyebrow">{{ section.settings.eyebrow }}</p>
+                    <div class="hoe-hero__divider" aria-hidden="true"></div>
+                    {% endif %}
+
+                    {% if section.settings.heading != blank %}
+                    <{{ section.settings.heading_tag }} class="hoe-hero__heading">
+                        {{ section.settings.heading }}
+                    </{{ section.settings.heading_tag }}>
+                    {% endif %}
+
+                    {% if section.settings.button_label != blank %}
+                    <a href="{{ section.settings.button_url }}" class="hoe-hero__cta" {% if section.settings.button_url
+                        contains 'http' %}target="_blank" rel="noopener" {% endif %}>
+                        {{ section.settings.button_label }}
+                        <span class="hoe-hero__cta-arrow" aria-hidden="true">&#x2192;</span>
+                    </a>
+                    {% endif %}
+                </div>
+
+                {% comment %} Bottom-left small image {% endcomment %}
+                <div class="hoe-hero__img-card hoe-hero__img-card--bl">
+                    {% if section.settings.image_bottom_left != blank %}
+                    {{
+                    section.settings.image_bottom_left
+                    | image_url: width: 480
+                    | image_tag:
+                    loading: 'lazy',
+                    class: 'hoe-hero__img',
+                    alt: section.settings.image_bottom_left.alt | default: section.settings.heading,
+                    widths: '240, 360, 480',
+                    sizes: '(max-width: 767px) 45vw, 240px'
+                    }}
+                    {% else %}
+                    {{ 'lifestyle-2' | placeholder_svg_tag: 'hoe-hero__img hoe-hero__img--placeholder' }}
+                    {% endif %}
+                </div>
+
+            </div>
+
+            {% comment %} ── RIGHT COLUMN — large portrait ── {% endcomment %}
+            <div class="hoe-hero__right">
+                <div class="hoe-hero__img-card hoe-hero__img-card--main">
+                    {% if section.settings.image_main != blank %}
+                    {{
+                    section.settings.image_main
+                    | image_url: width: 900
+                    | image_tag:
+                    loading: 'eager',
+                    class: 'hoe-hero__img',
+                    alt: section.settings.image_main.alt | default: section.settings.heading,
+                    widths: '480, 600, 900',
+                    sizes: '(max-width: 767px) 90vw, 50vw'
+                    }}
+                    {% else %}
+                    {{ 'lifestyle-1' | placeholder_svg_tag: 'hoe-hero__img hoe-hero__img--placeholder' }}
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    /* ═══════════════════════════════════════════
+     House of Elegance Hero — scoped styles
+     ═══════════════════════════════════════════ */
+    #hoe-hero-{{ section.id }} {
+        background-color: var(--hoe-bg, #f0efeb);
+        font-family: var(--font-body-family), 'Helvetica Neue', sans-serif;
+        overflow: hidden;
+    }
+
+    #hoe-hero-{{ section.id }} .hoe-hero__container {
+        max-width: {{ section.settings.container_max_width }}px;
+        margin: 0 auto;
+        padding: 0 clamp(16px, 4vw, 48px);
+    }
+
+    /* ── Grid ── */
+    #hoe-hero-{{ section.id }} .hoe-hero__grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: clamp(24px, 5vw, 64px);
+        align-items: stretch; /* Stretch right column to align top/bottom with left column */
+    }
+
+    /* ── Left column ── */
+    #hoe-hero-{{ section.id }} .hoe-hero__left {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+    }
+
+    /* ── Right column ── */
+    #hoe-hero-{{ section.id }} .hoe-hero__right {
+        display: flex;
+        height: 100%;
+    }
+
+    /* ── Image cards ── */
+    #hoe-hero-{{ section.id }} .hoe-hero__img-card {
+        border-radius: var(--hoe-radius, 24px);
+        overflow: hidden;
+        background: #e8e6e0;
+        position: relative;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    }
+
+    #hoe-hero-{{ section.id }} .hoe-hero__img-card--tl {
+        width: 52%;
+        aspect-ratio: 1 / 1; /* Perfect square */
+        align-self: flex-start;
+        z-index: 1;
+    }
+
+    #hoe-hero-{{ section.id }} .hoe-hero__img-card--bl {
+        width: 52%;
+        aspect-ratio: 1 / 1; /* Perfect square */
+        align-self: flex-start;
+        margin-left: 45%; /* Staggered right alignment */
+        z-index: 1;
+    }
+
+    #hoe-hero-{{ section.id }} .hoe-hero__img-card--main {
+        width: 100%;
+        height: 100%;
+        border-radius: var(--hoe-radius, 24px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    }
+
+    #hoe-hero-{{ section.id }} .hoe-hero__img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    #hoe-hero-{{ section.id }} .hoe-hero__img-card:hover .hoe-hero__img {
+        transform: scale(1.03);
+    }
+
+    /* ── SVG placeholder ── */
+    #hoe-hero-{{ section.id }} .hoe-hero__img--placeholder {
+        width: 100%;
+        height: 100%;
+        fill: #c8c5bd;
+    }
+
+    /* ── Text card ── */
+    #hoe-hero-{{ section.id }} .hoe-hero__text-card {
+        background: #ffffff;
+        border-radius: var(--hoe-radius, 16px);
+        padding: clamp(24px, 4vw, 40px) clamp(28px, 4.5vw, 48px);
+        display: flex;
+        flex-direction: column;
+        z-index: 2;
+        position: relative;
+        width: 76%;
+        margin-left: 14%;
+        margin-top: -22%;
+        margin-bottom: -22%;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+    }
+
+    #hoe-hero-{{ section.id }} .hoe-hero__eyebrow {
+        margin: 0 0 10px 0;
+        font-family: var(--font-body-family), sans-serif;
+        font-size: clamp(12px, 1.1vw, 15px);
+        letter-spacing: 0.05em;
+        color: var(--hoe-text-secondary, #757575);
+        font-weight: 500;
+        line-height: 1.3;
+    }
+
+    #hoe-hero-{{ section.id }} .hoe-hero__divider {
+        width: 100%;
+        height: 1px;
+        background-color: #e5e5e5;
+        margin: 0 0 18px 0;
+    }
+
+    #hoe-hero-{{ section.id }} .hoe-hero__heading {
+        margin: 0 0 20px 0;
+        font-family: var(--font-heading-family), sans-serif;
+        font-size: clamp(22px, 2.8vw, 34px);
+        font-weight: 700;
+        line-height: 1.25;
+        color: var(--hoe-text-primary, #111);
+        letter-spacing: -0.01em;
+    }
+
+    #hoe-hero-{{ section.id }} .hoe-hero__heading p {
+        margin: 0;
+    }
+
+    #hoe-hero-{{ section.id }} .hoe-hero__cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-body-family), sans-serif;
+        font-size: clamp(11px, 1vw, 13px);
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--hoe-text-link, #111);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        width: fit-content;
+        transition: color 0.3s ease;
+    }
+
+    #hoe-hero-{{ section.id }} .hoe-hero__cta-arrow {
+        display: inline-block;
+        transition: transform 0.3s ease;
+    }
+
+    #hoe-hero-{{ section.id }} .hoe-hero__cta:hover {
+        color: var(--hoe-accent, #c5a880);
+    }
+
+    #hoe-hero-{{ section.id }} .hoe-hero__cta:hover .hoe-hero__cta-arrow {
+        transform: translateX(4px);
+    }
+
+    /* ═══════════════════════════════════════════
+     Responsive — Large Tablets (≤ 1024px)
+     ═══════════════════════════════════════════ */
+    @media screen and (max-width: 1024px) {
+        #hoe-hero-{{ section.id }} .hoe-hero__grid {
+            gap: clamp(16px, 3vw, 32px);
+        }
+        #hoe-hero-{{ section.id }} .hoe-hero__text-card {
+            width: 82%;
+            margin-left: 9%;
+            margin-top: -18%;
+            margin-bottom: -18%;
+            padding: 24px clamp(20px, 3vw, 32px);
+        }
+        #hoe-hero-{{ section.id }} .hoe-hero__img-card--bl {
+            margin-left: 38%;
+        }
+    }
+
+    /* ═══════════════════════════════════════════
+     Responsive — Mobile / Small Tablets (≤ 768px)
+     ═══════════════════════════════════════════ */
+    @media screen and (max-width: 768px) {
+        #hoe-hero-{{ section.id }} .hoe-hero__grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            align-items: start;
+        }
+
+        #hoe-hero-{{ section.id }} .hoe-hero__left,
+        #hoe-hero-{{ section.id }} .hoe-hero__right {
+            display: contents; /* Allows children to participate in parent grid directly */
+        }
+
+        #hoe-hero-{{ section.id }} .hoe-hero__text-card {
+            grid-column: 1 / -1;
+            order: 1; /* Move headline & CTA to the top on mobile */
+            width: 100%;
+            margin: 0 0 8px 0;
+            padding: 24px;
+        }
+
+        #hoe-hero-{{ section.id }} .hoe-hero__img-card--tl {
+            grid-column: 1;
+            order: 2;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            align-self: auto;
+        }
+
+        #hoe-hero-{{ section.id }} .hoe-hero__img-card--bl {
+            grid-column: 2;
+            order: 3;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            margin-left: 0;
+            align-self: auto;
+        }
+
+        #hoe-hero-{{ section.id }} .hoe-hero__img-card--main {
+            grid-column: 1 / -1;
+            order: 4;
+            width: 100%;
+            aspect-ratio: 4 / 3; /* Landscape block under squares on mobile */
+            height: auto;
+        }
+    }
+
+    /* ── Reduced motion ── */
+    @media (prefers-reduced-motion: reduce) {
+        #hoe-hero-{{ section.id }} .hoe-hero__img {
+            transition: none;
+        }
+    }
+</style>
+
+{% schema %}
+{
+"name": "House of Elegance Hero",
+"tag": "section",
+"class": "section-hoe-hero",
+"settings": [
+{
+"type": "header",
+"content": "Content"
+},
+{
+"type": "text",
+"id": "eyebrow",
+"label": "Eyebrow text",
+"default": "The House of Elegance"
+},
+{
+"type": "richtext",
+"id": "heading",
+"label": "Heading",
+"default": "<p>A Legacy of Elegance, Designed for Generations</p>"
+},
+{
+"type": "select",
+"id": "heading_tag",
+"label": "Heading tag",
+"options": [
+{ "value": "h1", "label": "H1" },
+{ "value": "h2", "label": "H2" },
+{ "value": "h3", "label": "H3" }
+],
+"default": "h2"
+},
+{
+"type": "text",
+"id": "button_label",
+"label": "Button label",
+"default": "Shop Now"
+},
+{
+"type": "url",
+"id": "button_url",
+"label": "Button URL"
+},
+{
+"type": "header",
+"content": "Images"
+},
+{
+"type": "image_picker",
+"id": "image_top_left",
+"label": "Top-left image",
+"info": "Recommended: portrait aspect ratio (3:4). Min 480×640px."
+},
+{
+"type": "image_picker",
+"id": "image_bottom_left",
+"label": "Bottom-left image",
+"info": "Recommended: landscape aspect ratio (4:3). Min 480×360px."
+},
+{
+"type": "image_picker",
+"id": "image_main",
+"label": "Main (right) image",
+"info": "Recommended: portrait aspect ratio (2:3). Min 600×900px."
+},
+{
+"type": "range",
+"id": "image_radius",
+"label": "Image corner radius",
+"min": 0,
+"max": 32,
+"step": 2,
+"unit": "px",
+"default": 24
+},
+{
+"type": "header",
+"content": "Colors"
+},
+{
+"type": "color",
+"id": "background_color",
+"label": "Section background",
+"default": "#f0efeb"
+},
+{
+"type": "color",
+"id": "text_primary_color",
+"label": "Heading color",
+"default": "#111111"
+},
+{
+"type": "color",
+"id": "text_secondary_color",
+"label": "Eyebrow / muted text",
+"default": "#888888"
+},
+{
+"type": "color",
+"id": "link_color",
+"label": "CTA link color",
+"default": "#111111"
+},
+{
+"type": "color",
+"id": "accent_color",
+"label": "CTA hover color",
+"default": "#555555"
+},
+{
+"type": "header",
+"content": "Layout"
+},
+{
+"type": "range",
+"id": "container_max_width",
+"label": "Container max width",
+"min": 960,
+"max": 1600,
+"step": 40,
+"unit": "px",
+"default": 1280
+},
+{
+"type": "range",
+"id": "section_padding_top",
+"label": "Padding top",
+"min": 0,
+"max": 120,
+"step": 4,
+"unit": "px",
+"default": 48
+},
+{
+"type": "range",
+"id": "section_padding_bottom",
+"label": "Padding bottom",
+"min": 0,
+"max": 120,
+"step": 4,
+"unit": "px",
+"default": 48
+}
+],
+"presets": [
+{
+"name": "House of Elegance Hero",
+"category": "Image"
+}
+]
+}
+{% endschema %}

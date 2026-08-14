@@ -1,0 +1,272 @@
+{% comment %}
+  Renders a product card with unified design matching the homepage product grid.
+
+  Accepts:
+  - card_product: {Object} Product Liquid object (optional)
+  - lazy_load: {Boolean} Image should be lazy loaded. Default: true (optional)
+  - section_id: {String} The ID of the section that contains this card.
+  - placeholder_image: {String} The placeholder image to use when no product exists. Default: 'product-apparel-2' (optional)
+  
+  Custom/Override parameters:
+  - custom_title: {String} Custom title override
+  - custom_price: {String} Custom price override (pre-formatted HTML or text)
+  - custom_image: {Object} Custom image object override
+  - custom_url: {String} Custom URL override
+  - custom_placeholder_slides: {Array} Custom list of images for placeholder slider
+  - is_placeholder: {Boolean} If true, render as placeholder card
+  - card_hover_behavior: {String} Hover behavior: 'slider', 'second_image', or 'none'. Default is 'slider'.
+  - card_border_radius: {Number} Border radius in pixels. Default is 24.
+  - card_border_color: {String} Border color. Default is 'transparent'.
+  - text_color: {String} Text color. Default is '#121212'.
+  - gold_accent_color: {String} Hover accent color. Default is '#c5a880'.
+  - quick_add: {String/Boolean} Enable quick add button.
+{% endcomment %}
+
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign prod = card_product
+  assign is_placeholder_card = false
+  if prod == blank or is_placeholder
+    assign is_placeholder_card = true
+  endif
+
+  # Title override
+  assign card_title = custom_title
+  if card_title == blank
+    if is_placeholder_card
+      assign card_title = "Luxury Jewellery Item"
+    else
+      assign card_title = prod.title
+    endif
+  endif
+
+  # Price override
+  assign card_price = custom_price
+  if card_price == blank
+    if is_placeholder_card
+      assign card_price = "$299.00"
+    else
+      assign card_price = prod.price | money
+    endif
+  endif
+
+  # Image override
+  assign card_img = custom_image
+  if card_img == blank and is_placeholder_card == false
+    assign card_img = prod.featured_image
+  endif
+
+  # URL override
+  assign card_url = custom_url
+  if card_url == blank
+    if is_placeholder_card
+      assign card_url = "#"
+    else
+      assign card_url = prod.url
+    endif
+  endif
+
+  # Hover behavior override
+  assign hover_behavior = card_hover_behavior | default: section.settings.card_hover_behavior | default: 'slider'
+  
+  # Styling variables
+  assign border_radius = card_border_radius | default: section.settings.card_border_radius | default: 24
+  assign border_color = card_border_color | default: section.settings.card_border_color | default: 'transparent'
+  assign txt_color = text_color | default: section.settings.text_color | default: '#121212'
+  assign accent_color = gold_accent_color | default: section.settings.gold_accent_color | default: '#c5a880'
+
+  # Availability
+  assign available = true
+  if is_placeholder_card == false and prod.available == false
+    assign available = false
+  endif
+
+  # Images list
+  if is_placeholder_card
+    assign slider_images = custom_placeholder_slides
+  else
+    assign slider_images = prod.media | where: "media_type", "image"
+  endif
+
+  # Quick Add configuration
+  assign enable_quick_add = true
+  if quick_add == 'none' or quick_add == false
+    assign enable_quick_add = false
+  elsif section.settings.quick_add == false or section.settings.enable_quick_add == false
+    assign enable_quick_add = false
+  endif
+-%}
+
+<div class="product-card" style="
+  --product-card-border-radius: {{ border_radius }}px;
+  --product-card-border-color: {{ border_color }};
+  --product-card-text-color: {{ txt_color }};
+  --product-card-gold-accent-color: {{ accent_color }};
+">
+  <div class="card-media-wrapper">
+    {%- if is_placeholder_card == false -%}
+      {%- if prod.compare_at_price > prod.price -%}
+        <span class="product-badge">Sale</span>
+      {%- elsif available == false -%}
+        <span class="product-badge sold-out">Sold Out</span>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if hover_behavior == 'slider' and slider_images.size > 1 -%}
+      <card-slider class="card-product-slider{% if settings.card_show_nav_desktop == false %} hide-nav-desktop{% endif %}{% if settings.card_show_nav_mobile == false %} hide-nav-mobile{% endif %}">
+        <div class="card-slider-slides">
+          {%- for image in slider_images limit: 5 -%}
+            <div class="card-slider-slide{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}">
+              <a href="{{ card_url }}">
+                {%- if is_placeholder_card and custom_placeholder_slides != blank -%}
+                  <img
+                    src="{{ image | asset_url }}"
+                    alt="{{ card_title | escape }}"
+                    loading="lazy"
+                    width="100%"
+                    height="100%"
+                  >
+                {%- elsif image != blank -%}
+                  <img
+                    src="{{ image | image_url: width: 600 }}"
+                    alt="{{ card_title | escape }}"
+                    loading="lazy"
+                    width="100%"
+                    height="100%"
+                  >
+                {%- endif -%}
+              </a>
+            </div>
+          {%- endfor -%}
+        </div>
+        <button type="button" class="card-slider-btn prev-btn" data-direction="prev" aria-label="Previous image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="20" y1="12" x2="4" y2="12"></line>
+            <polyline points="10 6 4 12 10 18"></polyline>
+          </svg>
+        </button>
+        <button type="button" class="card-slider-btn next-btn" data-direction="next" aria-label="Next image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <polyline points="14 6 20 12 14 18"></polyline>
+          </svg>
+        </button>
+        <div class="card-slider-dots">
+          {%- for image in slider_images limit: 5 -%}
+            <span class="card-slider-dot{% if forloop.first %} is-active{% endif %}" data-dot-index="{{ forloop.index0 }}"></span>
+          {%- endfor -%}
+        </div>
+      </card-slider>
+    {%- else -%}
+      <div class="media media--transparent{% if hover_behavior == 'second_image' and slider_images.size > 1 %} media--hover-effect{% endif %}">
+        {%- if is_placeholder_card -%}
+          {%- if card_img != blank -%}
+            <img
+              src="{{ card_img | asset_url }}"
+              alt="{{ card_title | escape }}"
+              loading="lazy"
+              width="100%"
+              height="100%"
+            >
+          {%- else -%}
+            <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #f0f0f0; color: #999; font-size:12px;">No Image</div>
+          {%- endif -%}
+        {%- else -%}
+          {%- if card_img != blank -%}
+            <img
+              src="{{ card_img | image_url: width: 600 }}"
+              alt="{{ card_title | escape }}"
+              loading="lazy"
+              width="100%"
+              height="100%"
+            >
+          {%- else -%}
+            <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #f0f0f0; color: #999; font-size:12px;">No Image</div>
+          {%- endif -%}
+        {%- endif -%}
+
+        {%- if hover_behavior == 'second_image' and slider_images.size > 1 -%}
+          {%- if is_placeholder_card -%}
+            <img
+              src="{{ slider_images[1] | asset_url }}"
+              alt="{{ card_title | escape }}"
+              loading="lazy"
+              width="100%"
+              height="100%"
+              class="secondary-image-hover"
+            >
+          {%- else -%}
+            <img
+              src="{{ slider_images[1] | image_url: width: 600 }}"
+              alt="{{ card_title | escape }}"
+              loading="lazy"
+              width="100%"
+              height="100%"
+              class="secondary-image-hover"
+            >
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <!-- Share / External Link Icon overlay -->
+    <a href="{{ card_url }}" class="card-link-icon" aria-label="View {{ card_title | escape }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-external-link">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+        <polyline points="15 3 21 3 21 9"></polyline>
+        <line x1="10" y1="14" x2="21" y2="3"></line>
+      </svg>
+    </a>
+
+    <!-- Hover Add to Cart Overlay -->
+    <div class="add-to-cart-overlay">
+      {%- if enable_quick_add -%}
+        {%- if is_placeholder_card == false and available -%}
+          <product-form data-section-id="{{ section_id | default: section.id }}">
+            {%- form 'product', prod, class: 'product-form-ajax', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+              <input type="hidden" name="id" value="{{ prod.selected_or_first_available_variant.id }}">
+              <button type="submit" name="add" class="btn-add-to-cart">
+                <span class="btn-text">ADD TO CART</span>
+                <span class="btn-icon">{{ 'icon-cart.svg' | inline_asset_content }}</span>
+                <span class="sold-out-message hidden">Sold Out</span>
+                <div class="loading__spinner hidden">
+                  <svg class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                    <circle class="path" fill="none" stroke-width="6" stroke-linecap="round" cx="33" cy="33" r="30"></circle>
+                  </svg>
+                </div>
+              </button>
+            {%- endform -%}
+          </product-form>
+        {%- elsif is_placeholder_card == false and available == false -%}
+          <button class="btn-add-to-cart" disabled style="opacity:0.6; cursor:not-allowed;">
+            <span class="btn-text">SOLD OUT</span>
+            <span class="btn-icon">{{ 'icon-cart-empty.svg' | inline_asset_content }}</span>
+          </button>
+        {%- else -%}
+          <a href="{{ card_url }}" class="btn-add-to-cart">
+            <span class="btn-text">ADD TO CART</span>
+            <span class="btn-icon">{{ 'icon-cart.svg' | inline_asset_content }}</span>
+          </a>
+        {%- endif -%}
+      {%- else -%}
+        <a href="{{ card_url }}" class="btn-add-to-cart">
+          <span class="btn-text">VIEW ITEM</span>
+          <span class="btn-icon">{{ 'icon-cart.svg' | inline_asset_content }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <!-- Card Info -->
+  <a href="{{ card_url }}" class="card-info">
+    <h3 class="product-title">{{ card_title }}</h3>
+    <p class="product-price">
+      {%- if is_placeholder_card == false and prod.compare_at_price > prod.price -%}
+        <span class="compare-at-price">{{ prod.compare_at_price | money }}</span>
+      {%- endif -%}
+      {{ card_price }}
+    </p>
+  </a>
+</div>

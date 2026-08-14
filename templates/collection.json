@@ -1,0 +1,103 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "custom-collection-banner",
+      "settings": {
+        "fallback_banner_image": "shopify://shop_images/ChatGPT_Image_Jun_5_2026_10_52_46_AM_1.png",
+        "fallback_banner_image_mobile": "shopify://shop_images/ChatGPT_Image_Jun_5_2026_12_34_23_PM_1.png",
+        "color_scheme": "scheme-1",
+        "banner_height_desktop": 350,
+        "banner_height_mobile": 250,
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20,
+        "layout_align_desktop": "center",
+        "layout_justify_desktop": "flex-start",
+        "layout_align_mobile": "center",
+        "layout_justify_mobile": "center",
+        "content_max_width_desktop": 600,
+        "content_max_width_mobile": 400,
+        "overlay_color": "#000000",
+        "overlay_opacity": 20,
+        "background_blur": 0,
+        "enable_bg_text": false,
+        "bg_text_color": "#ffffff",
+        "bg_text_opacity": 10,
+        "bg_text_size_desktop": 12,
+        "bg_text_size_mobile": 18,
+        "title_color": "#ffffff",
+        "title_alignment_desktop": "left",
+        "title_alignment_mobile": "center",
+        "title_font_size_desktop": 48,
+        "title_font_size_mobile": 36,
+        "title_font_weight": "700",
+        "title_text_transform": "capitalize",
+        "title_letter_spacing": 0.5,
+        "show_collection_description": false,
+        "desc_color": "#f3f4f6",
+        "enable_truncation": true,
+        "max_lines": 2
+      }
+    },
+    "info-trending": {
+      "type": "custom-collection-info-trending",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "container_width": "narrow",
+        "trending_collections": [
+          "bracelet",
+          "earrings",
+          "necklace",
+          "engagement-rings",
+          "fp-signature-collection"
+        ],
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "product-grid": {
+      "type": "custom-collection-product-grid",
+      "settings": {
+        "products_per_page": 36,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "container_width": "narrow",
+        "image_ratio": "adapt",
+        "card_corner_radius": 20,
+        "card_text_alignment": "left",
+        "card_title_font_size": 14,
+        "card_title_font_weight": "500",
+        "card_title_color": "#111827",
+        "card_price_font_size": 13,
+        "card_price_color": "#4b5563",
+        "enable_hover_slideshow": true,
+        "enable_quick_link": true,
+        "enable_quick_add": true,
+        "quick_add_text": "ADD TO CART",
+        "quick_add_bg_color": "#000000",
+        "quick_add_text_color": "#ffffff",
+        "enable_filtering": true,
+        "filter_type": "horizontal",
+        "enable_sorting": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "info-trending",
+    "product-grid"
+  ]
+}

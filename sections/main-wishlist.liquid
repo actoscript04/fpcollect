@@ -1,0 +1,396 @@
+{{ 'section-main-page.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="wishlist-page-container section-{{ section.id }}-padding">
+    <h1 class="wishlist-title">
+      {{ page.title | escape }}
+    </h1>
+
+    <div id="WishlistGridContainer">
+      <div style="text-align: center; padding: 50px 0;">
+        <div class="loading-spinner" style="width: 40px; height: 40px; border: 3px solid rgba(0,0,0,0.1); border-top-color: #c5a880; border-radius: 50%; animation: spin 1s infinite linear; margin: 0 auto;"></div>
+        <p style="margin-top: 15px; font-family: var(--font-body-family); font-size: 14px; color: #666;">Loading your items...</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const container = document.getElementById('WishlistGridContainer');
+  const shopMoneyFormat = {{ shop.money_format | json }};
+
+  function formatMoney(cents) {
+    if (typeof cents === 'string') cents = parseInt(cents, 10);
+    const dollars = (cents / 100).toFixed(2);
+    
+    let formatted = shopMoneyFormat
+      .replace(/\{\{\s*amount\s*\}\}/, dollars)
+      .replace(/\{\{\s*amount_no_decimals\s*\}\}/, Math.round(cents/100))
+      .replace(/\{\{\s*amount_with_comma_separator\s*\}\}/, dollars.replace('.', ','))
+      .replace(/\{\{\s*amount_no_decimals_with_comma_separator\s*\}\}/, Math.round(cents/100));
+
+    if (formatted === shopMoneyFormat) {
+      return '$' + dollars;
+    }
+    return formatted;
+  }
+
+  // Handle Dynamic Add to Cart
+  window.addWishlistItemToCart = function(variantId, btn) {
+    if (!variantId) return;
+    
+    if (btn) {
+      btn.disabled = true;
+      btn.innerText = 'ADDING...';
+    }
+
+    const formData = {
+      'items': [{
+        'id': parseInt(variantId, 10),
+        'quantity': 1
+      }]
+    };
+
+    fetch(window.routes.cart_add_url || '/cart/add.js', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(formData)
+    })
+    .then(response => response.json())
+    .then(data => {
+      // If theme cart notification/drawer is used
+      if (window.pubsub) {
+        window.pubsub.publish(window.pubsub.topics.cartUpdate, { source: 'wishlist-page' });
+      }
+      
+      // Update cart count bubbles globally if they exist
+      fetch('/cart.js')
+        .then(res => res.json())
+        .then(cart => {
+          const cartBubbles = document.querySelectorAll('.cart-count-bubble');
+          cartBubbles.forEach(bubble => {
+            const countSpan = bubble.querySelector('[aria-hidden="true"]') || bubble;
+            if (countSpan) countSpan.textContent = cart.item_count;
+          });
+        });
+
+      if (btn) {
+        btn.innerText = 'ADDED!';
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.innerText = 'ADD TO CART';
+        }, 2000);
+      }
+      
+      // Optionally redirect or let drawer open
+      if (document.querySelector('cart-drawer')) {
+        const cartDrawer = document.querySelector('cart-drawer');
+        if (cartDrawer.open) cartDrawer.open();
+      } else {
+        window.location.href = window.routes.cart_url || '/cart';
+      }
+    })
+    .catch((error) => {
+      console.error('Error adding to cart:', error);
+      if (btn) {
+        btn.disabled = false;
+        btn.innerText = 'ADD TO CART';
+      }
+    });
+  };
+
+  function renderEmptyState() {
+    container.innerHTML = `
+      <div class="wishlist-empty-state animate--fade-in">
+        <div class="wishlist-empty-icon">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </div>
+        <h2>Your wishlist is empty</h2>
+        <p>Explore our signature collections and save your favorite pieces here to view or purchase them later.</p>
+        <a href="/collections/all" class="btn-wishlist-empty">Continue Shopping</a>
+      </div>
+    `;
+  }
+
+  function initWishlistPage() {
+    const handles = window.Wishlist ? window.Wishlist.get() : [];
+
+    if (handles.length === 0) {
+      renderEmptyState();
+      return;
+    }
+
+    // Fetch product details for all handles in parallel
+    const fetchPromises = handles.map(handle => 
+      fetch(`/products/${handle}.js`)
+        .then(res => {
+          if (!res.ok) throw new Error('Product not found: ' + handle);
+          return res.json();
+        })
+        .catch(err => {
+          console.warn(err);
+          return null; // return null to filter out failed products
+        })
+    );
+
+    Promise.all(fetchPromises).then(products => {
+      const validProducts = products.filter(p => p !== null);
+
+      if (validProducts.length === 0) {
+        renderEmptyState();
+        return;
+      }
+
+      let gridHtml = '<div class="wishlist-grid">';
+
+      validProducts.forEach(product => {
+        const available = product.available;
+        const compareAtPrice = product.compare_at_price;
+        const price = product.price;
+        const isOnSale = compareAtPrice > price;
+        const variantId = product.variants && product.variants.length > 0 ? product.variants[0].id : '';
+
+        // Badges HTML
+        let badgeHtml = '';
+        if (isOnSale) {
+          badgeHtml = '<span class="product-badge">Sale</span>';
+        } else if (!available) {
+          badgeHtml = '<span class="product-badge sold-out">Sold Out</span>';
+        }
+
+        // Media Images/Slider HTML
+        let mediaHtml = '';
+        const images = product.images;
+        
+        if (images && images.length > 1) {
+          let slidesHtml = '';
+          let dotsHtml = '';
+          const maxImages = Math.min(images.length, 5);
+
+          for (let i = 0; i < maxImages; i++) {
+            const isActive = i === 0 ? ' is-active' : '';
+            slidesHtml += `
+              <div class="card-slider-slide${isActive}" data-index="${i}">
+                <a href="${product.url}">
+                  <img src="${images[i]}" alt="${product.title}" loading="lazy" width="100%" height="100%">
+                </a>
+              </div>
+            `;
+            dotsHtml += `
+              <span class="card-slider-dot${isActive}" data-dot-index="${i}"></span>
+            `;
+          }
+
+          mediaHtml = `
+            <card-slider class="card-product-slider">
+              <div class="card-slider-slides">
+                ${slidesHtml}
+              </div>
+              <button type="button" class="card-slider-btn prev-btn" data-direction="prev" aria-label="Previous image">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="20" y1="12" x2="4" y2="12"></line>
+                  <polyline points="10 6 4 12 10 18"></polyline>
+                </svg>
+              </button>
+              <button type="button" class="card-slider-btn next-btn" data-direction="next" aria-label="Next image">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="12" x2="20" y2="12"></line>
+                  <polyline points="14 6 20 12 14 18"></polyline>
+                </svg>
+              </button>
+              <div class="card-slider-dots">
+                ${dotsHtml}
+              </div>
+            </card-slider>
+          `;
+        } else {
+          const featuredImage = product.featured_image ? product.featured_image : '';
+          const fallbackImage = featuredImage 
+            ? `<img src="${featuredImage}" alt="${product.title}" loading="lazy" width="100%" height="100%">`
+            : `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #f0f0f0; color: #999; font-size:12px;">No Image</div>`;
+
+          mediaHtml = `
+            <div class="media media--transparent">
+              ${fallbackImage}
+            </div>
+          `;
+        }
+
+        // Add to Cart Overlay Button HTML
+        let cartOverlayHtml = '';
+        if (available && variantId) {
+          cartOverlayHtml = `
+            <div class="add-to-cart-overlay">
+              <button type="button" class="btn-add-to-cart" onclick="addWishlistItemToCart('${variantId}', this)">
+                ADD TO CART
+              </button>
+            </div>
+          `;
+        } else if (!available) {
+          cartOverlayHtml = `
+            <div class="add-to-cart-overlay">
+              <button class="btn-add-to-cart" disabled style="opacity:0.6; cursor:not-allowed;">SOLD OUT</button>
+            </div>
+          `;
+        } else {
+          cartOverlayHtml = `
+            <div class="add-to-cart-overlay">
+              <a href="${product.url}" class="btn-add-to-cart">VIEW ITEM</a>
+            </div>
+          `;
+        }
+
+        // Card Price HTML
+        let priceHtml = '';
+        if (isOnSale) {
+          priceHtml = `
+            <span class="compare-at-price">${formatMoney(compareAtPrice)}</span>
+            <span>${formatMoney(price)}</span>
+          `;
+        } else {
+          priceHtml = `
+            <span>${formatMoney(price)}</span>
+          `;
+        }
+
+        gridHtml += `
+          <div class="product-card" data-wishlist-card="${product.handle}">
+            <div class="card-media-wrapper">
+              ${badgeHtml}
+              
+              <button type="button" class="wishlist-remove-btn" data-remove-handle="${product.handle}" aria-label="Remove ${product.title}">
+                <svg viewBox="0 0 24 24">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+
+              ${mediaHtml}
+              ${cartOverlayHtml}
+            </div>
+
+            <a href="${product.url}" class="card-info">
+              <h3 class="product-title">${product.title}</h3>
+              <p class="product-price">
+                ${priceHtml}
+              </p>
+            </a>
+          </div>
+        `;
+      });
+
+      gridHtml += '</div>';
+      container.innerHTML = gridHtml;
+
+      // Reinitialize any card-sliders created dynamically
+      const sliders = container.querySelectorAll('card-slider');
+      sliders.forEach(slider => {
+        if (typeof slider.init === 'function') {
+          slider.init();
+        }
+      });
+    });
+  }
+
+  initWishlistPage();
+
+  // Listen for clicks on the remove buttons on the cards
+  container.addEventListener('click', function(e) {
+    const removeBtn = e.target.closest('[data-remove-handle]');
+    if (!removeBtn) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    const handle = removeBtn.getAttribute('data-remove-handle');
+    if (!handle) return;
+
+    // Remove from localStorage
+    if (window.Wishlist) {
+      window.Wishlist.remove(handle);
+    }
+
+    // Smoothly remove card from DOM
+    const card = container.querySelector(`[data-wishlist-card="${handle}"]`);
+    if (card) {
+      card.classList.add('is-removing');
+      setTimeout(() => {
+        card.remove();
+        
+        // If no cards left, render empty state
+        const remainingCards = container.querySelectorAll('[data-wishlist-card]');
+        if (remainingCards.length === 0) {
+          renderEmptyState();
+        }
+      }, 400); // match CSS transition duration
+    }
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Wishlist Page",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

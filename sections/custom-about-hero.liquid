@@ -1,0 +1,267 @@
+{%- style -%}
+  #about-hero-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    min-height: {{ section.settings.height_desktop }}px;
+    display: flex;
+    align-items: center;
+    background-color: {{ section.settings.bg_color }};
+    overflow: hidden;
+  }
+
+  @media screen and (max-width: 749px) {
+    #about-hero-{{ section.id }} {
+      min-height: {{ section.settings.height_mobile }}px;
+    }
+  }
+
+  .about-hero__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 1;
+  }
+
+  .about-hero__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: {{ section.settings.overlay_color }};
+    opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+    z-index: 2;
+  }
+
+  .about-hero__container {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: {{ section.settings.text_alignment }};
+  }
+
+  .about-hero__content {
+    max-width: 600px;
+    text-align: {{ section.settings.text_alignment }};
+    color: {{ section.settings.text_color }};
+  }
+
+  .about-hero__title {
+    font-family: var(--font-heading-family), sans-serif;
+    font-weight: 700;
+    font-size: {{ section.settings.title_size_desktop }}px;
+    line-height: 1.2;
+    margin: 0;
+    letter-spacing: 0.05em;
+  }
+
+  @media screen and (max-width: 749px) {
+    .about-hero__title {
+      font-size: {{ section.settings.title_size_mobile }}px;
+    }
+  }
+
+  /* Breadcrumbs */
+  .about-breadcrumbs {
+    background-color: #f7f7f7;
+    border-top: 1px solid #e5e5e5;
+    border-bottom: 1px solid #e5e5e5;
+    padding: 15px 0;
+    width: 100%;
+  }
+
+  .about-breadcrumbs__container {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+
+  .about-breadcrumbs__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    font-family: var(--font-body-family), sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: #888888;
+    gap: 8px;
+  }
+
+  .about-breadcrumbs__item a {
+    color: #121212;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .about-breadcrumbs__item a:hover {
+    color: #c5a880;
+  }
+
+  .about-breadcrumbs__separator {
+    font-size: 10px;
+    opacity: 0.7;
+    margin: 0 4px;
+  }
+
+  .about-breadcrumbs__current {
+    font-weight: 500;
+    color: #121212;
+  }
+{%- endstyle -%}
+
+<div class="about-hero-section">
+  <section id="about-hero-{{ section.id }}" aria-label="{{ section.settings.title | escape }}">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 2000 | image_tag:
+        loading: 'eager',
+        class: 'about-hero__bg',
+        widths: '375, 550, 750, 1100, 1500, 1780, 2000'
+      }}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'about-hero__bg placeholder-svg' }}
+    {%- endif -%}
+    <div class="about-hero__overlay"></div>
+    <div class="about-hero__container">
+      <div class="about-hero__content">
+        <h1 class="about-hero__title">{{ section.settings.title }}</h1>
+      </div>
+    </div>
+  </section>
+
+  {%- if section.settings.show_breadcrumbs -%}
+    <nav class="about-breadcrumbs" aria-label="breadcrumbs">
+      <div class="about-breadcrumbs__container">
+        <ul class="about-breadcrumbs__list">
+          <li class="about-breadcrumbs__item">
+            <a href="/">Home</a>
+          </li>
+          <li class="about-breadcrumbs__separator" aria-hidden="true">/</li>
+          <li class="about-breadcrumbs__item">
+            <span class="about-breadcrumbs__current">{{ page.title | default: 'About Us' }}</span>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "About Hero Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "About Us"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background Image"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        { "value": "flex-start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "Right" }
+      ],
+      "default": "flex-start"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Fallback Background Color",
+      "default": "#f3f3f3"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay Opacity",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "height_desktop",
+      "min": 200,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "label": "Desktop Height",
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "min": 150,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "label": "Mobile Height",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "title_size_desktop",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop Heading Size",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "min": 20,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile Heading Size",
+      "default": 32
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "Show Breadcrumbs",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Hero Banner"
+    }
+  ]
+}
+{% endschema %}
